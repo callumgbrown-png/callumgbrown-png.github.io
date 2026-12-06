@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED Resistor Calculator (series resistor value &amp; wattage) | CircuitSketch</title>
+<meta name="description" content="Find the right series resistor for an LED or a string of LEDs. Enter supply voltage, LED forward voltage and current to get the resistor value, nearest standard value and power rating.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/circuitsketch/led-resistor.html">
+<meta property="og:title" content="LED Resistor Calculator (series resistor value &amp; wattage) | CircuitSketch">
+<meta property="og:description" content="Find the right series resistor for an LED or a string of LEDs. Enter supply voltage, LED forward voltage and current to get the resistor value, nearest standard value and power rating.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/circuitsketch/led-resistor.html">
+<meta name="theme-color" content="#243b7a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a5fc4'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#3a5fc4;--acc-d:#243b7a;--acc-l:#a6b7e4;--acc-l2:#e5eaf7}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "LED resistor calculator", "url": "https://callumgbrown-png.github.io/circuitsketch/led-resistor.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Find the right series resistor for an LED or a string of LEDs. Enter supply voltage, LED forward voltage and current to get the resistor value, nearest standard value and power rating.", "isPartOf": {"@type": "WebSite", "name": "CircuitSketch", "url": "https://callumgbrown-png.github.io/circuitsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What resistor do I need for an LED on 5V?", "acceptedAnswer": {"@type": "Answer", "text": "About 150 Ω for a red LED and 100 Ω for blue or white, at 20 mA."}}, {"@type": "Question", "name": "What resistor for an LED on 12V?", "acceptedAnswer": {"@type": "Answer", "text": "At 20 mA, a red LED needs 500 Ω (use the standard 560 Ω) and a blue or white LED needs about 445 Ω (use 470 Ω). The resistor dissipates about 0.2 W, so use a ½ W part to keep it cool."}}, {"@type": "Question", "name": "Can I use one resistor for several LEDs in parallel?", "acceptedAnswer": {"@type": "Answer", "text": "It's not recommended. Small differences between LEDs mean one hogs the current. Use one resistor per LED, or wire them in series."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>Ω</i>CircuitSketch</a><nav><a href="./">Ohm's law</a><a href="resistor-colour-code.html">Colour code</a><a href="led-resistor.html" class="on">LED resistor</a><a href="voltage-divider.html">Voltage divider</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>LED resistor calculator</h1>
+<p class="lede">Work out the series resistor an LED needs so it doesn't burn out. The calculator also picks the nearest standard resistor and the power rating to buy.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Why an LED needs a resistor</h2>
+<p>An LED's voltage stays almost fixed once it lights, so it can't limit its own current. Connected straight to a supply it draws far too much and fails. A resistor in series takes up the leftover voltage and sets the current: <code>R = (Vs − Vf) ÷ I</code>.</p>
+<h3>Example</h3>
+<p>A red LED (2.0 V) on a 5 V supply at 20 mA needs (5 − 2) ÷ 0.02 = 150 Ω, which is a standard value. The resistor dissipates 3 V × 20 mA = 60 mW, so a ¼ W resistor is plenty.</p>
+<p>For LEDs in series, add their forward voltages together. For LEDs in parallel, give each its own resistor, because no two LEDs share current evenly.</p>
+<h2>Questions</h2><details><summary>What resistor do I need for an LED on 5V?</summary><p>About 150 Ω for a red LED and 100 Ω for blue or white, at 20 mA.</p></details><details><summary>What resistor for an LED on 12V?</summary><p>At 20 mA, a red LED needs 500 Ω (use the standard 560 Ω) and a blue or white LED needs about 445 Ω (use 470 Ω). The resistor dissipates about 0.2 W, so use a ½ W part to keep it cool.</p></details><details><summary>Can I use one resistor for several LEDs in parallel?</summary><p>It's not recommended. Small differences between LEDs mean one hogs the current. Use one resistor per LED, or wire them in series.</p></details>
+<h2>More on CircuitSketch</h2>
+<div class="more"><a href="./"><b>Ohm's law calculator</b><span>Voltage, current, resistance and power</span></a><a href="resistor-colour-code.html"><b>Resistor colour code calculator</b><span>4 and 5 band resistor colours</span></a><a href="voltage-divider.html"><b>Voltage divider calculator</b><span>Output voltage and resistor choice</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">CircuitSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "vs", "label": "Supply voltage", "unit": "V", "val": 5}, {"id": "col", "label": "LED colour", "type": "sel", "opts": [["2.0", "Red (about 2.0 V)"], ["2.1", "Yellow / orange (2.1 V)"], ["3.0", "Green (about 3.0 V)"], ["3.1", "Blue / white (3.1 V)"], ["c", "Custom"]], "val": "2.0"}, {"group": [{"id": "vf", "label": "Forward voltage", "unit": "V", "val": "", "hint": "Only for Custom"}, {"id": "ma", "label": "LED current", "unit": "mA", "val": 20}]}, {"id": "n", "label": "LEDs in series", "val": 1}],calc:function(v){var vf=v.col==='c'?v.vf:+v.col; need(vf>0,'Enter the LED forward voltage.'); var n=v.n>0?Math.round(v.n):1, i=v.ma/1000; need(i>0,'Enter the LED current.');
+var drop=v.vs-vf*n; need(drop>0,'The supply voltage must be higher than the LEDs need ('+fmt(vf*n,2)+' V). Use fewer LEDs in series.');
+var R=drop/i, r12=nearest(R,E12,true), r24=nearest(R,E24,true), P=drop*drop/r12, ia=drop/r12, rate=P<0.125?'⅛ W':P<0.25?'¼ W':P<0.5?'½ W':P<1?'1 W':P<2?'2 W':'more than 2 W';
+return {kpis:[['Exact resistor',ohms(R),'',1],['Nearest E12 value (above)',ohms(r12),'gives '+fmt(ia*1000,1)+' mA'],['Nearest E24 value (above)',ohms(r24),''],['Power in resistor',eng(P,'W'),'use a '+rate+' resistor or bigger'],['LED power',eng(vf*ia*n,'W'),n+' LED'+(n>1?'s':'')]],
+html:'<div class="steps"><div class="eq">R = (Vs − n × Vf) ÷ I = ('+v.vs+' − '+n+' × '+vf+') ÷ '+i+' = '+ohms(R)+'</div></div>',note:'Rounding up to the next standard value keeps the current slightly below your target, which is safer for the LED.'};}};
+var E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2], E24=[1,1.1,1.2,1.3,1.5,1.6,1.8,2,2.2,2.4,2.7,3,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1];
+function ohms(r){ if(!isFinite(r)) return '–'; if(r>=1e6) return sig(r/1e6,3)+' MΩ'; if(r>=1e3) return sig(r/1e3,3)+' kΩ'; return sig(r,3)+' Ω'; }
+function eng(x,u){ if(!isFinite(x)) return '–'; var a=Math.abs(x); if(a===0) return '0 '+u; if(a>=1e6) return sig(x/1e6,4)+' M'+u; if(a>=1e3) return sig(x/1e3,4)+' k'+u; if(a>=1) return sig(x,4)+' '+u; if(a>=1e-3) return sig(x*1e3,4)+' m'+u; return sig(x*1e6,4)+' µ'+u; }
+function nearest(r, series, up){ var d=Math.pow(10,Math.floor(Math.log10(r))), best=null; [d/10,d,d*10].forEach(function(dec){ series.forEach(function(m){ var x=Math.round(m*dec*1e6)/1e6; if(up && x<r*0.9999) return; if(best===null || Math.abs(Math.log(x/r))<Math.abs(Math.log(best/r))) best=x; }); }); return best; }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

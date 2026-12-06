@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unix Timestamp Converter (epoch to date &amp; back) | DevSketch</title>
+<meta name="description" content="Convert a Unix timestamp (epoch seconds or milliseconds) to a readable date in UTC and your time zone, or a date to a timestamp. Shows ISO 8601 and relative time.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/devsketch/unix-timestamp.html">
+<meta property="og:title" content="Unix Timestamp Converter (epoch to date &amp; back) | DevSketch">
+<meta property="og:description" content="Convert a Unix timestamp (epoch seconds or milliseconds) to a readable date in UTC and your time zone, or a date to a timestamp. Shows ISO 8601 and relative time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/devsketch/unix-timestamp.html">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324292f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%7B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#24292f;--acc-d:#16191d;--acc-l:#9c9fa1;--acc-l2:#e3e3e4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unix timestamp converter", "url": "https://callumgbrown-png.github.io/devsketch/unix-timestamp.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Convert a Unix timestamp (epoch seconds or milliseconds) to a readable date in UTC and your time zone, or a date to a timestamp. Shows ISO 8601 and relative time.", "isPartOf": {"@type": "WebSite", "name": "DevSketch", "url": "https://callumgbrown-png.github.io/devsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the current Unix timestamp?", "acceptedAnswer": {"@type": "Answer", "text": "The converter opens with the current time in seconds."}}, {"@type": "Question", "name": "Is the timestamp in seconds or milliseconds?", "acceptedAnswer": {"@type": "Answer", "text": "Ten digits is seconds (until the year 2286); thirteen digits is milliseconds."}}, {"@type": "Question", "name": "Does Unix time depend on time zone?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's always counted from UTC. Only how it's displayed changes."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>{</i>DevSketch</a><nav><a href="./">Base64</a><a href="url-encode.html">URL encode</a><a href="hash-generator.html">Hash</a><a href="uuid-generator.html">UUID</a><a href="unix-timestamp.html" class="on">Timestamp</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Unix timestamp converter</h1>
+<p class="lede">Convert Unix epoch time to a readable date in UTC and your own time zone, or turn a date into a timestamp.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>What Unix time is</h2>
+<p>Unix time counts the seconds since midnight UTC on 1 January 1970, ignoring leap seconds. It's the same everywhere in the world at a given moment, which makes it handy for storing times. JavaScript and many APIs use milliseconds instead; this converter treats any number over 100 billion as milliseconds.</p>
+<p>Systems that store Unix time as a signed 32-bit number run out on 19 January 2038 at 03:14:07 UTC (timestamp 2147483647). Modern systems use 64 bits.</p>
+<h2>Questions</h2><details><summary>What is the current Unix timestamp?</summary><p>The converter opens with the current time in seconds.</p></details><details><summary>Is the timestamp in seconds or milliseconds?</summary><p>Ten digits is seconds (until the year 2286); thirteen digits is milliseconds.</p></details><details><summary>Does Unix time depend on time zone?</summary><p>No. It's always counted from UTC. Only how it's displayed changes.</p></details>
+<h2>More on DevSketch</h2>
+<div class="more"><a href="./"><b>Base64 encoder and decoder</b><span>Encode and decode Base64 (UTF-8)</span></a><a href="url-encode.html"><b>URL encoder and decoder</b><span>Percent-encode and decode</span></a><a href="hash-generator.html"><b>SHA hash generator</b><span>SHA-1, SHA-256, SHA-512 of text or files</span></a><a href="uuid-generator.html"><b>UUID generator</b><span>Random v4 and time-ordered v7 UUIDs</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">DevSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+window.TOOL={inputs:[{id:'ts',label:'Unix timestamp',type:'text',val:String(Math.floor(Date.now()/1000)),hint:'Seconds or milliseconds. Leave blank and use the date box to go the other way.'},
+ {group:[{id:'d',label:'Or a date',type:'date',val:''},{id:'tm',label:'Time',type:'text',unit:'HH:MM:SS',val:'12:00:00'}]},{id:'z',label:'Date is in',type:'sel',opts:[['local','My time zone'],['utc','UTC']],val:'local'}],
+calc:function(v){ var t; if(v.d){ var p=v.d.split('-').map(Number), q=(v.tm||'0:0:0').split(':').map(Number); t=v.z==='utc'?Date.UTC(p[0],p[1]-1,p[2],q[0]||0,q[1]||0,q[2]||0):new Date(p[0],p[1]-1,p[2],q[0]||0,q[1]||0,q[2]||0).getTime(); }
+ else { var s=String(v.ts).trim(); need(/^-?\d+(\.\d+)?$/.test(s),'Enter a timestamp made of digits, like 1767225600.'); var x=parseFloat(s); t=Math.abs(x)>=1e11?x:x*1000; }
+ var d=new Date(t); need(!isNaN(d),'That timestamp is out of range.'); var rel=Math.round((t-Date.now())/1000), ar=Math.abs(rel), rs=ar<60?ar+(ar===1?' second':' seconds'):ar<3600?Math.round(ar/60)+' minutes':ar<86400?fmt(ar/3600,1)+' hours':fmt(ar/86400,1)+' days';
+ return {kpis:[['Unix time (seconds)',String(Math.floor(t/1000)),'',1],['Milliseconds',String(Math.round(t)),''],['Your time zone',d.toLocaleString('en-IE',{dateStyle:'full',timeStyle:'long'}),''],['UTC',d.toUTCString(),''],['ISO 8601',d.toISOString(),''],['Relative',rel>=0?'in '+rs:rs+' ago','']]}; }};
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

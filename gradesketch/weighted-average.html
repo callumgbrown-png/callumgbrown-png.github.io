@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted Average Grade Calculator (credits &amp; degree class) | GradeSketch</title>
+<meta name="description" content="Work out your credit-weighted average mark across modules, see your degree classification (1st, 2.1, 2.2, 3rd), and what you need in remaining modules.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/gradesketch/weighted-average.html">
+<meta property="og:title" content="Weighted Average Grade Calculator (credits &amp; degree class) | GradeSketch">
+<meta property="og:description" content="Work out your credit-weighted average mark across modules, see your degree classification (1st, 2.1, 2.2, 3rd), and what you need in remaining modules.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/gradesketch/weighted-average.html">
+<meta name="theme-color" content="#452d72">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237048b8'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#7048b8;--acc-d:#452d72;--acc-l:#bfaddf;--acc-l2:#ece7f6}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Weighted average grade calculator", "url": "https://callumgbrown-png.github.io/gradesketch/weighted-average.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Work out your credit-weighted average mark across modules, see your degree classification (1st, 2.1, 2.2, 3rd), and what you need in remaining modules.", "isPartOf": {"@type": "WebSite", "name": "GradeSketch", "url": "https://callumgbrown-png.github.io/gradesketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a weighted average of grades?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each mark by its credits, add them up, and divide by the total credits."}}, {"@type": "Question", "name": "What average do I need for a 2.1?", "acceptedAnswer": {"@type": "Answer", "text": "60% or above at most Irish and UK universities, although some round up from 59.5% or use borderline rules."}}, {"@type": "Question", "name": "Does every year count towards my degree?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not equally. Many courses count only the last two years, often weighted something like 30:70 or 40:60. Use the modules from the years that count."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>G</i>GradeSketch</a><nav><a href="./">CAO points</a><a href="final-grade.html">Final exam grade</a><a href="weighted-average.html" class="on">Weighted average</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Weighted average grade calculator</h1>
+<p class="lede">List your modules with their credits and marks to get your weighted average and degree classification. Add modules you haven't sat yet without a mark to see what you need in them.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Weighted average marks</h2>
+<p>A 10-credit module counts twice as much as a 5-credit one. The weighted average is Σ(credits × mark) ÷ Σ(credits). With 68% in a 10-credit module and 74% in a 5-credit one, the weighted average is (680 + 370) ÷ 15 = 70%, not the simple average of 71%.</p>
+<h3>Degree classifications in Ireland and the UK</h3>
+<table><tr><th>Average</th><th>Award</th></tr><tr><td>70% and over</td><td>First class honours (1.1)</td></tr><tr><td>60–69%</td><td>Second class honours, grade 1 (2.1)</td></tr><tr><td>50–59%</td><td>Second class honours, grade 2 (2.2)</td></tr><tr><td>40–49%</td><td>Third class honours or pass</td></tr></table>
+<p>Irish universities also use QCA or GPA on a 0–4 scale. Those are calculated the same way, but with grade points instead of percentages.</p>
+<h2>Questions</h2><details><summary>How do I calculate a weighted average of grades?</summary><p>Multiply each mark by its credits, add them up, and divide by the total credits.</p></details><details><summary>What average do I need for a 2.1?</summary><p>60% or above at most Irish and UK universities, although some round up from 59.5% or use borderline rules.</p></details><details><summary>Does every year count towards my degree?</summary><p>Usually not equally. Many courses count only the last two years, often weighted something like 30:70 or 40:60. Use the modules from the years that count.</p></details>
+<h2>More on GradeSketch</h2>
+<div class="more"><a href="./"><b>CAO points calculator</b><span>Leaving Cert points from your grades</span></a><a href="final-grade.html"><b>Final exam grade calculator</b><span>What you need on the final exam</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">GradeSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "txt", "label": "Modules: name, credits, mark (%)", "type": "area", "mono": true, "val": "Mechanics, 10, 68\nMaths 2, 5, 74\nThermodynamics, 10, 61\nDesign Project, 15, 72\nMaterials, 5, \nFluids, 10, ", "hint": "One per line. Leave the mark blank for modules still to come."}, {"id": "tgt", "label": "Target average", "unit": "%", "val": 70}],calc:function(v){var done=[],todo=[]; v.txt.split('\n').forEach(function(l){ if(!l.trim())return; var p=l.split(/[,\t;]/).map(function(s){return s.trim();}); var c=parseFloat(p[1]), m=parseFloat(p[2]);
+ if(isNaN(c)) { if(p.length===2 && !isNaN(parseFloat(p[1]))) {} return; } if(isNaN(m)) todo.push({n:p[0],c:c}); else done.push({n:p[0],c:c,m:m}); });
+need(done.length,'Enter at least one module with credits and a mark, like: Maths, 5, 72');
+var C=done.reduce(function(s,x){return s+x.c;},0), S=done.reduce(function(s,x){return s+x.c*x.m;},0), avg=S/C, Ct=todo.reduce(function(s,x){return s+x.c;},0);
+function cls(a){ return a>=70?'First class (1st)':a>=60?'Upper second (2.1)':a>=50?'Lower second (2.2)':a>=40?'Third / pass':'Below pass'; }
+var k=[['Weighted average',fmt(avg,2)+'%',cls(avg),1],['Credits counted',fmt(C,1),done.length+' modules'],['Simple (unweighted) average',fmt(done.reduce(function(s,x){return s+x.m;},0)/done.length,2)+'%','']];
+if(Ct>0&&v.tgt>0){ var n=(v.tgt*(C+Ct)-S)/Ct; k.push(['Needed in remaining '+fmt(Ct,1)+' credits',n>100?'not possible':n<=0?'already there':fmt(n,1)+'%','to average '+v.tgt+'%']); }
+return {kpis:k,table:{h:['Module','Credits','Mark','Weight'],r:done.map(function(x){return [esc(x.n),fmt(x.c,1),fmt(x.m,1)+'%',fmt(x.c/C*100,1)+'%'];}).concat(todo.map(function(x){return [esc(x.n),fmt(x.c,1),'to come','—'];}))},
+note:'Degree bands used: 70%+ first, 60–69% 2.1, 50–59% 2.2, 40–49% third or pass. Many universities weight final-year modules more heavily and round at the boundary, so check your own marks and standards.'};}};
+</script>
+<script src="core.js"></script>
+</body>
+</html>

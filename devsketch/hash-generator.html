@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHA-256 Hash Generator (text &amp; files) | DevSketch</title>
+<meta name="description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files, and check a file against a published checksum. Files never leave your computer.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/devsketch/hash-generator.html">
+<meta property="og:title" content="SHA-256 Hash Generator (text &amp; files) | DevSketch">
+<meta property="og:description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files, and check a file against a published checksum. Files never leave your computer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/devsketch/hash-generator.html">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324292f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%7B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#24292f;--acc-d:#16191d;--acc-l:#9c9fa1;--acc-l2:#e3e3e4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "SHA hash generator", "url": "https://callumgbrown-png.github.io/devsketch/hash-generator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files, and check a file against a published checksum. Files never leave your computer.", "isPartOf": {"@type": "WebSite", "name": "DevSketch", "url": "https://callumgbrown-png.github.io/devsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files are read and hashed by your browser using the Web Crypto API, on your own computer."}}, {"@type": "Question", "name": "Can a hash be reversed?", "acceptedAnswer": {"@type": "Answer", "text": "No. But short or common inputs can be found by guessing, which is why passwords need a special slow hash with a salt."}}, {"@type": "Question", "name": "What is the SHA-256 of an empty string?", "acceptedAnswer": {"@type": "Answer", "text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>{</i>DevSketch</a><nav><a href="./">Base64</a><a href="url-encode.html">URL encode</a><a href="hash-generator.html" class="on">Hash</a><a href="uuid-generator.html">UUID</a><a href="unix-timestamp.html">Timestamp</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>SHA hash generator</h1>
+<p class="lede">Get the SHA-256 (and SHA-1, SHA-384, SHA-512) hash of text or a file, and paste a published checksum to check a download. Files are hashed on your computer, not uploaded.</p>
+<div class="grid">
+<section class="card"><h2>Input</h2><div id="form"></div></section>
+<section class="card"><h2>Hashes</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>What a hash is</h2>
+<p>A cryptographic hash turns any input into a fixed-length fingerprint. The same input always gives the same hash, and changing a single bit changes it completely. SHA-256 of "hello world" is <code>b94d27b9…cde9</code>.</p>
+<h3>Checking a download</h3>
+<p>Software sites often publish a SHA-256 checksum next to the download. Choose the downloaded file here, paste the published checksum into "Compare with" and look for the match. If it doesn't match, the file is damaged or has been changed.</p>
+<p>SHA-1 is broken for security purposes and is shown only for older checksums. Don't use plain hashes to store passwords; use a slow password hash like bcrypt or Argon2. MD5 isn't offered because browsers don't support it and it's insecure.</p>
+<h2>Questions</h2><details><summary>Are my files uploaded?</summary><p>No. Files are read and hashed by your browser using the Web Crypto API, on your own computer.</p></details><details><summary>Can a hash be reversed?</summary><p>No. But short or common inputs can be found by guessing, which is why passwords need a special slow hash with a salt.</p></details><details><summary>What is the SHA-256 of an empty string?</summary><p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.</p></details>
+<h2>More on DevSketch</h2>
+<div class="more"><a href="./"><b>Base64 encoder and decoder</b><span>Encode and decode Base64 (UTF-8)</span></a><a href="url-encode.html"><b>URL encoder and decoder</b><span>Percent-encode and decode</span></a><a href="uuid-generator.html"><b>UUID generator</b><span>Random v4 and time-ordered v7 UUIDs</span></a><a href="unix-timestamp.html"><b>Unix timestamp converter</b><span>Unix time to date and back</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">DevSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+window.TOOL={custom:true,init:function(form,out){
+ form.innerHTML='<label class="field"><span>Text to hash</span><textarea id="t" class="mono" spellcheck="false">hello world</textarea></label><label class="field"><span>Or choose a file</span><input type="file" id="f"></label><label class="field"><span>Output</span><select id="fmt"><option value="hex">Hex (lower case)</option><option value="HEX">Hex (upper case)</option><option value="b64">Base64</option></select></label><label class="field"><span>Compare with (optional)</span><input id="cmp" class="mono" placeholder="Paste an expected hash to check it"></label>';
+ var buf=null, name='';
+ async function run(){ var data=buf||new TextEncoder().encode($('#t').value), f=$('#fmt').value, cmp=$('#cmp').value.trim().toLowerCase(), h='';
+  if(!(window.crypto&&crypto.subtle)){ out.innerHTML='<p class="err">Your browser can only hash on a secure (https) page.</p>'; return; }
+  for(const a of ['SHA-1','SHA-256','SHA-384','SHA-512']){ var d=new Uint8Array(await crypto.subtle.digest(a,data)), s;
+   if(f==='b64'){ s=btoa(String.fromCharCode.apply(null,d)); } else { s=Array.from(d).map(function(x){return x.toString(16).padStart(2,'0');}).join(''); if(f==='HEX') s=s.toUpperCase(); }
+   var ok=cmp&&s.toLowerCase()===cmp; h+='<div class="field"><span style="font-size:13.5px;font-weight:650">'+a+(ok?' <span class="pill">✓ matches</span>':'')+'</span><div style="display:flex;gap:6px"><input readonly class="mono" value="'+s+'"><button type="button" onclick="copyText(this.previousSibling.value,this)">Copy</button></div></div>'; }
+  if(cmp&&h.indexOf('matches')<0) h+='<p class="err">The hash you pasted doesn\'t match any of these.</p>';
+  out.innerHTML=(buf?'<p class="hint">File: '+esc(name)+' ('+fmt(buf.byteLength,0)+' bytes)</p>':'')+h; }
+ $('#t').addEventListener('input',function(){ buf=null; $('#f').value=''; run(); }); $('#fmt').addEventListener('change',run); $('#cmp').addEventListener('input',run);
+ $('#f').addEventListener('change',function(){ var file=this.files[0]; if(!file) return; name=file.name; file.arrayBuffer().then(function(b){ buf=b; run(); }); });
+ run(); }};
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

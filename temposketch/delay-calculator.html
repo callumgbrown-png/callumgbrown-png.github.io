@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPM to ms: Delay &amp; Reverb Time Calculator | TempoSketch</title>
+<meta name="description" content="Convert BPM to milliseconds for delay and reverb settings. Note values from whole notes to 1/64, including dotted and triplet timings, plus pre-delay and decay.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/temposketch/delay-calculator.html">
+<meta property="og:title" content="BPM to ms: Delay &amp; Reverb Time Calculator | TempoSketch">
+<meta property="og:description" content="Convert BPM to milliseconds for delay and reverb settings. Note values from whole notes to 1/64, including dotted and triplet timings, plus pre-delay and decay.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/temposketch/delay-calculator.html">
+<meta name="theme-color" content="#782442">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c23a6b'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#c23a6b;--acc-d:#782442;--acc-l:#e4a6bc;--acc-l2:#f7e5ec}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Delay and reverb time calculator", "url": "https://callumgbrown-png.github.io/temposketch/delay-calculator.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Convert BPM to milliseconds for delay and reverb settings. Note values from whole notes to 1/64, including dotted and triplet timings, plus pre-delay and decay.", "isPartOf": {"@type": "WebSite", "name": "TempoSketch", "url": "https://callumgbrown-png.github.io/temposketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 120 BPM in milliseconds?", "acceptedAnswer": {"@type": "Answer", "text": "500 ms per beat (quarter note), 250 ms per eighth note and 375 ms per dotted eighth."}}, {"@type": "Question", "name": "How do I calculate delay time from BPM?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 60,000 by the BPM for a quarter note, then multiply by the note value: × 0.5 for an eighth, × 0.75 for a dotted eighth."}}, {"@type": "Question", "name": "What is a dotted eighth delay?", "acceptedAnswer": {"@type": "Answer", "text": "A delay three-quarters of a beat long. Played against straight eighths, it creates a galloping, sixteenth-note feel."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>♪</i>TempoSketch</a><nav><a href="./">Tap tempo</a><a href="metronome.html">Metronome</a><a href="delay-calculator.html" class="on">Delay & reverb</a><a href="note-frequency.html">Note frequency</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Delay and reverb time calculator</h1>
+<p class="lede">Turn a song's tempo into delay times in milliseconds for every note value, including dotted and triplet notes, so your echoes land in time.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>BPM to milliseconds</h2>
+<p>One beat (a quarter note) lasts 60,000 ÷ BPM milliseconds: 500 ms at 120 BPM. Halve it for eighth notes, quarter it for sixteenths. A dotted note is 1.5 times as long, and a triplet is two-thirds as long.</p>
+<p>Setting a delay to a note value makes the echoes sit on the beat instead of cluttering the mix. The dotted eighth (375 ms at 120 BPM) gives the rolling, rhythmic delay heard on many guitar parts. For reverb, setting the pre-delay and decay to note values keeps the tail breathing in time with the song.</p>
+<h2>Questions</h2><details><summary>What is 120 BPM in milliseconds?</summary><p>500 ms per beat (quarter note), 250 ms per eighth note and 375 ms per dotted eighth.</p></details><details><summary>How do I calculate delay time from BPM?</summary><p>Divide 60,000 by the BPM for a quarter note, then multiply by the note value: × 0.5 for an eighth, × 0.75 for a dotted eighth.</p></details><details><summary>What is a dotted eighth delay?</summary><p>A delay three-quarters of a beat long. Played against straight eighths, it creates a galloping, sixteenth-note feel.</p></details>
+<h2>More on TempoSketch</h2>
+<div class="more"><a href="./"><b>Tap tempo BPM counter</b><span>Find the BPM of any song</span></a><a href="metronome.html"><b>Online metronome</b><span>Free online metronome</span></a><a href="note-frequency.html"><b>Note frequency calculator</b><span>Notes to Hz and back</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">TempoSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "bpm", "label": "Tempo", "unit": "BPM", "val": 120}],calc:function(v){need(v.bpm>0,'Enter the tempo.'); var q=60000/v.bpm, L=[['Whole (1/1)',4],['Half (1/2)',2],['Quarter (1/4)',1],['Eighth (1/8)',0.5],['Sixteenth (1/16)',0.25],['1/32',0.125],['1/64',0.0625]];
+return {kpis:[['Quarter note',fmt(q,1)+' ms','1 beat',1],['Dotted eighth',fmt(q*0.75,1)+' ms','the classic "U2" delay'],['Eighth note',fmt(q/2,1)+' ms',''],['One bar of 4/4',fmt(q*4/1000,3)+' s','']],
+table:{h:['Note','Straight (ms)','Dotted (ms)','Triplet (ms)','Hz'],r:L.map(function(x){var t=q*x[1];return [x[0],fmt(t,1),fmt(t*1.5,1),fmt(t*2/3,1),fmt(1000/t,2)];})},
+html:'<p><b>Reverb starting points at '+v.bpm+' BPM:</b> pre-delay '+fmt(q/16,1)+'–'+fmt(q/8,1)+' ms (1/64 to 1/32 note); decay about '+fmt(q*2/1000,2)+' s (half note) for a tight sound or '+fmt(q*4/1000,2)+' s (one bar) for a big one.</p>'};}};
+</script>
+<script src="core.js"></script>
+</body>
+</html>

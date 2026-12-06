@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ND Filter Calculator: Long Exposure Times | LensSketch</title>
+<meta name="description" content="Work out the shutter speed with an ND filter. Enter your metered shutter speed and the filter strength (ND8, ND64, ND1000, 6, 10 or 15 stops) for the long-exposure time.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/lenssketch/nd-filter.html">
+<meta property="og:title" content="ND Filter Calculator: Long Exposure Times | LensSketch">
+<meta property="og:description" content="Work out the shutter speed with an ND filter. Enter your metered shutter speed and the filter strength (ND8, ND64, ND1000, 6, 10 or 15 stops) for the long-exposure time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/lenssketch/nd-filter.html">
+<meta name="theme-color" content="#703e1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b5642d'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#b5642d;--acc-d:#703e1c;--acc-l:#deb9a0;--acc-l2:#f5ebe4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ND filter exposure calculator", "url": "https://callumgbrown-png.github.io/lenssketch/nd-filter.html", "applicationCategory": "PhotographyApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Work out the shutter speed with an ND filter. Enter your metered shutter speed and the filter strength (ND8, ND64, ND1000, 6, 10 or 15 stops) for the long-exposure time.", "isPartOf": {"@type": "WebSite", "name": "LensSketch", "url": "https://callumgbrown-png.github.io/lenssketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long is 1/125 with a 10 stop ND filter?", "acceptedAnswer": {"@type": "Answer", "text": "About 8 seconds (1/125 × 1,024)."}}, {"@type": "Question", "name": "What does ND1000 mean?", "acceptedAnswer": {"@type": "Answer", "text": "It lets through 1/1000th of the light, which is 10 stops (2¹⁰ = 1,024)."}}, {"@type": "Question", "name": "Can I meter through an ND filter?", "acceptedAnswer": {"@type": "Answer", "text": "Up to about 6 stops, usually. With 10 or more stops, autofocus and metering struggle, so meter and focus first, then add the filter and use this calculator."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>L</i>LensSketch</a><nav><a href="./">Depth of field</a><a href="nd-filter.html" class="on">ND filter</a><a href="print-size.html">Print size & DPI</a><a href="aspect-ratio.html">Aspect ratio</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>ND filter exposure calculator</h1>
+<p class="lede">Meter without the filter, then enter that shutter speed and the filter strength to get your long-exposure time.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>How ND filters change exposure</h2>
+<p>A neutral density filter cuts the light by a set number of stops. Each stop halves the light, so the shutter must stay open twice as long. The new time is the old time × 2^stops. A 10-stop filter (ND1000) multiplies the exposure by 1,024: 1/60 s becomes about 17 seconds.</p>
+<table><tr><th>Name</th><th>Stops</th><th>Factor</th></tr><tr><td>ND8</td><td>3</td><td>×8</td></tr><tr><td>ND64</td><td>6</td><td>×64</td></tr><tr><td>ND1000</td><td>10</td><td>×1,000</td></tr><tr><td>ND32000</td><td>15</td><td>×32,000</td></tr></table>
+<p>Stacking filters adds their stops together. Long exposures smooth water and blur clouds, and in bright daylight they let you shoot video at a wide aperture.</p>
+<h2>Questions</h2><details><summary>How long is 1/125 with a 10 stop ND filter?</summary><p>About 8 seconds (1/125 × 1,024).</p></details><details><summary>What does ND1000 mean?</summary><p>It lets through 1/1000th of the light, which is 10 stops (2¹⁰ = 1,024).</p></details><details><summary>Can I meter through an ND filter?</summary><p>Up to about 6 stops, usually. With 10 or more stops, autofocus and metering struggle, so meter and focus first, then add the filter and use this calculator.</p></details>
+<h2>More on LensSketch</h2>
+<div class="more"><a href="./"><b>Depth of field calculator</b><span>Near, far and hyperfocal distance</span></a><a href="print-size.html"><b>Print size and DPI calculator</b><span>How big you can print a photo</span></a><a href="aspect-ratio.html"><b>Aspect ratio calculator</b><span>Resize and crop to a ratio</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">LensSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "t", "label": "Shutter speed without the filter", "type": "text", "val": "1/60", "hint": "Like 1/125, 1/4 or 2"}, {"id": "nd", "label": "Filter", "type": "sel", "opts": [["1", "ND2 (1 stop)"], ["2", "ND4 (2 stops)"], ["3", "ND8 (3 stops)"], ["4", "ND16 (4 stops)"], ["6", "ND64 (6 stops)"], ["10", "ND1000 (10 stops)"], ["15", "ND32000 (15 stops)"], ["c", "Custom stops"]], "val": "10"}, {"group": [{"id": "cs", "label": "Custom stops", "val": ""}, {"id": "extra", "label": "Stack a second filter", "unit": "stops", "val": 0}]}],calc:function(v){var t=shutter(v.t); need(t>0,'Enter a shutter speed like 1/60 or 2.'); var st=(v.nd==='c'?v.cs:+v.nd)+(v.extra||0); need(st>=0,'Enter the filter strength in stops.');
+var T=t*Math.pow(2,st), rows=[]; [1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1].forEach(function(b){rows.push([showT(b),showT(b*Math.pow(2,st))]);});
+return {kpis:[['Exposure with filter',showT(T),fmt(T,1)+' seconds',1],['Filter strength',st+' stops','ND'+fmt(Math.pow(2,st),0)+' · optical density '+fmt(st*0.301,1)],['Light let through',fmt(100/Math.pow(2,st),st>9?4:2)+'%','']],table:{h:['Without filter','With '+st+' stops'],r:rows},
+note:T>30?'Over 30 seconds you need Bulb mode and a remote release or timer. Cover the viewfinder to stop stray light.':'Use a tripod and the self-timer or a remote release to avoid shake.'};}};
+function shutter(s){ s=String(s).trim().replace(/s$/,''); if(/^1\/\d+(\.\d+)?$/.test(s)) return 1/parseFloat(s.slice(2)); var x=parseFloat(s); return x>0?x:NaN; }
+function showT(t){ if(t<0.5) { var d=Math.round(1/t); return '1/'+d+' s'; } if(t<60) return fmt(t,1)+' s'; var m=Math.floor(t/60), s=Math.round(t%60); if(t<3600) return m+' min '+s+' s'; return Math.floor(t/3600)+' h '+Math.round(t%3600/60)+' min'; }
+function gcd(a,b){ return b?gcd(b,a%b):a; }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

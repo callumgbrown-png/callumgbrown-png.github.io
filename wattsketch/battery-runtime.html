@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Runtime Calculator (Ah, Wh, power banks) | WattSketch</title>
+<meta name="description" content="How long will a battery last? Enter capacity in Ah, mAh or Wh, the voltage and the load in watts to get runtime for leisure batteries, power stations and power banks.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/wattsketch/battery-runtime.html">
+<meta property="og:title" content="Battery Runtime Calculator (Ah, Wh, power banks) | WattSketch">
+<meta property="og:description" content="How long will a battery last? Enter capacity in Ah, mAh or Wh, the voltage and the load in watts to get runtime for leisure batteries, power stations and power banks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/wattsketch/battery-runtime.html">
+<meta name="theme-color" content="#7a5600">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c48a00'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#c48a00;--acc-d:#7a5600;--acc-l:#e4ca8c;--acc-l2:#f7f0de}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Battery runtime calculator", "url": "https://callumgbrown-png.github.io/wattsketch/battery-runtime.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "How long will a battery last? Enter capacity in Ah, mAh or Wh, the voltage and the load in watts to get runtime for leisure batteries, power stations and power banks.", "isPartOf": {"@type": "WebSite", "name": "WattSketch", "url": "https://callumgbrown-png.github.io/wattsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long will a 100Ah battery run a 60W load?", "acceptedAnswer": {"@type": "Answer", "text": "About 10 hours from a 12 V lead-acid battery using half its capacity, or about 18 hours from a lithium battery."}}, {"@type": "Question", "name": "How many phone charges is a 20,000mAh power bank?", "acceptedAnswer": {"@type": "Answer", "text": "About 4: it holds 74 Wh, about 63 Wh gets out, and a phone battery is roughly 15 Wh."}}, {"@type": "Question", "name": "Why can't I use all of a lead-acid battery?", "acceptedAnswer": {"@type": "Answer", "text": "Discharging below about 50% shortens its life dramatically. Lithium batteries handle deep discharge much better."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>W</i>WattSketch</a><nav><a href="./">Appliance cost</a><a href="home-energy.html">Whole home</a><a href="battery-runtime.html" class="on">Battery runtime</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Battery runtime calculator</h1>
+<p class="lede">Work out how long a leisure battery, portable power station or power bank will run a device, allowing for inverter losses and usable depth of discharge.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Ah, mAh and Wh</h2>
+<p>Battery capacity in amp-hours (Ah) or milliamp-hours (mAh) only means something with the voltage. Watt-hours (Wh) = Ah × volts. A 100 Ah 12 V leisure battery stores 1,200 Wh. A 20,000 mAh power bank stores 20 × 3.7 = 74 Wh, because capacity is quoted at the internal cell voltage.</p>
+<p>Runtime = usable Wh ÷ load in watts. Lead-acid batteries shouldn't be run below about half charge if you want them to last, while lithium (LiFePO4) can use 80–90%. An inverter to run 230 V appliances wastes about 10–15%, and a power bank loses about 15% converting to USB voltage.</p>
+<h2>Questions</h2><details><summary>How long will a 100Ah battery run a 60W load?</summary><p>About 10 hours from a 12 V lead-acid battery using half its capacity, or about 18 hours from a lithium battery.</p></details><details><summary>How many phone charges is a 20,000mAh power bank?</summary><p>About 4: it holds 74 Wh, about 63 Wh gets out, and a phone battery is roughly 15 Wh.</p></details><details><summary>Why can&#x27;t I use all of a lead-acid battery?</summary><p>Discharging below about 50% shortens its life dramatically. Lithium batteries handle deep discharge much better.</p></details>
+<h2>More on WattSketch</h2>
+<div class="more"><a href="./"><b>Appliance running cost calculator</b><span>What one appliance costs to run</span></a><a href="home-energy.html"><b>Home electricity usage calculator</b><span>Add up all your appliances</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">WattSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"group": [{"id": "cap", "label": "Capacity", "val": 100}, {"id": "cu", "label": "Unit", "type": "sel", "opts": [["ah", "Ah"], ["mah", "mAh"], ["wh", "Wh"]], "val": "ah"}]}, {"id": "volt", "label": "Battery voltage", "unit": "V", "val": 12, "hint": "12 V leisure battery, 3.7 V for power bank cells, 3.85 V phones"}, {"id": "chem", "label": "Battery type", "type": "sel", "opts": [["0.5", "Lead-acid / AGM (use 50%)"], ["0.9", "Lithium (LiFePO4) (use 90%)"], ["0.85", "Power bank (about 85% gets out)"], ["1", "Use all of it"]], "val": "0.5"}, {"group": [{"id": "load", "label": "Load", "unit": "watts", "val": 60}, {"id": "inv", "label": "Through an inverter (230 V)", "type": "sel", "opts": [["0.88", "Yes (about 88% efficient)"], ["1", "No, DC / USB"]], "val": "1"}]}],calc:function(v){need(v.cap>0&&v.load>0,'Enter capacity and load.'); var wh=v.cu==='wh'?v.cap:(v.cu==='mah'?v.cap/1000:v.cap)*v.volt; need(wh>0,'Enter the battery voltage.');
+var use=wh*(+v.chem)*(+v.inv), hrs=use/v.load; function hm(h){ return h<1?Math.round(h*60)+' min':Math.floor(h)+' h '+Math.round(h%1*60)+' min'; }
+var rows=[5,10,20,50,100,300,500,1000].map(function(w){return [w+' W',hm(use/w)];});
+return {kpis:[['Runtime',hm(hrs),fmt(hrs,1)+' hours',1],['Energy stored',fmt(wh,0)+' Wh',''],['Usable energy',fmt(use,0)+' Wh','after depth of discharge and losses'],['Phone charges (≈15 Wh)',fmt(use/15,1),'roughly']],table:{h:['Load','Runtime'],r:rows}};}};
+</script>
+<script src="core.js"></script>
+</body>
+</html>

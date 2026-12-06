@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic Equation Solver with Steps | MathSketch</title>
+<meta name="description" content="Solve ax² + bx + c = 0 with the quadratic formula. Shows the discriminant, real or complex roots, the vertex, and the working, plus a graph of the parabola.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/mathsketch/quadratic-solver.html">
+<meta property="og:title" content="Quadratic Equation Solver with Steps | MathSketch">
+<meta property="og:description" content="Solve ax² + bx + c = 0 with the quadratic formula. Shows the discriminant, real or complex roots, the vertex, and the working, plus a graph of the parabola.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/mathsketch/quadratic-solver.html">
+<meta name="theme-color" content="#075645">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b8a6f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#0b8a6f;--acc-d:#075645;--acc-l:#91cabe;--acc-l2:#dff0ec}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Quadratic equation solver", "url": "https://callumgbrown-png.github.io/mathsketch/quadratic-solver.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Solve ax² + bx + c = 0 with the quadratic formula. Shows the discriminant, real or complex roots, the vertex, and the working, plus a graph of the parabola.", "isPartOf": {"@type": "WebSite", "name": "MathSketch", "url": "https://callumgbrown-png.github.io/mathsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if a is 0?", "acceptedAnswer": {"@type": "Answer", "text": "Then it's a linear equation bx + c = 0, with the single answer x = −c ÷ b."}}, {"@type": "Question", "name": "What does a negative discriminant mean?", "acceptedAnswer": {"@type": "Answer", "text": "The parabola never crosses the x-axis, so there are no real solutions, only complex ones."}}, {"@type": "Question", "name": "How do I solve a quadratic by factorising?", "acceptedAnswer": {"@type": "Answer", "text": "Find two numbers that multiply to ac and add to b. For x² − 3x − 10, those are −5 and 2, giving (x − 5)(x + 2)."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>%</i>MathSketch</a><nav><a href="./">Percentage</a><a href="fraction-calculator.html">Fractions</a><a href="quadratic-solver.html" class="on">Quadratic</a><a href="ratio-calculator.html">Ratio</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Quadratic equation solver</h1>
+<p class="lede">Enter a, b and c to solve ax² + bx + c = 0. You get the roots (real or complex), the discriminant, the vertex and a graph, with the working shown.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>The quadratic formula</h2>
+<p>Any equation ax² + bx + c = 0 (with a ≠ 0) is solved by x = (−b ± √(b² − 4ac)) ÷ 2a. The part under the square root, b² − 4ac, is the <b>discriminant</b>, and its sign tells you what kind of roots there are:</p>
+<ul><li>Positive: two different real roots (the parabola crosses the x-axis twice).</li><li>Zero: one repeated root (it touches the axis).</li><li>Negative: no real roots, but two complex roots p ± qi.</li></ul>
+<p>Example: x² − 3x − 10 = 0 has D = 9 + 40 = 49, so x = (3 ± 7) ÷ 2, giving x = 5 and x = −2. That factorises as (x − 5)(x + 2).</p>
+<p>The vertex, the turning point of the parabola, is at x = −b ÷ 2a.</p>
+<h2>Questions</h2><details><summary>What if a is 0?</summary><p>Then it's a linear equation bx + c = 0, with the single answer x = −c ÷ b.</p></details><details><summary>What does a negative discriminant mean?</summary><p>The parabola never crosses the x-axis, so there are no real solutions, only complex ones.</p></details><details><summary>How do I solve a quadratic by factorising?</summary><p>Find two numbers that multiply to ac and add to b. For x² − 3x − 10, those are −5 and 2, giving (x − 5)(x + 2).</p></details>
+<h2>More on MathSketch</h2>
+<div class="more"><a href="./"><b>Percentage calculator</b><span>Percent of, percentage change and more</span></a><a href="fraction-calculator.html"><b>Fraction calculator</b><span>Add, subtract, multiply and divide fractions</span></a><a href="ratio-calculator.html"><b>Ratio calculator</b><span>Solve and scale ratios</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">MathSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"group": [{"id": "a", "label": "a", "val": 1}, {"id": "b", "label": "b", "val": -3}, {"id": "c", "label": "c", "val": -10}]}],calc:function(v){need(!isNaN(v.a)&&!isNaN(v.b)&&!isNaN(v.c),'Enter a, b and c.'); need(v.a!==0,'a can\'t be 0, otherwise it isn\'t a quadratic.'); var a=v.a,b=v.b,c=v.c,D=b*b-4*a*c, vx=-b/(2*a), vy=a*vx*vx+b*vx+c, roots, k;
+function n(x){ return sig(Math.abs(x)<1e-12?0:x,8); }
+if(D>0){ var r1=(-b-Math.sqrt(D))/(2*a), r2=(-b+Math.sqrt(D))/(2*a); roots=[Math.min(r1,r2),Math.max(r1,r2)]; k=[['Roots','x = '+n(roots[0])+' and x = '+n(roots[1]),'two real roots',1]]; }
+else if(D===0){ roots=[vx]; k=[['Root','x = '+n(vx),'one repeated root',1]]; }
+else { var re=-b/(2*a), im=Math.sqrt(-D)/(2*Math.abs(a)); roots=[]; k=[['Roots','x = '+n(re)+' ± '+n(im)+'i','two complex roots',1]]; }
+k.push(['Discriminant b² − 4ac',n(D),D>0?'positive':D===0?'zero':'negative'],['Vertex','('+n(vx)+', '+n(vy)+')',a>0?'minimum':'maximum'],['Axis of symmetry','x = '+n(vx),'']);
+if(D>=0&&roots.length===2) k.push(['Factored',(a!==1?n(a):'')+'(x '+(roots[0]<0?'+ '+n(-roots[0]):'− '+n(roots[0]))+')(x '+(roots[1]<0?'+ '+n(-roots[1]):'− '+n(roots[1]))+')','']);
+var span=Math.max(4,Math.abs(D>=0&&roots.length?roots[roots.length-1]-roots[0]:0)*0.8+2), x0=vx-span, x1=vx+span, pts=[], ys=[]; for(var i=0;i<=80;i++){ var x=x0+(x1-x0)*i/80, y=a*x*x+b*x+c; pts.push([x,y]); ys.push(y); }
+var ymin=Math.min.apply(0,ys.concat([0])), ymax=Math.max.apply(0,ys.concat([0])), W=420, H=240, sx=function(x){return (x-x0)/(x1-x0)*W;}, sy=function(y){return H-(y-ymin)/(ymax-ymin||1)*H;};
+var svg='<svg viewBox="-10 -10 '+(W+20)+' '+(H+20)+'" style="width:100%;max-width:460px"><line x1="0" x2="'+W+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="#999"/>'+(x0<0&&x1>0?'<line y1="0" y2="'+H+'" x1="'+sx(0)+'" x2="'+sx(0)+'" stroke="#999"/>':'')+'<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="'+pts.map(function(p){return sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1);}).join(' ')+'"/>'+roots.map(function(r){return '<circle cx="'+sx(r)+'" cy="'+sy(0)+'" r="4" fill="var(--acc-d)"/>';}).join('')+'</svg>';
+return {kpis:k,html:'<div class="steps"><div class="eq">x = (−b ± √(b² − 4ac)) ÷ 2a\n  = ('+n(-b)+' ± √('+n(b*b)+(4*a*c<0?' + '+n(-4*a*c):' − '+n(4*a*c))+')) ÷ '+n(2*a)+'\n  = ('+n(-b)+' ± √'+n(D)+') ÷ '+n(2*a)+'</div></div>'+svg};}};
+</script>
+<script src="core.js"></script>
+</body>
+</html>

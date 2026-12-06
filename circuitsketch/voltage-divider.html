@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage Divider Calculator | CircuitSketch</title>
+<meta name="description" content="Free voltage divider calculator. Find the output voltage of two resistors, or the R2 needed for a target voltage, with the nearest standard values.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/circuitsketch/voltage-divider.html">
+<meta property="og:title" content="Voltage Divider Calculator | CircuitSketch">
+<meta property="og:description" content="Free voltage divider calculator. Find the output voltage of two resistors, or the R2 needed for a target voltage, with the nearest standard values.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/circuitsketch/voltage-divider.html">
+<meta name="theme-color" content="#243b7a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a5fc4'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#3a5fc4;--acc-d:#243b7a;--acc-l:#a6b7e4;--acc-l2:#e5eaf7}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Voltage divider calculator", "url": "https://callumgbrown-png.github.io/circuitsketch/voltage-divider.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free voltage divider calculator. Find the output voltage of two resistors, or the R2 needed for a target voltage, with the nearest standard values.", "isPartOf": {"@type": "WebSite", "name": "CircuitSketch", "url": "https://callumgbrown-png.github.io/circuitsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get 3.3V from 5V with resistors?", "acceptedAnswer": {"@type": "Answer", "text": "Use R1 = 10 kΩ and R2 = 20 kΩ (about 3.33 V), or 1 kΩ and 2 kΩ. Fine for logic signals, not for powering a circuit."}}, {"@type": "Question", "name": "Why does my divider voltage drop when I connect a load?", "acceptedAnswer": {"@type": "Answer", "text": "The load is in parallel with R2, which lowers its effective resistance. Use smaller resistors, a buffer op-amp or a voltage regulator."}}, {"@type": "Question", "name": "What resistor values should I use?", "acceptedAnswer": {"@type": "Answer", "text": "For sensing, 10 kΩ to 100 kΩ keeps the current small. Lower values are stiffer but waste more power."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>Ω</i>CircuitSketch</a><nav><a href="./">Ohm's law</a><a href="resistor-colour-code.html">Colour code</a><a href="led-resistor.html">LED resistor</a><a href="voltage-divider.html" class="on">Voltage divider</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Voltage divider calculator</h1>
+<p class="lede">Find the output of a two-resistor voltage divider, or choose a target voltage to get the R2 value you need.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>How a voltage divider works</h2>
+<p>Two resistors in series share the input voltage in proportion to their resistance. The output, taken across the bottom resistor, is <code>Vout = Vin × R2 ÷ (R1 + R2)</code>. To hit a target voltage, rearrange: <code>R2 = R1 × Vout ÷ (Vin − Vout)</code>.</p>
+<p>Dividers are good for scaling a voltage down for a microcontroller's analogue input, for example 12 V down to 3.3 V. They're no good for powering anything, because the output sags as soon as current is drawn. Use a regulator for that.</p>
+<h2>Questions</h2><details><summary>How do I get 3.3V from 5V with resistors?</summary><p>Use R1 = 10 kΩ and R2 = 20 kΩ (about 3.33 V), or 1 kΩ and 2 kΩ. Fine for logic signals, not for powering a circuit.</p></details><details><summary>Why does my divider voltage drop when I connect a load?</summary><p>The load is in parallel with R2, which lowers its effective resistance. Use smaller resistors, a buffer op-amp or a voltage regulator.</p></details><details><summary>What resistor values should I use?</summary><p>For sensing, 10 kΩ to 100 kΩ keeps the current small. Lower values are stiffer but waste more power.</p></details>
+<h2>More on CircuitSketch</h2>
+<div class="more"><a href="./"><b>Ohm's law calculator</b><span>Voltage, current, resistance and power</span></a><a href="resistor-colour-code.html"><b>Resistor colour code calculator</b><span>4 and 5 band resistor colours</span></a><a href="led-resistor.html"><b>LED resistor calculator</b><span>Series resistor for LEDs</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">CircuitSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "mode", "label": "Find", "type": "sel", "opts": [["out", "Output voltage from R1 and R2"], ["r2", "R2 for a target output"]], "val": "out"}, {"id": "vin", "label": "Input voltage", "unit": "V", "val": 12}, {"group": [{"id": "r1", "label": "R1 (top)", "unit": "\u03a9", "val": 10000}, {"id": "r2", "label": "R2 (bottom)", "unit": "\u03a9", "val": 4700}]}, {"id": "vt", "label": "Target output (for R2 mode)", "unit": "V", "val": 3.3}],calc:function(v){need(v.vin>0&&v.r1>0,'Enter the input voltage and R1.');
+if(v.mode==='r2'){ need(v.vt>0&&v.vt<v.vin,'The target must be between 0 and the input voltage.'); var R2=v.r1*v.vt/(v.vin-v.vt), a=nearest(R2,E24,false), vo=v.vin*a/(v.r1+a);
+ return {kpis:[['R2 needed',ohms(R2),'',1],['Nearest E24',ohms(a),'gives '+fmt(vo,3)+' V'],['Current',eng(v.vin/(v.r1+R2),'A'),'through the divider']],html:'<div class="steps"><div class="eq">R2 = R1 × Vout ÷ (Vin − Vout)</div></div>'}; }
+need(v.r2>0,'Enter R2.'); var vo=v.vin*v.r2/(v.r1+v.r2), i=v.vin/(v.r1+v.r2);
+return {kpis:[['Output voltage',fmt(vo,3)+' V','',1],['Ratio',fmt(v.r2/(v.r1+v.r2),4),''],['Current',eng(i,'A'),''],['Power in R1 / R2',eng(i*i*v.r1,'W')+' / '+eng(i*i*v.r2,'W'),'']],
+html:'<div class="steps"><div class="eq">Vout = Vin × R2 ÷ (R1 + R2) = '+v.vin+' × '+v.r2+' ÷ '+(v.r1+v.r2)+'</div></div>',note:'This assumes nothing draws current from the output. A load in parallel with R2 lowers the voltage, so keep the load at least 10 times R2.'};}};
+var E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2], E24=[1,1.1,1.2,1.3,1.5,1.6,1.8,2,2.2,2.4,2.7,3,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1];
+function ohms(r){ if(!isFinite(r)) return '–'; if(r>=1e6) return sig(r/1e6,3)+' MΩ'; if(r>=1e3) return sig(r/1e3,3)+' kΩ'; return sig(r,3)+' Ω'; }
+function eng(x,u){ if(!isFinite(x)) return '–'; var a=Math.abs(x); if(a===0) return '0 '+u; if(a>=1e6) return sig(x/1e6,4)+' M'+u; if(a>=1e3) return sig(x/1e3,4)+' k'+u; if(a>=1) return sig(x,4)+' '+u; if(a>=1e-3) return sig(x*1e3,4)+' m'+u; return sig(x*1e6,4)+' µ'+u; }
+function nearest(r, series, up){ var d=Math.pow(10,Math.floor(Math.log10(r))), best=null; [d/10,d,d*10].forEach(function(dec){ series.forEach(function(m){ var x=Math.round(m*dec*1e6)/1e6; if(up && x<r*0.9999) return; if(best===null || Math.abs(Math.log(x/r))<Math.abs(Math.log(best/r))) best=x; }); }); return best; }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

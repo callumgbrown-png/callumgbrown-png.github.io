@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Team Generator: Split Names into Teams | PartySketch</title>
+<meta name="description" content="Split a list of names into random, evenly sized teams. Choose the number of teams or people per team, shuffle again, and copy the result.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/partysketch/team-generator.html">
+<meta property="og:title" content="Random Team Generator: Split Names into Teams | PartySketch">
+<meta property="og:description" content="Split a list of names into random, evenly sized teams. Choose the number of teams or people per team, shuffle again, and copy the result.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/partysketch/team-generator.html">
+<meta name="theme-color" content="#8d361d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4572e'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#e4572e;--acc-d:#8d361d;--acc-l:#f3b3a1;--acc-l2:#fbe9e4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Random team generator", "url": "https://callumgbrown-png.github.io/partysketch/team-generator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Split a list of names into random, evenly sized teams. Choose the number of teams or people per team, shuffle again, and copy the result.", "isPartOf": {"@type": "WebSite", "name": "PartySketch", "url": "https://callumgbrown-png.github.io/partysketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the teams really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They use crypto.getRandomValues, the same random source browsers use for security."}}, {"@type": "Question", "name": "Can I make teams of a set size?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose 'People per team'. If the numbers don't divide evenly, some teams have one fewer."}}, {"@type": "Question", "name": "Can I balance teams by skill?", "acceptedAnswer": {"@type": "Answer", "text": "Not automatically. List the strongest players first and deal them out by hand, then shuffle the rest."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>🎲</i>PartySketch</a><nav><a href="./">Secret Santa</a><a href="team-generator.html" class="on">Team generator</a><a href="dice-roller.html">Dice roller</a><a href="name-picker.html">Name picker</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Random team generator</h1>
+<p class="lede">Paste a list of names and split them into random teams of even size. Pick the number of teams or the team size.</p>
+<div class="grid">
+<section class="card"><h2>Names</h2><div id="form"></div></section>
+<section class="card"><h2>Teams</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Fair, random teams</h2>
+<p>The list is shuffled with a cryptographically secure random number generator, then people are dealt into teams one at a time, like dealing cards. That keeps team sizes within one person of each other. 12 people in 3 teams gives three teams of 4; 13 people gives 5, 4 and 4.</p>
+<p>Useful for five-a-side, quiz nights, classroom groups and workshop breakout rooms.</p>
+<h2>Questions</h2><details><summary>Are the teams really random?</summary><p>Yes. They use crypto.getRandomValues, the same random source browsers use for security.</p></details><details><summary>Can I make teams of a set size?</summary><p>Yes. Choose 'People per team'. If the numbers don't divide evenly, some teams have one fewer.</p></details><details><summary>Can I balance teams by skill?</summary><p>Not automatically. List the strongest players first and deal them out by hand, then shuffle the rest.</p></details>
+<h2>More on PartySketch</h2>
+<div class="more"><a href="./"><b>Secret Santa generator</b><span>Draw names with a private link each</span></a><a href="dice-roller.html"><b>Dice roller</b><span>Roll d4 to d100, any number of dice</span></a><a href="name-picker.html"><b>Random name picker</b><span>Pick a random name or option</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">PartySketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+function rnd(n){ var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function names(s){ return String(s).split(/\n|,/).map(function(x){return x.trim();}).filter(Boolean); }
+
+window.TOOL={inputs:[{id:'t',label:'Names (one per line or comma-separated)',type:'area',val:'Aoife\nBen\nCiara\nDaniel\nEimear\nFinn\nGráinne\nHarry\nIsla\nJack\nKate\nLiam'},
+ {group:[{id:'by',label:'Split by',type:'sel',opts:[['n','Number of teams'],['s','People per team']],val:'n'},{id:'k',label:'How many',val:3}]},
+ {html:'<div class="btns"><button type="button" class="pri" id="again">Shuffle again</button></div>'}],
+calc:function(v){ var L=names(v.t); need(L.length>=2,'Enter at least two names.'); var k=Math.max(1,Math.round(v.k)||1), n=v.by==='n'?Math.min(k,L.length):Math.ceil(L.length/k), S=shuffle(L), T=[]; for(var i=0;i<n;i++) T.push([]); S.forEach(function(x,i){ T[i%n].push(x); });
+ var COLS=['#e76f51','#2a9d8f','#e9c46a','#264653','#8e44ad','#3a86ff','#fb5607','#06d6a0'], plain=T.map(function(t,i){return 'Team '+(i+1)+': '+t.join(', ');}).join('\n');
+ return {html:'<div class="kpis">'+T.map(function(t,i){return '<div class="kpi" style="border-top:5px solid '+COLS[i%8]+'"><span>Team '+(i+1)+' · '+t.length+'</span><b style="font-size:16px;line-height:1.5">'+t.map(esc).join('<br>')+'</b></div>';}).join('')+'</div><div class="btns"><button type="button" onclick="copyText(this.dataset.t,this)" data-t="'+esc(plain)+'">Copy teams</button></div>'}; },
+setup:function(form,run){ form.addEventListener('click',function(e){ if(e.target.id==='again') run(); }); }};
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

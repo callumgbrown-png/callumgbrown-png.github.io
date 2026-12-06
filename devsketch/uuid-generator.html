@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UUID Generator (v4 &amp; v7, bulk) | DevSketch</title>
+<meta name="description" content="Generate random UUID v4 or time-ordered UUID v7 identifiers, one or up to 1,000 at a time, using your browser&#x27;s secure random number generator.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/devsketch/uuid-generator.html">
+<meta property="og:title" content="UUID Generator (v4 &amp; v7, bulk) | DevSketch">
+<meta property="og:description" content="Generate random UUID v4 or time-ordered UUID v7 identifiers, one or up to 1,000 at a time, using your browser&#x27;s secure random number generator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/devsketch/uuid-generator.html">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324292f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%7B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#24292f;--acc-d:#16191d;--acc-l:#9c9fa1;--acc-l2:#e3e3e4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "UUID generator", "url": "https://callumgbrown-png.github.io/devsketch/uuid-generator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Generate random UUID v4 or time-ordered UUID v7 identifiers, one or up to 1,000 at a time, using your browser's secure random number generator.", "isPartOf": {"@type": "WebSite", "name": "DevSketch", "url": "https://callumgbrown-png.github.io/devsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these UUIDs unique?", "acceptedAnswer": {"@type": "Answer", "text": "For practical purposes, yes. You'd need to generate billions per second for many years before a v4 collision became likely."}}, {"@type": "Question", "name": "Should I use UUID v4 or v7?", "acceptedAnswer": {"@type": "Answer", "text": "v7 for database keys and anything you'll sort or index; v4 when the ID mustn't reveal when it was created."}}, {"@type": "Question", "name": "Is a GUID the same as a UUID?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GUID is Microsoft's name for the same format."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>{</i>DevSketch</a><nav><a href="./">Base64</a><a href="url-encode.html">URL encode</a><a href="hash-generator.html">Hash</a><a href="uuid-generator.html" class="on">UUID</a><a href="unix-timestamp.html">Timestamp</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>UUID generator</h1>
+<p class="lede">Generate random version 4 UUIDs, or time-ordered version 7 UUIDs that sort by creation time, one at a time or in bulk.</p>
+<div class="grid">
+<section class="card"><h2>Options</h2><div id="form"></div></section>
+<section class="card"><h2>UUIDs</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>UUID v4 and v7</h2>
+<p>A UUID is a 128-bit identifier written as 32 hex digits in five groups, like <code>f47ac10b-58cc-4372-a567-0e02b2c3d479</code>. <b>Version 4</b> is 122 random bits: the chance of two ever clashing is negligible. <b>Version 7</b> (RFC 9562, 2024) starts with a millisecond timestamp, so new IDs sort after old ones. That keeps database indexes compact and fast, which makes v7 a good default for primary keys.</p>
+<p>These UUIDs come from <code>crypto.getRandomValues</code>, the browser's cryptographically secure generator.</p>
+<h2>Questions</h2><details><summary>Are these UUIDs unique?</summary><p>For practical purposes, yes. You'd need to generate billions per second for many years before a v4 collision became likely.</p></details><details><summary>Should I use UUID v4 or v7?</summary><p>v7 for database keys and anything you'll sort or index; v4 when the ID mustn't reveal when it was created.</p></details><details><summary>Is a GUID the same as a UUID?</summary><p>Yes. GUID is Microsoft's name for the same format.</p></details>
+<h2>More on DevSketch</h2>
+<div class="more"><a href="./"><b>Base64 encoder and decoder</b><span>Encode and decode Base64 (UTF-8)</span></a><a href="url-encode.html"><b>URL encoder and decoder</b><span>Percent-encode and decode</span></a><a href="hash-generator.html"><b>SHA hash generator</b><span>SHA-1, SHA-256, SHA-512 of text or files</span></a><a href="unix-timestamp.html"><b>Unix timestamp converter</b><span>Unix time to date and back</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">DevSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+window.TOOL={inputs:[{group:[{id:'n',label:'How many',val:5},{id:'ver',label:'Version',type:'sel',opts:[['4','v4 (random)'],['7','v7 (time-ordered)']],val:'4'}]},
+ {group:[{id:'up',label:'Upper case',type:'chk',val:false},{id:'nod',label:'No hyphens',type:'chk',val:false}]},{html:'<div class="btns"><button type="button" class="pri" id="again">Generate new</button></div>'}],
+calc:function(v){ var n=Math.max(1,Math.min(1000,Math.round(v.n)||1)), L=[];
+ for(var i=0;i<n;i++){ var b=crypto.getRandomValues(new Uint8Array(16));
+  if(v.ver==='7'){ var ms=Date.now()+i; for(var j=5;j>=0;j--){ b[j]=ms%256; ms=Math.floor(ms/256);} b[6]=(b[6]&0x0f)|0x70; } else b[6]=(b[6]&0x0f)|0x40;
+  b[8]=(b[8]&0x3f)|0x80; var h=Array.from(b).map(function(x){return x.toString(16).padStart(2,'0');}).join(''), s=v.nod?h:h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20); L.push(v.up?s.toUpperCase():s); }
+ return {html:outBox(L.join('\n'))}; },
+setup:function(form,run){ form.addEventListener('click',function(e){ if(e.target.id==='again') run(); }); }};
+
+function outBox(t, name){ return '<textarea readonly class="mono" style="min-height:150px">'+esc(t)+'</textarea><div class="btns"><button type="button" onclick="copyText(this.parentNode.previousSibling.value,this)">Copy</button></div>'; }
+function b64enc(s){ var b=new TextEncoder().encode(s), bin=''; for(var i=0;i<b.length;i+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(bin); }
+function b64dec(s){ s=s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var bin=atob(s), b=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); return new TextDecoder('utf-8',{fatal:false}).decode(b); }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

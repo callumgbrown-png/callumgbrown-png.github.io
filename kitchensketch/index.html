@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Scaler: Scale Any Recipe Up or Down | KitchenSketch</title>
+<meta name="description" content="Paste a recipe&#x27;s ingredients and scale them for any number of servings. Handles fractions like 1 1/2 and ¾, rounds grams sensibly, and copies the scaled list.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/kitchensketch/">
+<meta property="og:title" content="Recipe Scaler: Scale Any Recipe Up or Down | KitchenSketch">
+<meta property="og:description" content="Paste a recipe&#x27;s ingredients and scale them for any number of servings. Handles fractions like 1 1/2 and ¾, rounds grams sensibly, and copies the scaled list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/kitchensketch/">
+<meta name="theme-color" content="#78351b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2562b'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#c2562b;--acc-d:#78351b;--acc-l:#e4b3a0;--acc-l2:#f7e9e3}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Recipe scaler", "url": "https://callumgbrown-png.github.io/kitchensketch/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Paste a recipe's ingredients and scale them for any number of servings. Handles fractions like 1 1/2 and ¾, rounds grams sensibly, and copies the scaled list.", "isPartOf": {"@type": "WebSite", "name": "KitchenSketch", "url": "https://callumgbrown-png.github.io/kitchensketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I halve a recipe with 3 eggs?", "acceptedAnswer": {"@type": "Answer", "text": "Use 1 egg plus half of a second beaten egg (about 25 g), or just 2 small eggs. Beaten egg can be weighed: about 50 g per medium egg without the shell."}}, {"@type": "Question", "name": "Does cooking time change when I double a recipe?", "acceptedAnswer": {"@type": "Answer", "text": "Not much if you use two dishes the same size as the original. In one bigger, deeper dish it takes longer, so check with a thermometer or skewer."}}, {"@type": "Question", "name": "Which units does the scaler understand?", "acceptedAnswer": {"@type": "Answer", "text": "Any number at the start of a line, including decimals, ranges like 2–3, fractions like 1/2 and 1 1/2, and symbols like ½ and ¾. The rest of the line is kept as it is."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>K</i>KitchenSketch</a><nav><a href="./" class="on">Recipe scaler</a><a href="cake-tin-converter.html">Tin size converter</a><a href="cups-to-grams.html">Cups to grams</a><a href="oven-temperature.html">Oven temperatures</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Recipe scaler</h1>
+<p class="lede">Paste an ingredient list, say how many it serves and how many you're cooking for. Every quantity is scaled, including fractions like 1 ½ and ¾.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>How recipe scaling works</h2>
+<p>Every quantity is multiplied by the number you're cooking for divided by the number the recipe serves. Going from 4 to 6 servings is × 1.5, so 500 g of flour becomes 750 g and ¾ cup of milk becomes 1 ⅛ cups. Cup and spoon amounts are rounded to the nearest common fraction; grams and millilitres are rounded to the nearest gram, or the nearest 5 g over 100 g.</p>
+<h3>What doesn't scale neatly</h3>
+<p>Baking powder, yeast and salt scale well for small changes, but for doubling or more, use slightly less than double. Cooking time depends on the size of the dish, not the amount of food: two trays bake in about the same time as one, while one deeper dish takes longer. Spices are best scaled a little under and adjusted to taste.</p>
+<h2>Questions</h2><details><summary>How do I halve a recipe with 3 eggs?</summary><p>Use 1 egg plus half of a second beaten egg (about 25 g), or just 2 small eggs. Beaten egg can be weighed: about 50 g per medium egg without the shell.</p></details><details><summary>Does cooking time change when I double a recipe?</summary><p>Not much if you use two dishes the same size as the original. In one bigger, deeper dish it takes longer, so check with a thermometer or skewer.</p></details><details><summary>Which units does the scaler understand?</summary><p>Any number at the start of a line, including decimals, ranges like 2–3, fractions like 1/2 and 1 1/2, and symbols like ½ and ¾. The rest of the line is kept as it is.</p></details>
+<h2>More on KitchenSketch</h2>
+<div class="more"><a href="cake-tin-converter.html"><b>Cake tin size converter</b><span>Swap round, square and rectangle tins</span></a><a href="cups-to-grams.html"><b>Cups to grams converter</b><span>Flour, sugar, butter and more</span></a><a href="oven-temperature.html"><b>Oven temperature converter</b><span>°C, fan, °F and gas mark</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">KitchenSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+var UF={'½':.5,'⅓':1/3,'⅔':2/3,'¼':.25,'¾':.75,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875,'⅕':.2};
+function parseQty(s){ s=s.trim(); var m=s.match(/^(\d+)\s+(\d+)\/(\d+)/); if(m) return [+m[1]+m[2]/m[3], m[0].length];
+  m=s.match(/^(\d+)?\s*([½⅓⅔¼¾⅛⅜⅝⅞⅕])/); if(m) return [(m[1]?+m[1]:0)+UF[m[2]], m[0].length];
+  m=s.match(/^(\d+)\/(\d+)/); if(m) return [m[1]/m[2], m[0].length];
+  m=s.match(/^(\d+(?:[.,]\d+)?)(\s*[-–]\s*(\d+(?:[.,]\d+)?))?/); if(m) return [parseFloat(m[1].replace(',','.')), m[0].length, m[3]?parseFloat(m[3].replace(',','.')):null];
+  return null; }
+function nice(x){ if(x>=10) return fmt(Math.round(x*2)/2,1); var w=Math.floor(x), f=x-w, F=[[0,''],[.125,'⅛'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']], b=F[0];
+  F.forEach(function(p){ if(Math.abs(p[0]-f)<Math.abs(b[0]-f)) b=p; }); if(b[0]===1){w++; b=[0,''];}
+  if(Math.abs(b[0]-f)>0.04) return fmt(x,2); return (w?w:'')+(b[1]?(w?' ':'')+b[1]:'')||'0'; }
+window.TOOL={inputs:[
+ {group:[{id:'from',label:'Recipe serves',val:4},{id:'to',label:'You want to serve',val:6}]},
+ {id:'txt',label:'Ingredients, one per line',type:'area',val:'500 g plain flour\n2 eggs\n1 1/2 tsp baking powder\n¾ cup milk\n100g butter, melted\nPinch of salt'},
+ {id:'metric',label:'Round grams and ml to sensible amounts',type:'chk',val:true}],
+calc:function(v){ need(v.from>0&&v.to>0,'Enter both serving numbers.'); var f=v.to/v.from, rows=[];
+ v.txt.split('\n').forEach(function(line){ if(!line.trim()){return;} var lead=line.match(/^\s*/)[0], s=line.slice(lead.length), q=parseQty(s);
+   if(!q){ rows.push([esc(line),'<span style="color:var(--muted)">'+esc(line)+'</span>']); return; }
+   var rest=s.slice(q[1]), unitG=/^\s*(g|kg|ml|l|grams?|millilitres?)\b/i.test(rest), val=q[0]*f, out;
+   if(unitG && v.metric) out=fmt(val>=100?Math.round(val/5)*5:Math.round(val),0); else out=nice(val);
+   if(q[2]) out+= '–' + (unitG&&v.metric?fmt(Math.round(q[2]*f),0):nice(q[2]*f));
+   rows.push([esc(line),'<b>'+out+'</b>'+esc(rest)]); });
+ need(rows.length,'Type or paste some ingredients.');
+ var plain=rows.map(function(r){return r[1].replace(/<[^>]+>/g,'');}).join('\n');
+ return {kpis:[['Scale factor','× '+fmt(f,3),v.from+' → '+v.to+' servings',1]],table:{h:['Original','Scaled'],r:rows},html:'<div class="btns"><button type="button" onclick="copyText(this.dataset.t,this)" data-t="'+esc(plain)+'">Copy scaled list</button></div>',
+ note:'Eggs: round to whole eggs, or beat the eggs and weigh them (about 50 g each without the shell). Baking times change less than quantities, so check early.'}; }};
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

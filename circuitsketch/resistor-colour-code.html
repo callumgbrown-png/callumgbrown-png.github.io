@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistor Colour Code Calculator (4 &amp; 5 band) | CircuitSketch</title>
+<meta name="description" content="Read 4-band and 5-band resistor colour codes, or type a value like 4.7k to see its colour bands. Includes tolerance and a picture of the resistor.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/circuitsketch/resistor-colour-code.html">
+<meta property="og:title" content="Resistor Colour Code Calculator (4 &amp; 5 band) | CircuitSketch">
+<meta property="og:description" content="Read 4-band and 5-band resistor colour codes, or type a value like 4.7k to see its colour bands. Includes tolerance and a picture of the resistor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/circuitsketch/resistor-colour-code.html">
+<meta name="theme-color" content="#243b7a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a5fc4'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#3a5fc4;--acc-d:#243b7a;--acc-l:#a6b7e4;--acc-l2:#e5eaf7}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resistor colour code calculator", "url": "https://callumgbrown-png.github.io/circuitsketch/resistor-colour-code.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Read 4-band and 5-band resistor colour codes, or type a value like 4.7k to see its colour bands. Includes tolerance and a picture of the resistor.", "isPartOf": {"@type": "WebSite", "name": "CircuitSketch", "url": "https://callumgbrown-png.github.io/circuitsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What colour is a 10k resistor?", "acceptedAnswer": {"@type": "Answer", "text": "Brown, black, orange (and gold for ±5%) on a 4-band resistor. On a 5-band resistor it's brown, black, black, red."}}, {"@type": "Question", "name": "What colour is a 220 ohm resistor?", "acceptedAnswer": {"@type": "Answer", "text": "Red, red, brown on a 4-band resistor, or red, red, black, black on a 5-band resistor."}}, {"@type": "Question", "name": "Which end do I read from?", "acceptedAnswer": {"@type": "Answer", "text": "Start from the end opposite the gold or silver tolerance band. The bands are usually bunched toward the starting end."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>Ω</i>CircuitSketch</a><nav><a href="./">Ohm's law</a><a href="resistor-colour-code.html" class="on">Colour code</a><a href="led-resistor.html">LED resistor</a><a href="voltage-divider.html">Voltage divider</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Resistor colour code calculator</h1>
+<p class="lede">Pick the colours of each band to read a resistor's value, or type a value such as 4.7k to see which colours it should have.</p>
+<div class="grid">
+<section class="card"><h2>Bands</h2><div id="form"></div></section>
+<section class="card"><h2>Resistor</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>How to read a resistor colour code</h2>
+<p>Hold the resistor with the tolerance band (often gold or silver, and usually set apart) on the right. On a 4-band resistor the first two bands are digits, the third is the multiplier and the fourth is the tolerance. A 5-band resistor has three digit bands.</p>
+<table><tr><th>Colour</th><th>Digit</th><th>Multiplier</th></tr><tr><td>Black</td><td>0</td><td>×1</td></tr><tr><td>Brown</td><td>1</td><td>×10</td></tr><tr><td>Red</td><td>2</td><td>×100</td></tr><tr><td>Orange</td><td>3</td><td>×1k</td></tr><tr><td>Yellow</td><td>4</td><td>×10k</td></tr><tr><td>Green</td><td>5</td><td>×100k</td></tr><tr><td>Blue</td><td>6</td><td>×1M</td></tr><tr><td>Violet</td><td>7</td><td>×10M</td></tr><tr><td>Grey</td><td>8</td><td></td></tr><tr><td>White</td><td>9</td><td></td></tr><tr><td>Gold</td><td></td><td>×0.1</td></tr><tr><td>Silver</td><td></td><td>×0.01</td></tr></table>
+<p>A well-known mnemonic for the order of the digits 0–9 is "Better Be Right Or Your Great Big Venture Goes West". Example: yellow, violet, red, gold is 4, 7, ×100 = 4.7 kΩ ±5%.</p>
+<h2>Questions</h2><details><summary>What colour is a 10k resistor?</summary><p>Brown, black, orange (and gold for ±5%) on a 4-band resistor. On a 5-band resistor it's brown, black, black, red.</p></details><details><summary>What colour is a 220 ohm resistor?</summary><p>Red, red, brown on a 4-band resistor, or red, red, black, black on a 5-band resistor.</p></details><details><summary>Which end do I read from?</summary><p>Start from the end opposite the gold or silver tolerance band. The bands are usually bunched toward the starting end.</p></details>
+<h2>More on CircuitSketch</h2>
+<div class="more"><a href="./"><b>Ohm's law calculator</b><span>Voltage, current, resistance and power</span></a><a href="led-resistor.html"><b>LED resistor calculator</b><span>Series resistor for LEDs</span></a><a href="voltage-divider.html"><b>Voltage divider calculator</b><span>Output voltage and resistor choice</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">CircuitSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+var COL=[['black','#111'],['brown','#7b4a1e'],['red','#d62828'],['orange','#f77f00'],['yellow','#f6d300'],['green','#2a9d4b'],['blue','#1f5fd1'],['violet','#8338ec'],['grey','#8d99ae'],['white','#f5f5f5']];
+var MULT=[['black',1],['brown',10],['red',100],['orange',1e3],['yellow',1e4],['green',1e5],['blue',1e6],['violet',1e7],['gold',0.1],['silver',0.01]];
+var TOL=[['brown','±1%'],['red','±2%'],['green','±0.5%'],['blue','±0.25%'],['violet','±0.1%'],['grey','±0.05%'],['gold','±5%'],['silver','±10%']];
+var HEX={gold:'#c9a227',silver:'#b8bec6'}; COL.forEach(function(c){HEX[c[0]]=c[1];});
+function sel(id,list,val,f){ return '<label class="field"><span>'+id.label+'</span><select id="'+id.id+'">'+list.map(function(c,i){var v=f?f(c,i):i;return '<option value="'+v+'"'+(String(v)===String(val)?' selected':'')+'>'+c[0][0].toUpperCase()+c[0].slice(1)+(c[1]&&typeof c[1]==='string'&&c[1][0]==='±'?' ('+c[1]+')':'')+'</option>';}).join('')+'</select></label>'; }
+window.TOOL={custom:true,init:function(form,out){
+  form.innerHTML='<label class="field"><span>Number of bands</span><select id="nb"><option value="4">4 bands</option><option value="5">5 bands</option></select></label><div id="bands"></div>'+
+   '<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><label class="field"><span>Or type a value to get its colours</span><input id="val" placeholder="e.g. 4.7k, 220, 1M"></label>';
+  function bands(){ var n=+$('#nb').value, h='';
+    h+=sel({id:'b1',label:'1st band (digit)'},COL,1); h+=sel({id:'b2',label:'2nd band (digit)'},COL,0);
+    if(n==5) h+=sel({id:'b3',label:'3rd band (digit)'},COL,0);
+    h+=sel({id:'bm',label:'Multiplier'},MULT,2,function(c,i){return i;}); h+=sel({id:'bt',label:'Tolerance'},TOL,6,function(c,i){return i;});
+    $('#bands').innerHTML=h; calc(); }
+  function draw(cols){ var x=70, s='<svg viewBox="0 0 360 90" style="max-width:420px"><line x1="0" y1="45" x2="360" y2="45" stroke="#999" stroke-width="5"/><rect x="50" y="18" width="260" height="54" rx="22" fill="#e9d8b4" stroke="#b79b67"/>';
+    cols.forEach(function(c,i){ var xx = (i===cols.length-1)? 270 : x+i*36; s+='<rect x="'+xx+'" y="18" width="16" height="54" fill="'+HEX[c]+'" stroke="rgba(0,0,0,.15)"/>'; }); return s+'</svg>'; }
+  function calc(){ var n=+$('#nb').value, d=[+$('#b1').value,+$('#b2').value]; if(n==5) d.push(+$('#b3').value);
+    var m=MULT[+$('#bm').value], t=TOL[+$('#bt').value], base=+d.join(''), r=base*m[1], tol=parseFloat(t[1].slice(1))/100;
+    var cols=d.map(function(i){return COL[i][0];}).concat([m[0],t[0]]);
+    out.innerHTML=draw(cols)+'<div class="kpis"><div class="kpi big"><span>Resistance</span><b>'+ohms(r)+' '+t[1]+'</b></div><div class="kpi"><span>Range</span><b>'+ohms(r*(1-tol))+' – '+ohms(r*(1+tol))+'</b></div><div class="kpi"><span>Bands</span><b style="font-size:15px">'+cols.join(', ')+'</b></div></div>'; }
+  function fromVal(){ var s=$('#val').value.trim().replace(/Ω|ohms?/ig,'').replace(',', '.'); if(!s) return;
+    var m=s.match(/^([0-9]*\.?[0-9]+)\s*([rkKmM]?)\s*([0-9]*)$/); if(!m){ out.innerHTML='<p class="err">Type a value like 4.7k, 220 or 1M.</p>'; return; }
+    var num=parseFloat(m[1]), mul={'':1,r:1,R:1,k:1e3,K:1e3,m:1e6,M:1e6}[m[2]]; if(m[3]) num=parseFloat(m[1]+'.'+m[3]); var r=num*mul;
+    var n=+$('#nb').value, digits=n==5?3:2, e=Math.floor(Math.log10(r))-(digits-1), sigd=Math.round(r/Math.pow(10,e));
+    if(sigd>=Math.pow(10,digits)){ sigd=Math.round(sigd/10); e++; }
+    var mi=MULT.findIndex(function(x){return Math.abs(Math.log10(x[1])-e)<1e-9;}); if(mi<0){ out.innerHTML='<p class="err">That value is outside the colour code range.</p>'; return; }
+    var ds=String(sigd); $('#b1').value=ds[0]; $('#b2').value=ds[1]; if(n==5) $('#b3').value=ds[2]; $('#bm').value=mi; calc(); }
+  form.addEventListener('change',function(e){ if(e.target.id==='nb') bands(); else if(e.target.id!=='val') calc(); });
+  $('#val',form).addEventListener('input',fromVal);
+  bands(); }};
+
+var E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2], E24=[1,1.1,1.2,1.3,1.5,1.6,1.8,2,2.2,2.4,2.7,3,3.3,3.6,3.9,4.3,4.7,5.1,5.6,6.2,6.8,7.5,8.2,9.1];
+function ohms(r){ if(!isFinite(r)) return '–'; if(r>=1e6) return sig(r/1e6,3)+' MΩ'; if(r>=1e3) return sig(r/1e3,3)+' kΩ'; return sig(r,3)+' Ω'; }
+function eng(x,u){ if(!isFinite(x)) return '–'; var a=Math.abs(x); if(a===0) return '0 '+u; if(a>=1e6) return sig(x/1e6,4)+' M'+u; if(a>=1e3) return sig(x/1e3,4)+' k'+u; if(a>=1) return sig(x,4)+' '+u; if(a>=1e-3) return sig(x*1e3,4)+' m'+u; return sig(x*1e6,4)+' µ'+u; }
+function nearest(r, series, up){ var d=Math.pow(10,Math.floor(Math.log10(r))), best=null; [d/10,d,d*10].forEach(function(dec){ series.forEach(function(m){ var x=Math.round(m*dec*1e6)/1e6; if(up && x<r*0.9999) return; if(best===null || Math.abs(Math.log(x/r))<Math.abs(Math.log(best/r))) best=x; }); }); return best; }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

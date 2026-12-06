@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Pace Calculator (min/km &amp; min/mile) | PaceSketch</title>
+<meta name="description" content="Free running pace calculator. Enter distance and time to get your pace per km and per mile, or work out finish time from a target pace, for 5K, 10K, half marathon and marathon.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/pacesketch/">
+<meta property="og:title" content="Running Pace Calculator (min/km &amp; min/mile) | PaceSketch">
+<meta property="og:description" content="Free running pace calculator. Enter distance and time to get your pace per km and per mile, or work out finish time from a target pace, for 5K, 10K, half marathon and marathon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/pacesketch/">
+<meta name="theme-color" content="#8b3326">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e0533d'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#e0533d;--acc-d:#8b3326;--acc-l:#f1b2a8;--acc-l2:#fbe9e6}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Running pace calculator", "url": "https://callumgbrown-png.github.io/pacesketch/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free running pace calculator. Enter distance and time to get your pace per km and per mile, or work out finish time from a target pace, for 5K, 10K, half marathon and marathon.", "isPartOf": {"@type": "WebSite", "name": "PaceSketch", "url": "https://callumgbrown-png.github.io/pacesketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What pace do I need for a sub-2 hour half marathon?", "acceptedAnswer": {"@type": "Answer", "text": "5:41 per km, or 9:09 per mile. Aim a few seconds faster to allow for weaving and GPS drift."}}, {"@type": "Question", "name": "What pace is a 4 hour marathon?", "acceptedAnswer": {"@type": "Answer", "text": "5:41 per km, or 9:09 per mile."}}, {"@type": "Question", "name": "How do I convert min/km to min/mile?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 1.609. A 5:00/km pace is 8:03 per mile."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>P</i>PaceSketch</a><nav><a href="./" class="on">Pace</a><a href="race-predictor.html">Race predictor</a><a href="splits.html">Split times</a><a href="treadmill.html">Treadmill</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Running pace calculator</h1>
+<p class="lede">Enter any two of distance, time and pace to get the third. Works in minutes per kilometre and per mile, with speed in km/h and mph.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Pace, speed and time</h2>
+<p>Pace is time per distance (minutes per kilometre); speed is distance per time (km/h). They're the same thing upside down: a 5:00/km pace is 12 km/h. Finish time is pace × distance, so 5:15/km over 10 km is 52:30.</p>
+<h3>Common target paces</h3>
+<table><tr><th>Goal</th><th>Pace per km</th><th>Pace per mile</th></tr><tr><td>Sub-30 5K</td><td>6:00</td><td>9:39</td></tr><tr><td>Sub-25 5K</td><td>5:00</td><td>8:03</td></tr><tr><td>Sub-50 10K</td><td>5:00</td><td>8:03</td></tr><tr><td>Sub-2 half marathon</td><td>5:41</td><td>9:09</td></tr><tr><td>Sub-4 marathon</td><td>5:41</td><td>9:09</td></tr><tr><td>Sub-3 marathon</td><td>4:16</td><td>6:52</td></tr></table>
+<h2>Questions</h2><details><summary>What pace do I need for a sub-2 hour half marathon?</summary><p>5:41 per km, or 9:09 per mile. Aim a few seconds faster to allow for weaving and GPS drift.</p></details><details><summary>What pace is a 4 hour marathon?</summary><p>5:41 per km, or 9:09 per mile.</p></details><details><summary>How do I convert min/km to min/mile?</summary><p>Multiply by 1.609. A 5:00/km pace is 8:03 per mile.</p></details>
+<h2>More on PaceSketch</h2>
+<div class="more"><a href="race-predictor.html"><b>Race time predictor</b><span>Predict 5K to marathon times</span></a><a href="splits.html"><b>Race split calculator</b><span>Even and negative splits</span></a><a href="treadmill.html"><b>Treadmill pace converter</b><span>km/h and mph to pace</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">PaceSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "find", "label": "Work out", "type": "sel", "opts": [["pace", "Pace (from distance and time)"], ["time", "Finish time (from distance and pace)"], ["dist", "Distance (from time and pace)"]], "val": "pace"}, {"group": [{"id": "d", "label": "Distance", "type": "sel", "opts": [["5k", "5K"], ["10k", "10K"], ["half", "Half marathon"], ["mar", "Marathon"], ["mile", "1 mile"], ["1500", "1500 m"], ["15k", "15K"], ["10mi", "10 miles"], ["custom", "Other (km)"]], "val": "10k"}, {"id": "dc", "label": "Other distance", "unit": "km", "val": ""}]}, {"group": [{"id": "t", "label": "Time", "type": "text", "unit": "h:mm:ss", "val": "52:30"}, {"id": "p", "label": "Pace", "type": "text", "unit": "mm:ss", "val": "5:15"}]}, {"id": "pu", "label": "Pace is per", "type": "sel", "opts": [["km", "kilometre"], ["mi", "mile"]], "val": "km"}],calc:function(v){var unit=v.pu==='mi'?1.609344:1, D, T, P;
+if(v.find==='pace'){ D=dist(v,'d','dc'); T=pt(v.t); need(D>0,'Choose or enter a distance.'); need(T>0,'Enter a time like 52:30 or 1:45:00.'); P=T/D; }
+else if(v.find==='time'){ D=dist(v,'d','dc'); P=pt(v.p)/unit; need(D>0,'Choose or enter a distance.'); need(P>0,'Enter a pace like 5:15.'); T=P*D; }
+else { T=pt(v.t); P=pt(v.p)/unit; need(T>0&&P>0,'Enter a time and a pace.'); D=T/P; }
+var kmh=D/(T/3600);
+return {kpis:[[v.find==='pace'?'Pace':v.find==='time'?'Finish time':'Distance',v.find==='pace'?ft(P)+' /km':v.find==='time'?ft(T):fmt(D,2)+' km',v.find==='pace'?ft(P*1.609344)+' per mile':v.find==='dist'?fmt(D/1.609344,2)+' miles':'',1],
+ ['Pace per km',ft(P),''],['Pace per mile',ft(P*1.609344),''],['Speed',fmt(kmh,2)+' km/h',fmt(kmh/1.609344,2)+' mph'],['Time',ft(T),fmt(D,2)+' km']],
+ table:{h:['Distance','Time at this pace'],r:[['1 km',ft(P)],['1 mile',ft(P*1.609344)],['5K',ft(P*5)],['10K',ft(P*10)],['Half marathon',ft(P*21.0975)],['Marathon',ft(P*42.195)]]}};}};
+function pt(s){ s=String(s||'').trim(); if(!s) return NaN; var p=s.split(':').map(Number); if(p.some(isNaN)) return NaN; return p.reduce(function(a,x){return a*60+x;},0); }
+function ft(sec,dec){ if(!isFinite(sec)) return '–'; var neg=sec<0; sec=Math.abs(sec); var h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; s=dec?s.toFixed(1):Math.round(s); if(s>=60){s=dec?'0.0':0;m++;} if(m>=60){m=0;h++;}
+ var ss=(+s<10?'0':'')+s; return (neg?'−':'')+(h?h+':'+(m<10?'0':'')+m:m)+':'+ss; }
+var DIST={'5k':5,'10k':10,'half':21.0975,'mar':42.195,'mile':1.609344,'1500':1.5,'15k':15,'10mi':16.09344,'custom':0};
+var DOPT=[['5k','5K'],['10k','10K'],['half','Half marathon'],['mar','Marathon'],['mile','1 mile'],['1500','1500 m'],['15k','15K'],['10mi','10 miles'],['custom','Other (km)']];
+function dist(v,a,b){ return v[a]==='custom'?v[b]:DIST[v[a]]; }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

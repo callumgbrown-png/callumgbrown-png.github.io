@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 Encode &amp; Decode Online (UTF-8, URL-safe) | DevSketch</title>
+<meta name="description" content="Encode text to Base64 or decode Base64 to text, with full UTF-8 support and URL-safe Base64. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/devsketch/">
+<meta property="og:title" content="Base64 Encode &amp; Decode Online (UTF-8, URL-safe) | DevSketch">
+<meta property="og:description" content="Encode text to Base64 or decode Base64 to text, with full UTF-8 support and URL-safe Base64. Runs in your browser; nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/devsketch/">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324292f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%7B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#24292f;--acc-d:#16191d;--acc-l:#9c9fa1;--acc-l2:#e3e3e4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 encoder and decoder", "url": "https://callumgbrown-png.github.io/devsketch/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Encode text to Base64 or decode Base64 to text, with full UTF-8 support and URL-safe Base64. Runs in your browser; nothing is uploaded.", "isPartOf": {"@type": "WebSite", "name": "DevSketch", "url": "https://callumgbrown-png.github.io/devsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 encryption?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an encoding that anyone can reverse. Use real encryption for secrets."}}, {"@type": "Question", "name": "Why does my Base64 end with = signs?", "acceptedAnswer": {"@type": "Answer", "text": "They're padding, added so the length is a multiple of four. URL-safe Base64 usually leaves them off."}}, {"@type": "Question", "name": "Can I decode a JWT here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste the middle part of the token (between the two dots) and decode it to read the payload. The signature isn't checked."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>{</i>DevSketch</a><nav><a href="./" class="on">Base64</a><a href="url-encode.html">URL encode</a><a href="hash-generator.html">Hash</a><a href="uuid-generator.html">UUID</a><a href="unix-timestamp.html">Timestamp</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Base64 encoder and decoder</h1>
+<p class="lede">Encode text to Base64 or decode it back, with proper UTF-8 handling for accents and emoji, and a URL-safe option. Runs entirely in your browser.</p>
+<div class="grid">
+<section class="card"><h2>Input</h2><div id="form"></div></section>
+<section class="card"><h2>Output</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>What Base64 is for</h2>
+<p>Base64 turns any data into 64 safe characters (A–Z, a–z, 0–9, + and /) so it can travel through systems built for text: email attachments, JSON, data URLs, and HTTP Basic authentication headers. Every 3 bytes become 4 characters, so encoded data is about a third bigger.</p>
+<p>Base64 isn't encryption. Anyone can decode it, so never use it to hide passwords or secrets.</p>
+<h3>UTF-8 and URL-safe Base64</h3>
+<p>The browser's built-in <code>btoa()</code> fails on characters outside Latin-1, like emoji. This tool encodes text as UTF-8 bytes first, which is what servers and other languages expect. URL-safe Base64 (RFC 4648) swaps + and / for - and _, so the result can go in URLs and file names; JWTs use it.</p>
+<h2>Questions</h2><details><summary>Is Base64 encryption?</summary><p>No. It's an encoding that anyone can reverse. Use real encryption for secrets.</p></details><details><summary>Why does my Base64 end with = signs?</summary><p>They're padding, added so the length is a multiple of four. URL-safe Base64 usually leaves them off.</p></details><details><summary>Can I decode a JWT here?</summary><p>Yes. Paste the middle part of the token (between the two dots) and decode it to read the payload. The signature isn't checked.</p></details>
+<h2>More on DevSketch</h2>
+<div class="more"><a href="url-encode.html"><b>URL encoder and decoder</b><span>Percent-encode and decode</span></a><a href="hash-generator.html"><b>SHA hash generator</b><span>SHA-1, SHA-256, SHA-512 of text or files</span></a><a href="uuid-generator.html"><b>UUID generator</b><span>Random v4 and time-ordered v7 UUIDs</span></a><a href="unix-timestamp.html"><b>Unix timestamp converter</b><span>Unix time to date and back</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">DevSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "mode", "label": "Mode", "type": "sel", "opts": [["enc", "Encode text \u2192 Base64"], ["dec", "Decode Base64 \u2192 text"]], "val": "enc"}, {"id": "t", "label": "Input", "type": "area", "mono": true, "val": "F\u00e1ilte! Hello, world \ud83d\udc4b"}, {"id": "url", "label": "URL-safe (- and _ instead of + and /, no padding)", "type": "chk", "val": false}],calc:function(v){var t=v.t||'', r; if(v.mode==='enc'){ r=b64enc(t); if(v.url) r=r.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+else { try{ r=b64dec(t); }catch(e){ fail('That isn\'t valid Base64. Check for missing characters or stray symbols.'); } }
+return {html:outBox(r),note:'Input '+fmt(new TextEncoder().encode(t).length,0)+' bytes → output '+fmt(new TextEncoder().encode(r).length,0)+' bytes.'};}};
+function outBox(t, name){ return '<textarea readonly class="mono" style="min-height:150px">'+esc(t)+'</textarea><div class="btns"><button type="button" onclick="copyText(this.parentNode.previousSibling.value,this)">Copy</button></div>'; }
+function b64enc(s){ var b=new TextEncoder().encode(s), bin=''; for(var i=0;i<b.length;i+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(bin); }
+function b64dec(s){ s=s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var bin=atob(s), b=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); return new TextDecoder('utf-8',{fatal:false}).decode(b); }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

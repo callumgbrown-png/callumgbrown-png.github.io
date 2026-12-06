@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note Frequency Calculator (Hz to Note &amp; Note to Hz) | TempoSketch</title>
+<meta name="description" content="Convert musical notes to frequency in Hz and frequencies to the nearest note with cents, for any A4 tuning (440, 432, 442 Hz). Play the tone in your browser.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/temposketch/note-frequency.html">
+<meta property="og:title" content="Note Frequency Calculator (Hz to Note &amp; Note to Hz) | TempoSketch">
+<meta property="og:description" content="Convert musical notes to frequency in Hz and frequencies to the nearest note with cents, for any A4 tuning (440, 432, 442 Hz). Play the tone in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/temposketch/note-frequency.html">
+<meta name="theme-color" content="#782442">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c23a6b'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#c23a6b;--acc-d:#782442;--acc-l:#e4a6bc;--acc-l2:#f7e5ec}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Note frequency calculator", "url": "https://callumgbrown-png.github.io/temposketch/note-frequency.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Convert musical notes to frequency in Hz and frequencies to the nearest note with cents, for any A4 tuning (440, 432, 442 Hz). Play the tone in your browser.", "isPartOf": {"@type": "WebSite", "name": "TempoSketch", "url": "https://callumgbrown-png.github.io/temposketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What frequency is middle C?", "acceptedAnswer": {"@type": "Answer", "text": "261.63 Hz with A4 at 440 Hz."}}, {"@type": "Question", "name": "What frequencies are the guitar strings?", "acceptedAnswer": {"@type": "Answer", "text": "In standard tuning: E2 82.41, A2 110, D3 146.83, G3 196, B3 246.94 and E4 329.63 Hz."}}, {"@type": "Question", "name": "What is 432 Hz tuning?", "acceptedAnswer": {"@type": "Answer", "text": "Tuning A4 to 432 Hz instead of 440 Hz, about 32 cents lower. Change the tuning box to see every note at 432 Hz."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>♪</i>TempoSketch</a><nav><a href="./">Tap tempo</a><a href="metronome.html">Metronome</a><a href="delay-calculator.html">Delay & reverb</a><a href="note-frequency.html" class="on">Note frequency</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Note frequency calculator</h1>
+<p class="lede">Find the frequency of any note, or the nearest note and how many cents sharp or flat a frequency is. Change the tuning reference for 432 or 442 Hz.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Notes and frequencies</h2>
+<p>In equal temperament each semitone multiplies the frequency by the twelfth root of 2 (about 1.0595), so an octave doubles it. With A4 tuned to 440 Hz, f = 440 × 2^((n − 69) ÷ 12), where n is the MIDI note number (A4 is 69, middle C is 60).</p>
+<p>Cents measure smaller differences: 100 cents to a semitone. Most people can hear about 5–10 cents out of tune when two notes play together.</p>
+<table><tr><th>Note</th><th>Hz (A4 = 440)</th></tr><tr><td>C4 (middle C)</td><td>261.63</td></tr><tr><td>E2 (low E, guitar)</td><td>82.41</td></tr><tr><td>A4</td><td>440</td></tr><tr><td>E4 (high E, guitar)</td><td>329.63</td></tr></table>
+<h2>Questions</h2><details><summary>What frequency is middle C?</summary><p>261.63 Hz with A4 at 440 Hz.</p></details><details><summary>What frequencies are the guitar strings?</summary><p>In standard tuning: E2 82.41, A2 110, D3 146.83, G3 196, B3 246.94 and E4 329.63 Hz.</p></details><details><summary>What is 432 Hz tuning?</summary><p>Tuning A4 to 432 Hz instead of 440 Hz, about 32 cents lower. Change the tuning box to see every note at 432 Hz.</p></details>
+<h2>More on TempoSketch</h2>
+<div class="more"><a href="./"><b>Tap tempo BPM counter</b><span>Find the BPM of any song</span></a><a href="metronome.html"><b>Online metronome</b><span>Free online metronome</span></a><a href="delay-calculator.html"><b>Delay and reverb time calculator</b><span>Delay and reverb times from BPM</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">TempoSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+
+var NN=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
+function noteNum(s){ var m=String(s).trim().match(/^([A-Ga-g])([#♯b♭]?)(-?\d)$/); if(!m) return NaN; var base={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]; var acc=m[2]==='#'||m[2]==='♯'?1:m[2]==='b'||m[2]==='♭'?-1:0; return (+m[3]+1)*12+base+acc; }
+window.TOOL={inputs:[
+ {id:'mode',label:'Convert',type:'sel',opts:[['n','Note name to frequency'],['f','Frequency to nearest note']],val:'n'},
+ {group:[{id:'note',label:'Note',type:'text',val:'A4',hint:'Like C4, F#3 or Bb5. Middle C is C4.'},{id:'hz',label:'Frequency',unit:'Hz',val:445}]},
+ {id:'a4',label:'Tuning (A4)',unit:'Hz',val:440}],
+calc:function(v){ need(v.a4>0,'Enter the A4 tuning.'); var n,f;
+ if(v.mode==='n'){ n=noteNum(v.note); need(!isNaN(n),'Type a note like A4, C#3 or Bb5.'); f=v.a4*Math.pow(2,(n-69)/12); }
+ else { need(v.hz>0,'Enter a frequency.'); var x=69+12*Math.log2(v.hz/v.a4); n=Math.round(x); f=v.hz; }
+ var exact=v.a4*Math.pow(2,(n-69)/12), cents=1200*Math.log2(f/exact), name=NN[((n%12)+12)%12]+(Math.floor(n/12)-1);
+ var rows=[]; for(var i=n-3;i<=n+3;i++) rows.push([(i===n?'<b>':'')+NN[((i%12)+12)%12]+(Math.floor(i/12)-1)+(i===n?'</b>':''),fmt(v.a4*Math.pow(2,(i-69)/12),2)+' Hz',i]);
+ return {kpis:[[v.mode==='n'?'Frequency':'Nearest note',v.mode==='n'?fmt(f,2)+' Hz':name,v.mode==='f'?(cents>=0?'+':'')+fmt(cents,1)+' cents ('+(Math.abs(cents)<5?'in tune':cents>0?'sharp':'flat')+')':'',1],['Note',name,'MIDI '+n],['Wavelength',fmt(343/f,3)+' m','in air at 20°C'],['Period',fmt(1000/f,3)+' ms','']],table:{h:['Note','Frequency','MIDI'],r:rows},
+ html:'<div class="btns"><button type="button" id="play">▶ Play '+fmt(f,1)+' Hz</button></div>'}; },
+after:function(out){ var b=$('#play',out); if(!b) return; b.onclick=function(){ var f=parseFloat(this.textContent.replace(/[^0-9.]/g,'')), c=new (window.AudioContext||window.webkitAudioContext)(), o=c.createOscillator(), g=c.createGain(); o.frequency.value=f; g.gain.setValueAtTime(0.25,c.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+1.2); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+1.3); }; }};
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

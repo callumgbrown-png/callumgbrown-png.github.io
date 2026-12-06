@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Encode &amp; Decode Online (percent-encoding) | DevSketch</title>
+<meta name="description" content="Percent-encode text for URLs and query strings, or decode %20-style URLs back to text. Choose component or full-URL encoding.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/devsketch/url-encode.html">
+<meta property="og:title" content="URL Encode &amp; Decode Online (percent-encoding) | DevSketch">
+<meta property="og:description" content="Percent-encode text for URLs and query strings, or decode %20-style URLs back to text. Choose component or full-URL encoding.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/devsketch/url-encode.html">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324292f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%7B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#24292f;--acc-d:#16191d;--acc-l:#9c9fa1;--acc-l2:#e3e3e4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL encoder and decoder", "url": "https://callumgbrown-png.github.io/devsketch/url-encode.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Percent-encode text for URLs and query strings, or decode %20-style URLs back to text. Choose component or full-URL encoding.", "isPartOf": {"@type": "WebSite", "name": "DevSketch", "url": "https://callumgbrown-png.github.io/devsketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is %20 in a URL?", "acceptedAnswer": {"@type": "Answer", "text": "A space."}}, {"@type": "Question", "name": "What's the difference between encodeURI and encodeURIComponent?", "acceptedAnswer": {"@type": "Answer", "text": "encodeURIComponent encodes everything except letters, digits and - _ . ! ~ * ' ( ). encodeURI leaves characters that structure a URL, like : / ? & = #, alone."}}, {"@type": "Question", "name": "Why does my URL have %2520 in it?", "acceptedAnswer": {"@type": "Answer", "text": "It was encoded twice: % became %25. Decode it twice to get the original."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>{</i>DevSketch</a><nav><a href="./">Base64</a><a href="url-encode.html" class="on">URL encode</a><a href="hash-generator.html">Hash</a><a href="uuid-generator.html">UUID</a><a href="unix-timestamp.html">Timestamp</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>URL encoder and decoder</h1>
+<p class="lede">Percent-encode text so it's safe in a URL or query string, or decode an encoded URL back to readable text.</p>
+<div class="grid">
+<section class="card"><h2>Input</h2><div id="form"></div></section>
+<section class="card"><h2>Output</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Percent-encoding</h2>
+<p>URLs can only contain a limited set of characters. Anything else, including spaces, accents and symbols with special meaning like &amp; and ?, is written as % followed by its UTF-8 bytes in hex. A space becomes <code>%20</code> and é becomes <code>%C3%A9</code>.</p>
+<p>Use "encode a value" for anything going inside a query string or path segment; it also encodes &amp;, =, / and ?, so they can't break the URL. Use "encode a whole URL" when you have a complete address and only want to fix spaces and accents. HTML forms encode spaces as + instead of %20.</p>
+<h2>Questions</h2><details><summary>What is %20 in a URL?</summary><p>A space.</p></details><details><summary>What&#x27;s the difference between encodeURI and encodeURIComponent?</summary><p>encodeURIComponent encodes everything except letters, digits and - _ . ! ~ * ' ( ). encodeURI leaves characters that structure a URL, like : / ? & = #, alone.</p></details><details><summary>Why does my URL have %2520 in it?</summary><p>It was encoded twice: % became %25. Decode it twice to get the original.</p></details>
+<h2>More on DevSketch</h2>
+<div class="more"><a href="./"><b>Base64 encoder and decoder</b><span>Encode and decode Base64 (UTF-8)</span></a><a href="hash-generator.html"><b>SHA hash generator</b><span>SHA-1, SHA-256, SHA-512 of text or files</span></a><a href="uuid-generator.html"><b>UUID generator</b><span>Random v4 and time-ordered v7 UUIDs</span></a><a href="unix-timestamp.html"><b>Unix timestamp converter</b><span>Unix time to date and back</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">DevSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "mode", "label": "Mode", "type": "sel", "opts": [["enc", "Encode a value (query string part)"], ["encu", "Encode a whole URL (keep :/?&=#)"], ["dec", "Decode"]], "val": "enc"}, {"id": "t", "label": "Input", "type": "area", "mono": true, "val": "caf\u00e9 & bar / 50% off?"}, {"id": "plus", "label": "Spaces as + (HTML form style)", "type": "chk", "val": false}],calc:function(v){var t=v.t||'', r; if(v.mode==='enc') r=encodeURIComponent(t); else if(v.mode==='encu') r=encodeURI(t); else { try{ r=decodeURIComponent((v.plus?t.replace(/\+/g,' '):t)); }catch(e){ fail('That text has a broken % sequence, so it can\'t be decoded.'); } }
+if(v.mode!=='dec'&&v.plus) r=r.replace(/%20/g,'+'); var qs='';
+if(v.mode==='dec'&&/\?/.test(r)){ try{ var u=new URL(r,'https://x.invalid'); var rows=[]; u.searchParams.forEach(function(val,key){rows.push([esc(key),esc(val)]);}); if(rows.length) qs=tableHTML({h:['Parameter','Value'],r:rows}); }catch(e){} }
+return {html:outBox(r)+qs};}};
+function outBox(t, name){ return '<textarea readonly class="mono" style="min-height:150px">'+esc(t)+'</textarea><div class="btns"><button type="button" onclick="copyText(this.parentNode.previousSibling.value,this)">Copy</button></div>'; }
+function b64enc(s){ var b=new TextEncoder().encode(s), bin=''; for(var i=0;i<b.length;i+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(bin); }
+function b64dec(s){ s=s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var bin=atob(s), b=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) b[i]=bin.charCodeAt(i); return new TextDecoder('utf-8',{fatal:false}).decode(b); }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>

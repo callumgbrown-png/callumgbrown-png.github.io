@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Charging Cost Calculator (home &amp; public) | DriveSketch</title>
+<meta name="description" content="How much does it cost to charge an electric car? Enter battery size, charge level and electricity price to get the cost per charge, per 100 km, and a petrol comparison.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/drivesketch/ev-charging-cost.html">
+<meta property="og:title" content="EV Charging Cost Calculator (home &amp; public) | DriveSketch">
+<meta property="og:description" content="How much does it cost to charge an electric car? Enter battery size, charge level and electricity price to get the cost per charge, per 100 km, and a petrol comparison.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/drivesketch/ev-charging-cost.html">
+<meta name="theme-color" content="#874a04">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d97706'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#d97706;--acc-d:#874a04;--acc-l:#eec28f;--acc-l2:#faeddf}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "EV charging cost calculator", "url": "https://callumgbrown-png.github.io/drivesketch/ev-charging-cost.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "How much does it cost to charge an electric car? Enter battery size, charge level and electricity price to get the cost per charge, per 100 km, and a petrol comparison.", "isPartOf": {"@type": "WebSite", "name": "DriveSketch", "url": "https://callumgbrown-png.github.io/drivesketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to fully charge an electric car at home?", "acceptedAnswer": {"@type": "Answer", "text": "For a 60 kWh battery at €0.20/kWh with 10% losses, about €13. On a night rate of €0.12, about €8."}}, {"@type": "Question", "name": "Why charge to 80%?", "acceptedAnswer": {"@type": "Answer", "text": "Lithium batteries charge more slowly above 80% and last longer when not kept full. Most people charge to 80% day to day and 100% before long trips."}}, {"@type": "Question", "name": "How many kWh does an EV use per 100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 14–18 kWh for small cars and 18–24 kWh for large SUVs, more in cold weather."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>D</i>DriveSketch</a><nav><a href="./">Trip fuel cost</a><a href="ev-charging-cost.html" class="on">EV charging cost</a><a href="mpg-converter.html">mpg ↔ L/100 km</a><a href="tyre-size.html">Tyre size</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>EV charging cost calculator</h1>
+<p class="lede">Find out what it costs to charge an electric car at home or at a public charger, the cost per 100 km, and how that compares with petrol.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>What it costs to charge an EV</h2>
+<p>Energy added = battery size × the share you charge: 60 kWh from 20% to 80% is 36 kWh. Some energy is lost as heat while charging, typically 10% at home, so you pay for about 40 kWh. At €0.20/kWh that's €8 for about 210 km of range.</p>
+<h3>Cost per 100 km</h3>
+<p>Most EVs use 15–20 kWh per 100 km, more in winter and at motorway speeds. On a cheap night rate of about €0.15/kWh, 100 km costs around €2.50–3.30 (including charging losses), compared with about €10.50 for a petrol car using 6 L/100 km at €1.75. Public fast chargers cost several times more than home charging, which narrows the gap.</p>
+<h2>Questions</h2><details><summary>How much does it cost to fully charge an electric car at home?</summary><p>For a 60 kWh battery at €0.20/kWh with 10% losses, about €13. On a night rate of €0.12, about €8.</p></details><details><summary>Why charge to 80%?</summary><p>Lithium batteries charge more slowly above 80% and last longer when not kept full. Most people charge to 80% day to day and 100% before long trips.</p></details><details><summary>How many kWh does an EV use per 100 km?</summary><p>Typically 14–18 kWh for small cars and 18–24 kWh for large SUVs, more in cold weather.</p></details>
+<h2>More on DriveSketch</h2>
+<div class="more"><a href="./"><b>Trip fuel cost calculator</b><span>Fuel cost of a journey, split between passengers</span></a><a href="mpg-converter.html"><b>Fuel economy converter: mpg to L/100 km</b><span>Convert fuel economy units</span></a><a href="tyre-size.html"><b>Tyre size comparison calculator</b><span>Compare tyre sizes and speedo error</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">DriveSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"group": [{"id": "b", "label": "Battery size (usable)", "unit": "kWh", "val": 60}, {"id": "eff", "label": "Car's efficiency", "unit": "kWh/100 km", "val": 17}]}, {"group": [{"id": "from", "label": "Charge from", "unit": "%", "val": 20}, {"id": "to", "label": "Charge to", "unit": "%", "val": 80}]}, {"group": [{"id": "pr", "label": "Electricity price", "unit": "\u20ac per kWh", "val": 0.2, "hint": "Night rate at home is often \u20ac0.10\u20130.20; fast chargers \u20ac0.50\u20130.70."}, {"id": "loss", "label": "Charging losses", "unit": "%", "val": 10}]}, {"group": [{"id": "pet", "label": "Compare: petrol car", "unit": "L/100 km", "val": 6}, {"id": "pp", "label": "Petrol price", "unit": "\u20ac/L", "val": 1.75}]}],calc:function(v){need(v.b>0&&v.pr>=0&&v.eff>0,'Enter battery size, efficiency and price.'); need(v.to>v.from,'Charge to must be higher than charge from.');
+var kwh=v.b*(v.to-v.from)/100, grid=kwh/(1-(v.loss||0)/100), cost=grid*v.pr, range=kwh/v.eff*100, per100=v.eff/(1-(v.loss||0)/100)*v.pr, petrol=(v.pet||0)*(v.pp||0);
+var k=[['Cost of this charge',money(cost),fmt(kwh,1)+' kWh into the battery',1],['Range added',fmt(range,0)+' km',''],['Cost per 100 km',money(per100),''],['Full charge 0–100%',money(v.b/(1-(v.loss||0)/100)*v.pr),'']];
+if(petrol>0){ k.push(['Petrol per 100 km',money(petrol),'saving '+money(petrol-per100)+' per 100 km']); k.push(['Saving over 15,000 km',money((petrol-per100)*150),'a year']); }
+return {kpis:k};}};
+</script>
+<script src="core.js"></script>
+</body>
+</html>

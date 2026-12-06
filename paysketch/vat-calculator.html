@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irish VAT Calculator: Add or Remove VAT (23%, 13.5%, 9%) | PaySketch</title>
+<meta name="description" content="Add VAT to a net price or remove VAT from a gross price at any Irish rate: 23%, 13.5%, 9%, 4.8% or 0%. Includes the 9% hospitality rate from July 2026.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/paysketch/vat-calculator.html">
+<meta property="og:title" content="Irish VAT Calculator: Add or Remove VAT (23%, 13.5%, 9%) | PaySketch">
+<meta property="og:description" content="Add VAT to a net price or remove VAT from a gross price at any Irish rate: 23%, 13.5%, 9%, 4.8% or 0%. Includes the 9% hospitality rate from July 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/paysketch/vat-calculator.html">
+<meta name="theme-color" content="#134c38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f7a5a'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#1f7a5a;--acc-d:#134c38;--acc-l:#9ac3b5;--acc-l2:#e2eeea}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Irish VAT calculator", "url": "https://callumgbrown-png.github.io/paysketch/vat-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Add VAT to a net price or remove VAT from a gross price at any Irish rate: 23%, 13.5%, 9%, 4.8% or 0%. Includes the 9% hospitality rate from July 2026.", "isPartOf": {"@type": "WebSite", "name": "PaySketch", "url": "https://callumgbrown-png.github.io/paysketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I remove 23% VAT from a price?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 1.23. For example, €246 including VAT is €200 before VAT, with €46 VAT."}}, {"@type": "Question", "name": "What is the VAT rate on restaurant food in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "9% from 1 July 2026 (it was 13.5% before then). Alcohol and soft drinks stay at 23%."}}, {"@type": "Question", "name": "Do I need to register for VAT?", "acceptedAnswer": {"@type": "Answer", "text": "In Ireland, once turnover is likely to exceed the registration threshold: €85,000 for goods or €42,500 for services the thresholds since 1 January 2025. Check Revenue for the current figures."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>€</i>PaySketch</a><nav><a href="./">Take-home pay</a><a href="vat-calculator.html" class="on">VAT calculator</a><a href="hourly-to-salary.html">Hourly ↔ salary</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Irish VAT calculator</h1>
+<p class="lede">Add VAT to a price, or work backwards from a VAT-inclusive price to the amount before VAT, at any Irish VAT rate.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>Irish VAT rates</h2>
+<table><tr><th>Rate</th><th>Applies to (examples)</th></tr>
+<tr><td>23%</td><td>Most goods and services: electronics, clothing for adults, alcohol, soft drinks, professional services</td></tr>
+<tr><td>13.5%</td><td>Building and construction services, fuel, hotel accommodation, repairs</td></tr>
+<tr><td>9%</td><td>Newspapers, sports facilities, electricity and gas, and from 1 July 2026 restaurant and catering food and hairdressing</td></tr>
+<tr><td>4.8%</td><td>Livestock and greyhounds</td></tr>
+<tr><td>0%</td><td>Most food, children's clothes and shoes, books, oral medicines</td></tr></table>
+<p>Rates and what they cover change in budgets, so check Revenue's VAT rates database for a specific item.</p>
+<h3>Adding and removing VAT</h3>
+<p>To add VAT, multiply by (1 + rate): €100 + 23% = €123. To remove it, divide by (1 + rate): €123 ÷ 1.23 = €100. Taking 23% off €123 gives €94.71, which is wrong, because the VAT was calculated on the smaller, net price.</p>
+<h2>Questions</h2><details><summary>How do I remove 23% VAT from a price?</summary><p>Divide by 1.23. For example, €246 including VAT is €200 before VAT, with €46 VAT.</p></details><details><summary>What is the VAT rate on restaurant food in Ireland?</summary><p>9% from 1 July 2026 (it was 13.5% before then). Alcohol and soft drinks stay at 23%.</p></details><details><summary>Do I need to register for VAT?</summary><p>In Ireland, once turnover is likely to exceed the registration threshold: €85,000 for goods or €42,500 for services the thresholds since 1 January 2025. Check Revenue for the current figures.</p></details>
+<h2>More on PaySketch</h2>
+<div class="more"><a href="./"><b>Irish take-home pay calculator 2026 & 2027</b><span>PAYE, USC and PRSI for 2026 and 2027</span></a><a href="hourly-to-salary.html"><b>Hourly rate to salary converter</b><span>Convert an hourly rate to a salary</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../lenssketch/">LensSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">PaySketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"id": "mode", "label": "I have", "type": "sel", "opts": [["add", "A price before VAT (add VAT)"], ["rem", "A price including VAT (remove VAT)"]], "val": "add"}, {"id": "amt", "label": "Amount", "unit": "\u20ac", "val": 100}, {"id": "rate", "label": "VAT rate", "type": "sel", "opts": [["23", "23% standard"], ["13.5", "13.5% reduced"], ["9", "9% second reduced"], ["4.8", "4.8% livestock"], ["0", "0% zero rate"], ["c", "Other rate"]], "val": "23"}, {"id": "cr", "label": "Other rate", "unit": "%", "val": ""}],calc:function(v){need(v.amt>0,'Enter an amount.'); var r=v.rate==='c'?v.cr:+v.rate; need(r>=0,'Enter the VAT rate.'); var net,vat,gross;
+if(v.mode==='add'){ net=v.amt; vat=net*r/100; gross=net+vat; } else { gross=v.amt; net=gross/(1+r/100); vat=gross-net; }
+return {kpis:[['Price including VAT',money(gross),'',v.mode==='add'?1:0],['VAT at '+r+'%',money(vat),''],['Price before VAT',money(net),'',v.mode==='rem'?1:0]],
+html:'<div class="steps"><div class="eq">'+(v.mode==='add'?'VAT = '+money(net)+' × '+r+'% = '+money(vat):'Net = '+money(gross)+' ÷ '+fmt(1+r/100,4)+' = '+money(net))+'</div></div>',
+note:'To remove VAT, divide by (1 + rate), not subtract the rate. €123 including 23% VAT is €100 before VAT, not €94.71.'};}};
+</script>
+<script src="core.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depth of Field Calculator &amp; Hyperfocal Distance | LensSketch</title>
+<meta name="description" content="Free depth of field calculator. Enter focal length, aperture, focus distance and sensor size to get the near and far limits of sharpness and the hyperfocal distance.">
+<link rel="canonical" href="https://callumgbrown-png.github.io/lenssketch/">
+<meta property="og:title" content="Depth of Field Calculator &amp; Hyperfocal Distance | LensSketch">
+<meta property="og:description" content="Free depth of field calculator. Enter focal length, aperture, focus distance and sensor size to get the near and far limits of sharpness and the hyperfocal distance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/lenssketch/">
+<meta name="theme-color" content="#703e1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b5642d'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root{--acc:#b5642d;--acc-d:#703e1c;--acc-l:#deb9a0;--acc-l2:#f5ebe4}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Depth of field calculator", "url": "https://callumgbrown-png.github.io/lenssketch/", "applicationCategory": "PhotographyApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free depth of field calculator. Enter focal length, aperture, focus distance and sensor size to get the near and far limits of sharpness and the hyperfocal distance.", "isPartOf": {"@type": "WebSite", "name": "LensSketch", "url": "https://callumgbrown-png.github.io/lenssketch/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get a blurry background?", "acceptedAnswer": {"@type": "Answer", "text": "Use a wider aperture (lower f-number), a longer lens, get closer to the subject, and put more distance between the subject and the background."}}, {"@type": "Question", "name": "What aperture gives the most depth of field?", "acceptedAnswer": {"@type": "Answer", "text": "The smallest (highest f-number), such as f/16. Past about f/11 on full frame, diffraction starts to soften the whole image, so f/8–f/11 is often the sharpest compromise."}}, {"@type": "Question", "name": "Does sensor size change depth of field?", "acceptedAnswer": {"@type": "Answer", "text": "At the same framing and f-number, a smaller sensor gives more depth of field, because you use a shorter lens or stand further back."}}]}]</script>
+<script data-goatcounter="https://callumbrown.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./"><i>L</i>LensSketch</a><nav><a href="./" class="on">Depth of field</a><a href="nd-filter.html">ND filter</a><a href="print-size.html">Print size & DPI</a><a href="aspect-ratio.html">Aspect ratio</a></nav><a class="kofi" href="#" target="_blank" rel="noopener">Support</a></div></header>
+<main class="wrap">
+<h1>Depth of field calculator</h1>
+<p class="lede">See how much of your scene will be sharp. Enter the lens, aperture, focus distance and sensor size for the near and far limits and the hyperfocal distance.</p>
+<div class="grid">
+<section class="card"><h2>Inputs</h2><div id="form"></div></section>
+<section class="card"><h2>Results</h2><div id="out" class="out"></div></section>
+</div>
+<article class="guide">
+<h2>What controls depth of field</h2>
+<p>Depth of field is the zone in front of and behind the point you focus on that still looks sharp. It gets deeper with a smaller aperture (higher f-number), a shorter focal length and a greater focus distance, and shallower with a wide aperture, a long lens and close focus.</p>
+<p>"Sharp enough" is set by the circle of confusion: the largest blur spot that still looks like a point in a normal-sized print. It's about 0.03 mm on a full-frame sensor and smaller on smaller sensors.</p>
+<h3>Hyperfocal distance</h3>
+<p>Focus at the hyperfocal distance and everything from half that distance to infinity is acceptably sharp. It's the landscape photographer's trick for getting the foreground and horizon sharp together. H = f² ÷ (N × c) + f. A 24 mm lens at f/8 on full frame has a hyperfocal distance of about 2.4 m, so focus there and everything from 1.2 m to infinity is sharp.</p>
+<h2>Questions</h2><details><summary>How do I get a blurry background?</summary><p>Use a wider aperture (lower f-number), a longer lens, get closer to the subject, and put more distance between the subject and the background.</p></details><details><summary>What aperture gives the most depth of field?</summary><p>The smallest (highest f-number), such as f/16. Past about f/11 on full frame, diffraction starts to soften the whole image, so f/8–f/11 is often the sharpest compromise.</p></details><details><summary>Does sensor size change depth of field?</summary><p>At the same framing and f-number, a smaller sensor gives more depth of field, because you use a shorter lens or stand further back.</p></details>
+<h2>More on LensSketch</h2>
+<div class="more"><a href="nd-filter.html"><b>ND filter exposure calculator</b><span>Long-exposure times with ND filters</span></a><a href="print-size.html"><b>Print size and DPI calculator</b><span>How big you can print a photo</span></a><a href="aspect-ratio.html"><b>Aspect ratio calculator</b><span>Resize and crop to a ratio</span></a></div>
+<h2>More free tools</h2>
+<div class="fam"><a href="../concretesketch/">ConcreteSketch</a><a href="../roomsketch/">RoomSketch</a><a href="../circuitsketch/">CircuitSketch</a><a href="../plotsketch/">PlotSketch</a><a href="../kitchensketch/">KitchenSketch</a><a href="../paysketch/">PaySketch</a><a href="../gradesketch/">GradeSketch</a><a href="../pacesketch/">PaceSketch</a><a href="../gearsketch/">GearSketch</a><a href="../temposketch/">TempoSketch</a><a href="../datesketch/">DateSketch</a><a href="../textsketch/">TextSketch</a><a href="../devsketch/">DevSketch</a><a href="../pixsketch/">PixSketch</a><a href="../drivesketch/">DriveSketch</a><a href="../wattsketch/">WattSketch</a><a href="../mathsketch/">MathSketch</a><a href="../stitchsketch/">StitchSketch</a><a href="../partysketch/">PartySketch</a><a href="../beamsketch/">BeamSketch</a><a href="../labsketch/">LabSketch</a><a href="../invoicesketch/">InvoiceSketch</a><a href="../ogham-translator/">Ogham Translator</a><a href="../fulcrum/">Fulcrum</a></div>
+</article>
+</main>
+<footer><div class="in">LensSketch is free, with no sign-up. Everything runs in your browser and nothing you type is uploaded. Made by Callum Brown · <a href="../">All tools</a></div></footer>
+<script>
+window.TOOL={inputs:[{"group": [{"id": "f", "label": "Focal length", "unit": "mm", "val": 50}, {"id": "n", "label": "Aperture", "unit": "f/", "val": 4}]}, {"id": "s", "label": "Focus distance", "unit": "m", "val": 3}, {"id": "c", "label": "Sensor", "type": "sel", "opts": [["0.030", "Full frame (35 mm)"], ["0.020", "APS-C (Nikon, Sony, Fuji)"], ["0.019", "APS-C (Canon)"], ["0.015", "Micro Four Thirds"], ["0.011", "1-inch sensor"], ["0.050", "Medium format 645"]], "val": "0.030"}],calc:function(v){need(v.f>0&&v.n>0&&v.s>0,'Enter focal length, aperture and distance.'); var f=v.f/1000, c=+v.c/1000, s=v.s, H=f*f/(v.n*c)+f;
+var near=s*(H-f)/(H+s-2*f), far=s<H?s*(H-f)/(H-s):Infinity, tot=far-near;
+function m(x){ return !isFinite(x)?'infinity':x<1?fmt(x*100,1)+' cm':fmt(x,2)+' m'; }
+var rows=[1.4,2,2.8,4,5.6,8,11,16,22].map(function(N){var h=f*f/(N*c)+f, nr=s*(h-f)/(h+s-2*f), fr=s<h?s*(h-f)/(h-s):Infinity; return ['f/'+N,m(nr),m(fr),isFinite(fr)?m(fr-nr):'infinite',m(h)];});
+return {kpis:[['Depth of field',isFinite(tot)?m(tot):'to infinity',isFinite(tot)?fmt((s-near)/tot*100,0)+'% in front, '+fmt((far-s)/tot*100,0)+'% behind':'',1],['Near limit',m(near),''],['Far limit',m(far),''],['Hyperfocal distance',m(H),'focus here for near-to-infinity sharpness']],
+table:{h:['Aperture','Near','Far','Total','Hyperfocal'],r:rows}};}};
+function shutter(s){ s=String(s).trim().replace(/s$/,''); if(/^1\/\d+(\.\d+)?$/.test(s)) return 1/parseFloat(s.slice(2)); var x=parseFloat(s); return x>0?x:NaN; }
+function showT(t){ if(t<0.5) { var d=Math.round(1/t); return '1/'+d+' s'; } if(t<60) return fmt(t,1)+' s'; var m=Math.floor(t/60), s=Math.round(t%60); if(t<3600) return m+' min '+s+' s'; return Math.floor(t/3600)+' h '+Math.round(t%3600/60)+' min'; }
+function gcd(a,b){ return b?gcd(b,a%b):a; }
+
+</script>
+<script src="core.js"></script>
+</body>
+</html>
