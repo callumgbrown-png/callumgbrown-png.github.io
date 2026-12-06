@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torsion Test Calculator: Shear Modulus G from Torque and Twist | LabSketch</title>
+<meta name="description" content="Free torsion test calculator. Enter shaft size and torque vs angle of twist readings to get the modulus of rigidity G, polar moment of area J, shear stress and shear strain, with worked steps.">
+<meta name="keywords" content="torsion test calculator, modulus of rigidity calculator, shear modulus from torsion test, torque vs angle of twist graph, polar moment of inertia, torsion lab report">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/torsion-test.html">
+<meta property="og:title" content="Torsion Test Calculator: Shear Modulus G from Torque and Twist | LabSketch">
+<meta property="og:description" content="Free torsion test calculator. Enter shaft size and torque vs angle of twist readings to get the modulus of rigidity G, polar moment of area J, shear stress and shear strain, with worked steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/torsion-test.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Torsion test calculator", "url": "https://callumgbrown-png.github.io/labsketch/torsion-test.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free torsion test calculator. Enter shaft size and torque vs angle of twist readings to get the modulus of rigidity G, polar moment of area J, shear stress and shear strain, with worked steps."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you find the modulus of rigidity from a torsion test?", "acceptedAnswer": {"@type": "Answer", "text": "Plot torque against angle of twist in radians, take the slope of the straight line, and multiply by L/J, where L is the gauge length and J the polar second moment of area."}}, {"@type": "Question", "name": "What units should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use N·mm for torque, mm for lengths and radians for twist. G then comes out in N/mm², which is the same as MPa. Divide by 1000 for GPa. The calculator converts for you."}}, {"@type": "Question", "name": "What is a typical value of G for steel?", "acceptedAnswer": {"@type": "Answer", "text": "About 79–81 GPa for carbon steel, roughly 37–40 GPa for brass and about 26 GPa for aluminium alloys."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Torsion test calculator</h1>
+  <p class="lede">Enter your shaft dimensions and torque vs angle of twist readings. You get the modulus of rigidity G from the slope, plus shear stress and strain for every reading.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Specimen</h2>
+      <div class="row2">
+        <label class="field"><span>Outer diameter (mm)</span><input id="D" type="number" step="any" value="10"></label>
+        <label class="field"><span>Inner diameter (mm)</span><input id="Di" type="number" step="any" value="0"></label><p class="hint">0 for a solid shaft</p>
+      </div>
+      <label class="field"><span>Length between angle measurements (mm)</span><input id="L" type="number" step="any" value="500"></label>
+      <label class="field"><span>Handbook G for comparison (GPa)</span><input id="Gref" type="number" step="any" value="80"></label><p class="hint">Steel ≈ 79–81, brass ≈ 37–40, aluminium ≈ 26.</p>
+      <h2>Readings</h2>
+      <div class="row2">
+        <label class="field"><span>Torque unit</span><select id="tu"><option value="Nm" selected>N·m</option><option value="Nmm">N·mm</option></select></label>
+        <label class="field"><span>Angle unit</span><select id="au"><option value="deg" selected>degrees</option><option value="rad">radians</option></select></label>
+      </div>
+      <label class="field"><span><input type="checkbox" id="orig" style="width:auto"> Force the fit through the origin</span></label>
+      <label class="field"><span>Torque &nbsp;&nbsp; Angle of twist</span><textarea id="data" spellcheck="false">0 0
+2 0.74
+4 1.45
+6 2.21
+8 2.90
+10 3.66
+12 4.40</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Torque vs angle of twist</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>The torsion equation</h2>
+    <p>For a circular shaft twisted within its elastic limit, <code>T/J = τ/r = Gθ/L</code>, where <code>T</code> is torque, <code>J</code> the polar second moment of area, <code>τ</code> the shear stress at radius <code>r</code>, <code>G</code> the modulus of rigidity, <code>θ</code> the angle of twist in radians and <code>L</code> the length over which θ is measured.</p>
+    <h3>Getting G from your readings</h3>
+    <p>Rearranging gives <code>T = (GJ/L)θ</code>, so a graph of torque against twist is a straight line with slope <code>GJ/L</code>. The calculator fits that slope by least squares and then works out <code>G = slope × L/J</code>. Using the slope rather than one reading averages out the scatter and ignores any zero offset on the protractor.</p>
+    <h3>Solid and hollow shafts</h3>
+    <p>For a solid shaft <code>J = πD⁴/32</code>. For a hollow tube <code>J = π(D⁴ − d⁴)/32</code>. Enter an inner diameter of 0 for a solid specimen.</p>
+    <h3>Common sources of error</h3>
+    <p>Twist measured over the whole length including the grips, backlash in the loading arm, reading the protractor at an angle, and going past the elastic limit at the top loads all affect G. If the last points curve away from the line, leave them out of the data box.</p>
+    <p>Designing a shaft rather than processing test data? Use the <a href="../beamsketch/torsion.html">BeamSketch torsion calculator</a>.</p>
+    <h2>Questions</h2>
+    <h3>How do you find the modulus of rigidity from a torsion test?</h3>
+    <p>Plot torque against angle of twist in radians, take the slope of the straight line, and multiply by L/J, where L is the gauge length and J the polar second moment of area.</p>
+    <h3>What units should I use?</h3>
+    <p>Use N·mm for torque, mm for lengths and radians for twist. G then comes out in N/mm², which is the same as MPa. Divide by 1000 for GPa. The calculator converts for you.</p>
+    <h3>What is a typical value of G for steel?</h3>
+    <p>About 79–81 GPa for carbon steel, roughly 37–40 GPa for brass and about 26 GPa for aluminium alloys.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+LS.live(function(){
+  var D=LS.num('D'), Di=LS.num('Di')||0, L=LS.num('L');
+  if(!(D>0)||!(L>0)) return LS.fail('Enter the shaft diameter and length.');
+  if(Di>=D) return LS.fail('Inner diameter must be smaller than the outer diameter.');
+  var rows=LS.parseTable(LS.val('data'));
+  if(rows.length<2) return LS.fail('Enter at least 2 readings.');
+  var tk=LS.val('tu')==='Nm'?1000:1, ak=LS.val('au')==='deg'?Math.PI/180:1;
+  var T=rows.map(function(r){return r[0]*tk}), th=rows.map(function(r){return r[1]*ak});
+  var J=Math.PI*(Math.pow(D,4)-Math.pow(Di,4))/32, r=D/2;
+  var fit=LS.linfit(th,T,document.getElementById('orig').checked);
+  if(!fit||!(fit.m>0)) return LS.fail('Could not fit a line. Check that the angle increases with torque.');
+  var G=fit.m*L/J, Gr=LS.num('Gref')*1000, diff=(G-Gr)/Gr*100;
+  LS.kpis(document.getElementById('kpis'),[['Modulus of rigidity G',LS.fmt(G/1000,4)+' GPa'],['Torsional stiffness T/θ',LS.fmt(fit.m/1000,4)+' N·m/rad'],['Polar moment J',LS.fmt(J,4)+' mm⁴'],['Difference from handbook',isFinite(diff)?LS.fmt(diff,3)+' %':'—'],['Fit R²',LS.fmt(fit.r2,4)]]);
+  var thd=th.map(function(v){return v*180/Math.PI}), tmax=Math.max.apply(null,th);
+  var series=[{x:thd,y:T.map(function(v){return v/1000}),label:'Readings'},{x:[0,tmax*180/Math.PI],y:[fit.c/1000,(fit.m*tmax+fit.c)/1000],mode:'line',label:'Best fit',color:'#2563eb',dash:true}];
+  if(Gr>0) series.push({x:[0,tmax*180/Math.PI],y:[0,Gr*J/L*tmax/1000],mode:'line',label:'Theory (handbook G)',color:'#d9480f'});
+  LS.plot(document.getElementById('plot'),{series:series,xlabel:'Angle of twist θ (degrees)',ylabel:'Torque T (N·m)',file:'torque-twist'});
+  LS.table(document.getElementById('table'),['Torque (N·m)','θ (deg)','θ (rad)','Max shear stress τ (MPa)','Shear strain γ (–)','Theory θ (deg)'],
+    rows.map(function(_,i){return [T[i]/1000,thd[i],th[i],T[i]*r/J,r*th[i]/L,Gr>0?T[i]*L/(Gr*J)*180/Math.PI:'—'];}),'torsion-results');
+  var s=['<b>1. Polar second moment of area</b>',
+    '=J = π(D⁴ − d⁴)/32 = π('+LS.fmt(D)+'⁴ − '+LS.fmt(Di)+'⁴)/32 = '+LS.fmt(J)+' mm⁴',
+    '<b>2. Convert angles to radians</b> (θ_rad = θ_deg × π/180) and torque to N·mm.',
+    '<b>3. Slope of torque vs twist</b> from a least-squares fit:',
+    '=T/θ = '+LS.fmt(fit.m)+' N·mm/rad   (R² = '+LS.fmt(fit.r2,4)+')',
+    '<b>4. Modulus of rigidity</b> from the torsion equation T/J = Gθ/L:',
+    '=G = (T/θ) × L/J = '+LS.fmt(fit.m)+' × '+LS.fmt(L)+' / '+LS.fmt(J)+' = '+LS.fmt(G)+' MPa = '+LS.fmt(G/1000)+' GPa'];
+  if(isFinite(diff)) s.push('<b>5. Comparison</b>','=% difference = (G_exp − G_ref)/G_ref × 100 = '+LS.fmt(diff,3)+' %');
+  s.push('<b>Shear stress</b> at the surface for each reading uses τ = Tr/J with r = '+LS.fmt(r)+' mm, and shear strain uses γ = rθ/L.');
+  LS.steps(s);
+});
+</script>
+</body>
+</html>

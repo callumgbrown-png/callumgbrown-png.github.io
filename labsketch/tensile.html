@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensile Test Calculator: Young&#x27;s Modulus, 0.2% Proof Stress, UTS | LabSketch</title>
+<meta name="description" content="Free tensile test calculator. Paste load and extension readings to get the stress-strain curve, Young&#x27;s modulus, 0.2% proof stress, UTS, elongation and reduction of area, with worked steps.">
+<meta name="keywords" content="tensile test calculator, stress strain curve calculator, young&#x27;s modulus from tensile test, 0.2% proof stress calculator, offset yield strength, UTS calculator, tensile lab report">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/tensile.html">
+<meta property="og:title" content="Tensile Test Calculator: Young&#x27;s Modulus, 0.2% Proof Stress, UTS | LabSketch">
+<meta property="og:description" content="Free tensile test calculator. Paste load and extension readings to get the stress-strain curve, Young&#x27;s modulus, 0.2% proof stress, UTS, elongation and reduction of area, with worked steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/tensile.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tensile test calculator", "url": "https://callumgbrown-png.github.io/labsketch/tensile.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free tensile test calculator. Paste load and extension readings to get the stress-strain curve, Young's modulus, 0.2% proof stress, UTS, elongation and reduction of area, with worked steps."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate Young's modulus from a tensile test?", "acceptedAnswer": {"@type": "Answer", "text": "Convert load to stress (F/A₀) and extension to strain (ΔL/L₀), then take the slope of the straight, elastic part of the stress-strain graph. A least-squares fit through those points gives E."}}, {"@type": "Question", "name": "What is the 0.2% offset method?", "acceptedAnswer": {"@type": "Answer", "text": "Draw a line parallel to the elastic part of the stress-strain curve, starting at 0.2% strain (0.002). The stress where it crosses the curve is the 0.2% proof stress, used when a material has no clear yield point."}}, {"@type": "Question", "name": "What is the difference between engineering and true stress?", "acceptedAnswer": {"@type": "Answer", "text": "Engineering stress uses the original area. True stress uses the current area, approximated as σ(1+ε) before necking starts. The table shows true values up to the UTS only, because the formula is not valid after necking."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Tensile test calculator</h1>
+  <p class="lede">Paste your load and extension readings. You get the stress-strain curve, Young's modulus, 0.2% proof stress, ultimate tensile strength and ductility, with the working shown for your lab report.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Specimen</h2>
+      <label class="field"><span>Cross-section</span><select id="shape"><option value="round" selected>Round bar</option><option value="rect">Rectangular strip</option></select></label>
+      <div id="roundF">      <div class="row2">
+        <label class="field"><span>Original diameter (mm)</span><input id="d0" type="number" step="any" value="10"></label>
+        <label class="field"><span>Final diameter (mm)</span><input id="df" type="number" step="any" value="6.2"></label>
+      </div></div>
+      <div id="rectF" hidden>      <div class="row2">
+        <label class="field"><span>Width (mm)</span><input id="w0" type="number" step="any" value="12.5"></label>
+        <label class="field"><span>Thickness (mm)</span><input id="t0" type="number" step="any" value="3"></label>
+      </div></div>
+      <div class="row2">
+        <label class="field"><span>Gauge length (mm)</span><input id="L0" type="number" step="any" value="50"></label>
+        <label class="field"><span>Final gauge length (mm)</span><input id="Lf" type="number" step="any" value="62.5"></label>
+      </div>
+      <p class="hint">Leave final dimensions blank if you didn't measure them.</p>
+      <h2>Readings</h2>
+      <div class="row2">
+        <label class="field"><span>Load unit</span><select id="lu"><option value="N">N</option><option value="kN" selected>kN</option></select></label>
+        <label class="field"><span>Points in elastic fit</span><input id="nfit" type="number" step="any" value="5"></label>
+      </div>
+      <p class="hint">E is fitted to the first N readings. Pick the points that lie on the straight part of the curve.</p>
+      <label class="field"><span>Load &nbsp;&nbsp; Extension (mm)</span><textarea id="data" spellcheck="false">0 0
+5 0.016
+10 0.032
+15 0.047
+20 0.064
+23 0.075
+24 0.12
+24.5 0.5
+25 1.2
+28 3
+31 6
+33 10
+33.8 14
+33.5 17
+31 19
+27 20</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Stress-strain curve</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>How the tensile test results are worked out</h2>
+    <p>A tensile test stretches a specimen until it breaks while recording load <code>F</code> and extension <code>ΔL</code>. Dividing by the original area and gauge length turns these into engineering stress <code>σ = F/A₀</code> and engineering strain <code>ε = ΔL/L₀</code>, so results from different specimen sizes can be compared.</p>
+    <h3>Young's modulus</h3>
+    <p>In the elastic region stress is proportional to strain, and the slope of that straight line is Young's modulus <code>E = σ/ε</code>. The calculator fits a least-squares line to the first N readings, so set N to cover only the straight part of your curve. The fitted intercept absorbs any slack or toe region at the start of the test.</p>
+    <h3>0.2% proof stress</h3>
+    <p>Many metals (aluminium, copper, most steels after cold work) have no sharp yield point. The 0.2% proof stress (offset yield strength) is found by drawing a line parallel to the elastic line, starting at a strain of 0.002, and reading the stress where it meets the curve.</p>
+    <h3>UTS, elongation and reduction of area</h3>
+    <p>The ultimate tensile strength is the maximum load divided by the original area. Ductility is reported as percentage elongation <code>(L_f − L₀)/L₀ × 100</code> and, for round bars, percentage reduction of area <code>(A₀ − A_f)/A₀ × 100</code>, measured on the broken pieces.</p>
+    <h3>Why your E might be lower than the textbook value</h3>
+    <p>If extension was taken from the crosshead rather than an extensometer, it includes slack in the grips and machine frame, so the measured modulus can come out well below the handbook value (for example 50–150 GPa for steel instead of about 200 GPa). That makes a good discussion point in your report.</p>
+    <h2>Questions</h2>
+    <h3>How do you calculate Young&#x27;s modulus from a tensile test?</h3>
+    <p>Convert load to stress (F/A₀) and extension to strain (ΔL/L₀), then take the slope of the straight, elastic part of the stress-strain graph. A least-squares fit through those points gives E.</p>
+    <h3>What is the 0.2% offset method?</h3>
+    <p>Draw a line parallel to the elastic part of the stress-strain curve, starting at 0.2% strain (0.002). The stress where it crosses the curve is the 0.2% proof stress, used when a material has no clear yield point.</p>
+    <h3>What is the difference between engineering and true stress?</h3>
+    <p>Engineering stress uses the original area. True stress uses the current area, approximated as σ(1+ε) before necking starts. The table shows true values up to the UTS only, because the formula is not valid after necking.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+function toggle(){var r=LS.val('shape')==='round';document.getElementById('roundF').hidden=!r;document.getElementById('rectF').hidden=r;}
+document.getElementById('shape').addEventListener('change',toggle);toggle();
+LS.live(function(){
+  var round=LS.val('shape')==='round';
+  var A0=round?Math.PI*Math.pow(LS.num('d0'),2)/4:LS.num('w0')*LS.num('t0');
+  var L0=LS.num('L0'), k=LS.LOAD[LS.val('lu')];
+  var rows=LS.parseTable(LS.val('data'));
+  if(!(A0>0)) return LS.fail('Enter the specimen dimensions.');
+  if(!(L0>0)) return LS.fail('Enter the gauge length.');
+  if(rows.length<3) return LS.fail('Enter at least 3 readings (load and extension).');
+  var F=rows.map(function(r){return r[0]*k}), ext=LS.col(rows,1);
+  var sig=F.map(function(f){return f/A0}), eps=ext.map(function(e){return e/L0});
+  var n=rows.length, nf=Math.max(2,Math.min(n,parseInt(LS.num('nfit'))||5));
+  var fit=LS.linfit(eps.slice(0,nf),sig.slice(0,nf));
+  if(!fit||!(fit.m>0)) return LS.fail('The elastic fit failed. Check that extension increases over the first points.');
+  var E=fit.m, c=fit.c, off=0.002, proof=NaN, proofE=NaN;
+  for(var i=1;i<n;i++){
+    var g0=sig[i-1]-(E*(eps[i-1]-off)+c), g1=sig[i]-(E*(eps[i]-off)+c);
+    if(g0>0&&g1<=0){var t=g0/(g0-g1);proof=sig[i-1]+t*(sig[i]-sig[i-1]);proofE=eps[i-1]+t*(eps[i]-eps[i-1]);break;}
+  }
+  var iu=0;for(i=1;i<n;i++) if(sig[i]>sig[iu]) iu=i;
+  var uts=sig[iu], Lf=LS.num('Lf'), elong=Lf>0?(Lf-L0)/L0*100:NaN;
+  var epsP=(eps[n-1]-(sig[n-1]-c)/E)*100;
+  var df=LS.num('df'), RA=(round&&df>0)?(1-Math.pow(df/LS.num('d0'),2))*100:NaN;
+  var K=[['Young\'s modulus E',LS.fmt(E/1000,4)+' GPa'],['0.2% proof stress',isFinite(proof)?LS.fmt(proof,4)+' MPa':'not reached'],['UTS',LS.fmt(uts,4)+' MPa'],['Elongation at break',isFinite(elong)?LS.fmt(elong,3)+' %':LS.fmt(epsP,3)+' % (est.)']];
+  if(isFinite(RA)) K.push(['Reduction of area',LS.fmt(RA,3)+' %']);
+  K.push(['Elastic fit R²',LS.fmt(fit.r2,4)]);
+  LS.kpis(document.getElementById('kpis'),K);
+  var epsMax=Math.max.apply(null,eps);
+  var e1=Math.min(epsMax,(uts-c)/E), e0=-c/E;
+  var series=[{x:eps.map(function(e){return e*100}),y:sig,mode:'both',label:'Test data'},
+    {x:[e0*100,e1*100],y:[0,E*e1+c],mode:'line',label:'Elastic fit (first '+nf+' points)',color:'#2563eb',dash:true}];
+  if(isFinite(proof)) series.push({x:[(off+e0)*100,(proofE+(proofE-off-e0)*0.25)*100],y:[0,E*(proofE+(proofE-off-e0)*0.25-off)+c],mode:'line',label:'0.2% offset line',color:'#d9480f',dash:true});
+  LS.plot(document.getElementById('plot'),{series:series,xlabel:'Engineering strain ε (%)',ylabel:'Engineering stress σ (MPa)',file:'stress-strain'});
+  LS.table(document.getElementById('table'),['Load (N)','Extension (mm)','Stress (MPa)','Strain (–)','True stress (MPa)','True strain (–)'],
+    rows.map(function(r,i){var pre=i<=iu;return [F[i],ext[i],sig[i],eps[i],pre?sig[i]*(1+eps[i]):'—',pre?Math.log(1+eps[i]):'—'];}),'tensile-results');
+  var s=['<b>1. Original cross-sectional area</b>',
+    round?'=A₀ = πd₀²/4 = π × '+LS.fmt(LS.num('d0'))+'² / 4 = '+LS.fmt(A0)+' mm²':'=A₀ = w × t = '+LS.fmt(LS.num('w0'))+' × '+LS.fmt(LS.num('t0'))+' = '+LS.fmt(A0)+' mm²',
+    '<b>2. Engineering stress and strain</b> for each reading (first reading shown):',
+    '=σ = F/A₀ = '+LS.fmt(F[Math.min(1,n-1)])+' / '+LS.fmt(A0)+' = '+LS.fmt(sig[Math.min(1,n-1)])+' MPa\nε = ΔL/L₀ = '+LS.fmt(ext[Math.min(1,n-1)])+' / '+LS.fmt(L0)+' = '+LS.fmt(eps[Math.min(1,n-1)]),
+    '<b>3. Young\'s modulus</b> is the slope of a least-squares line through the first '+nf+' points:',
+    '=E = Δσ/Δε = '+LS.fmt(E)+' MPa = '+LS.fmt(E/1000)+' GPa   (R² = '+LS.fmt(fit.r2,4)+')',
+    '<b>4. 0.2% proof stress</b>: draw a line parallel to the elastic line, offset by ε = 0.002, and find where it cuts the curve:',
+    isFinite(proof)?'=σ = E(ε − 0.002) + c  →  intersects curve at ε = '+LS.fmt(proofE)+', σ₀.₂ = '+LS.fmt(proof)+' MPa':'=The offset line does not cross the curve within your readings.',
+    '<b>5. Ultimate tensile strength</b> is the highest engineering stress:',
+    '=UTS = F_max/A₀ = '+LS.fmt(F[iu])+' / '+LS.fmt(A0)+' = '+LS.fmt(uts)+' MPa'];
+  if(isFinite(elong)) s.push('<b>6. Percentage elongation</b>','=%El = (L_f − L₀)/L₀ × 100 = ('+LS.fmt(Lf)+' − '+LS.fmt(L0)+')/'+LS.fmt(L0)+' × 100 = '+LS.fmt(elong,3)+' %');
+  else s.push('<b>6. Percentage elongation</b> (estimated from the last reading minus elastic recovery, because no final length was entered):','=%El ≈ (ε_last − σ_last/E) × 100 = '+LS.fmt(epsP,3)+' %');
+  if(isFinite(RA)) s.push('<b>7. Reduction of area</b>','=%RA = (A₀ − A_f)/A₀ × 100 = (1 − (d_f/d₀)²) × 100 = '+LS.fmt(RA,3)+' %');
+  LS.steps(s);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam Deflection Experiment Calculator: Measured vs Theory and E | LabSketch</title>
+<meta name="description" content="Free beam deflection lab calculator. Enter beam size, load position, dial gauge position and load vs deflection readings to compare with theory and find Young&#x27;s modulus from the slope.">
+<meta name="keywords" content="beam deflection experiment calculator, deflection of beams lab, simply supported beam deflection experiment, cantilever deflection experiment, young&#x27;s modulus from beam deflection, dial gauge deflection">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/beam-test.html">
+<meta property="og:title" content="Beam Deflection Experiment Calculator: Measured vs Theory and E | LabSketch">
+<meta property="og:description" content="Free beam deflection lab calculator. Enter beam size, load position, dial gauge position and load vs deflection readings to compare with theory and find Young&#x27;s modulus from the slope.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/beam-test.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Beam deflection experiment calculator", "url": "https://callumgbrown-png.github.io/labsketch/beam-test.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free beam deflection lab calculator. Enter beam size, load position, dial gauge position and load vs deflection readings to compare with theory and find Young's modulus from the slope."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate Young's modulus from a beam deflection experiment?", "acceptedAnswer": {"@type": "Answer", "text": "Plot deflection against load, take the slope, and use E = f/(I × slope), where f is the geometric part of the deflection formula, for example L³/48 for a simply supported beam with a central load."}}, {"@type": "Question", "name": "What is the deflection of a simply supported beam with a central point load?", "acceptedAnswer": {"@type": "Answer", "text": "δ = PL³/(48EI) at mid-span."}}, {"@type": "Question", "name": "How do I convert dial gauge divisions?", "acceptedAnswer": {"@type": "Answer", "text": "Most dial gauges read 0.01 mm per division. Choose \"dial divisions\" as the deflection unit and the calculator converts for you."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Beam deflection experiment calculator</h1>
+  <p class="lede">For deflection-of-beams labs. Enter your beam, where the load hangs and where the dial gauge sits, then your readings. You get theoretical deflection, percentage difference and Young's modulus from the slope.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Beam</h2>
+      <label class="field"><span>Supports</span><select id="sup"><option value="ss" selected>Simply supported</option><option value="cant">Cantilever</option></select></label>
+      <label class="field"><span>Span L (mm)</span><input id="L" type="number" step="any" value="600"></label>
+      <div class="row2">
+        <label class="field"><span>Load position a (mm)</span><input id="a" type="number" step="any" value="300"></label>
+        <label class="field"><span>Dial gauge position x (mm)</span><input id="x" type="number" step="any" value="300"></label>
+      </div>
+      <p class="hint" id="posHint">Measured from the left support.</p>
+      <label class="field"><span>Cross-section</span><select id="sec"><option value="rect" selected>Rectangular b × d</option><option value="round">Round bar</option><option value="I">Enter I directly</option></select></label>
+      <div id="secRect">      <div class="row2">
+        <label class="field"><span>Width b (mm)</span><input id="sb" type="number" step="any" value="25"></label>
+        <label class="field"><span>Depth d (vertical) (mm)</span><input id="sd" type="number" step="any" value="6"></label>
+      </div></div>
+      <div id="secRound" hidden>      <label class="field"><span>Diameter (mm)</span><input id="sD" type="number" step="any" value="10"></label></div>
+      <div id="secI" hidden>      <label class="field"><span>Second moment of area I (mm⁴)</span><input id="sI" type="number" step="any" value="450"></label></div>
+      <label class="field"><span>Handbook E for theory (GPa)</span><input id="E" type="number" step="any" value="200"></label><p class="hint">Steel ≈ 200, aluminium ≈ 69, brass ≈ 100, timber 8–14.</p>
+      <h2>Readings</h2>
+      <div class="row2">
+        <label class="field"><span>Load unit</span><select id="lu"><option value="N" selected>N</option><option value="kN">kN</option><option value="kg">kg (hanger mass)</option></select></label>
+        <label class="field"><span>Deflection unit</span><select id="du"><option value="mm" selected>mm</option><option value="div">dial divisions (0.01 mm)</option></select></label>
+      </div>
+      <label class="field"><span>Load &nbsp;&nbsp; Deflection</span><textarea id="data" spellcheck="false">0 0
+10 0.52
+20 1.03
+30 1.49
+40 2.05
+50 2.54</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Deflection vs load</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>Deflection formulas used</h2>
+    <p>Every case here can be written as <code>δ = P·f/(EI)</code>, where <code>f</code> depends only on the geometry. For a simply supported beam with a point load at distance <code>a</code> from the left support (<code>b = L − a</code>), the deflection at a point <code>x ≤ a</code> is <code>δ = Pbx(L² − b² − x²)/(6EIL)</code>. For <code>x > a</code> the same formula is used from the other end. With a central load and a central gauge this reduces to the familiar <code>PL³/(48EI)</code>.</p>
+    <p>For a cantilever with a point load at <code>a</code> from the fixed end, <code>δ = Px²(3a − x)/(6EI)</code> for <code>x ≤ a</code> and <code>δ = Pa²(3x − a)/(6EI)</code> beyond the load. With the load and gauge at the tip this gives <code>PL³/(3EI)</code>.</p>
+    <h3>Finding E from your readings</h3>
+    <p>Plotting deflection against load gives a straight line of slope <code>f/(EI)</code>, so <code>E = f/(I × slope)</code>. Using the slope rather than a single reading ignores any zero error on the dial gauge.</p>
+    <h3>Why measured and theory differ</h3>
+    <p>Support friction and settlement, the beam's own weight, measuring b and d (d is cubed, so a 2% error in d gives about a 6% error in I), and dial gauge positioning are the usual suspects. For reactions and full SFD and BMD diagrams, use <a href="../beamsketch/">BeamSketch</a>.</p>
+    <h2>Questions</h2>
+    <h3>How do you calculate Young&#x27;s modulus from a beam deflection experiment?</h3>
+    <p>Plot deflection against load, take the slope, and use E = f/(I × slope), where f is the geometric part of the deflection formula, for example L³/48 for a simply supported beam with a central load.</p>
+    <h3>What is the deflection of a simply supported beam with a central point load?</h3>
+    <p>δ = PL³/(48EI) at mid-span.</p>
+    <h3>How do I convert dial gauge divisions?</h3>
+    <p>Most dial gauges read 0.01 mm per division. Choose &quot;dial divisions&quot; as the deflection unit and the calculator converts for you.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+function tog(){var s=LS.val('sec');document.getElementById('secRect').hidden=s!=='rect';document.getElementById('secRound').hidden=s!=='round';document.getElementById('secI').hidden=s!=='I';
+  document.getElementById('posHint').textContent=LS.val('sup')==='ss'?'Measured from the left support.':'Measured from the fixed end.';}
+['sec','sup'].forEach(function(id){document.getElementById(id).addEventListener('change',tog)});tog();
+function factor(sup,L,a,x){ // deflection = P*f/(EI)
+  if(sup==='ss'){var b=L-a; if(x<=a) return b*x*(L*L-b*b-x*x)/(6*L); var xr=L-x; return a*xr*(L*L-a*a-xr*xr)/(6*L);}
+  if(x<=a) return x*x*(3*a-x)/6; return a*a*(3*x-a)/6;
+}
+LS.live(function(){
+  var sup=LS.val('sup'), L=LS.num('L'), a=LS.num('a'), x=LS.num('x'), sec=LS.val('sec');
+  if(!(L>0)) return LS.fail('Enter the span.');
+  if(!(a>=0&&a<=L&&x>=0&&x<=L)) return LS.fail('Load and gauge positions must lie between 0 and L.');
+  var I=sec==='rect'?LS.num('sb')*Math.pow(LS.num('sd'),3)/12:sec==='round'?Math.PI*Math.pow(LS.num('sD'),4)/64:LS.num('sI');
+  if(!(I>0)) return LS.fail('Enter the cross-section size.');
+  var f=factor(sup,L,a,x);
+  if(!(f>0)) return LS.fail('With these positions the theoretical deflection at the gauge is zero. Move the load or gauge off the support.');
+  var rows=LS.parseTable(LS.val('data'));
+  if(rows.length<2) return LS.fail('Enter at least 2 readings.');
+  var lk=LS.LOAD[LS.val('lu')], dk=LS.val('du')==='div'?0.01:1;
+  var P=rows.map(function(r){return r[0]*lk}), d=rows.map(function(r){return r[1]*dk});
+  var Er=LS.num('E')*1000, fit=LS.linfit(P,d);
+  if(!fit||!(fit.m>0)) return LS.fail('Could not fit a line. Check that deflection increases with load.');
+  var Eexp=f/(I*fit.m), th=P.map(function(p){return p*f/(Er*I)}), diff=(Eexp-Er)/Er*100;
+  LS.kpis(document.getElementById('kpis'),[['Young\'s modulus from slope',LS.fmt(Eexp/1000,4)+' GPa'],['Measured slope δ/P',LS.fmt(fit.m,4)+' mm/N'],['Theoretical slope δ/P',isFinite(Er)&&Er>0?LS.fmt(f/(Er*I),4)+' mm/N':'—'],['E difference from handbook',isFinite(diff)?LS.fmt(diff,3)+' %':'—'],['Second moment I',LS.fmt(I,4)+' mm⁴'],['Fit R²',LS.fmt(fit.r2,4)]]);
+  var pm=Math.max.apply(null,P);
+  var series=[{x:P,y:d,label:'Measured'},{x:[0,pm],y:[fit.c,fit.m*pm+fit.c],mode:'line',label:'Best fit',color:'#2563eb',dash:true}];
+  if(Er>0) series.push({x:[0,pm],y:[0,pm*f/(Er*I)],mode:'line',label:'Theory',color:'#d9480f'});
+  LS.plot(document.getElementById('plot'),{series:series,xlabel:'Load P (N)',ylabel:'Deflection δ (mm)',file:'beam-deflection'});
+  LS.table(document.getElementById('table'),['Load (N)','Measured δ (mm)','Theoretical δ (mm)','Difference (%)'],rows.map(function(_,i){return [P[i],d[i],th[i],th[i]>0?(d[i]-th[i])/th[i]*100:'—'];}),'beam-deflection-results');
+  var form=sup==='ss'?(x<=a?'f = b·x(L² − b² − x²)/(6L),  b = L − a':'f = a(L − x)(L² − a² − (L − x)²)/(6L)'):(x<=a?'f = x²(3a − x)/6':'f = a²(3x − a)/6');
+  var simple='';
+  if(sup==='ss'&&Math.abs(a-L/2)<1e-9&&Math.abs(x-L/2)<1e-9) simple=' (central load: f = L³/48)';
+  if(sup==='cant'&&Math.abs(a-L)<1e-9&&Math.abs(x-L)<1e-9) simple=' (end load: f = L³/3)';
+  LS.steps(['<b>1. Second moment of area</b>',
+    sec==='rect'?'=I = bd³/12 = '+LS.fmt(LS.num('sb'))+' × '+LS.fmt(LS.num('sd'))+'³ / 12 = '+LS.fmt(I)+' mm⁴':sec==='round'?'=I = πD⁴/64 = '+LS.fmt(I)+' mm⁴':'=I = '+LS.fmt(I)+' mm⁴ (entered)',
+    '<b>2. Deflection formula</b> at the gauge, written as δ = P·f/(EI)'+simple+':',
+    '='+form+'\nf = '+LS.fmt(f)+' mm³',
+    '<b>3. Theoretical deflection</b> per newton, using the handbook E:',
+    '=δ/P = f/(EI) = '+LS.fmt(f)+' / ('+LS.fmt(Er)+' × '+LS.fmt(I)+') = '+LS.fmt(f/(Er*I))+' mm/N',
+    '<b>4. Measured slope</b> from a least-squares fit of deflection against load:',
+    '=δ/P = '+LS.fmt(fit.m)+' mm/N   (R² = '+LS.fmt(fit.r2,4)+')',
+    '<b>5. Young\'s modulus from the experiment</b>',
+    '=E = f/(I × slope) = '+LS.fmt(f)+' / ('+LS.fmt(I)+' × '+LS.fmt(fit.m)+') = '+LS.fmt(Eexp)+' MPa = '+LS.fmt(Eexp/1000)+' GPa']);
+});
+</script>
+</body>
+</html>

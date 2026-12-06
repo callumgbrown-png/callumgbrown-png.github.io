@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thin Cylinder Calculator: Hoop and Longitudinal Stress and Strain | LabSketch</title>
+<meta name="description" content="Free thin-walled cylinder calculator for the pressure vessel lab. Get hoop and longitudinal stress and strain, compare with strain gauge readings, and find E and Poisson&#x27;s ratio from your data.">
+<meta name="keywords" content="thin cylinder calculator, hoop stress calculator, longitudinal stress, thin walled pressure vessel experiment, hoop strain, poisson&#x27;s ratio from thin cylinder, thin cylinder lab report">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/thin-cylinder.html">
+<meta property="og:title" content="Thin Cylinder Calculator: Hoop and Longitudinal Stress and Strain | LabSketch">
+<meta property="og:description" content="Free thin-walled cylinder calculator for the pressure vessel lab. Get hoop and longitudinal stress and strain, compare with strain gauge readings, and find E and Poisson&#x27;s ratio from your data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/thin-cylinder.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Thin cylinder calculator", "url": "https://callumgbrown-png.github.io/labsketch/thin-cylinder.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free thin-walled cylinder calculator for the pressure vessel lab. Get hoop and longitudinal stress and strain, compare with strain gauge readings, and find E and Poisson's ratio from your data."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the hoop stress formula?", "acceptedAnswer": {"@type": "Answer", "text": "σ_h = pd/(2t), where p is internal pressure, d the internal diameter and t the wall thickness. The longitudinal stress with closed ends is pd/(4t)."}}, {"@type": "Question", "name": "How do you get Poisson's ratio from a thin cylinder test?", "acceptedAnswer": {"@type": "Answer", "text": "With closed ends, find r = ε_L/ε_h from the slopes, then ν = (1 − 2r)/(2 − r). With open ends, ν = −ε_L/ε_h."}}, {"@type": "Question", "name": "When is a cylinder \"thin\"?", "acceptedAnswer": {"@type": "Answer", "text": "Thin-wall theory is normally accepted when the diameter is at least about 20 times the wall thickness. Thicker walls need Lamé's thick cylinder equations."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Thin cylinder calculator</h1>
+  <p class="lede">For the thin-walled pressure vessel experiment. Enter the cylinder size and your pressure and strain gauge readings. You get theoretical hoop and longitudinal strains, percentage differences, and E and Poisson's ratio from your data.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Cylinder</h2>
+      <div class="row2">
+        <label class="field"><span>Internal diameter (mm)</span><input id="d" type="number" step="any" value="80"></label>
+        <label class="field"><span>Wall thickness (mm)</span><input id="t" type="number" step="any" value="3"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Handbook E (GPa)</span><input id="E" type="number" step="any" value="70"></label>
+        <label class="field"><span>Handbook ν</span><input id="nu" type="number" step="any" value="0.33"></label>
+      </div>
+      <label class="field"><span>End condition</span><select id="ends"><option value="closed" selected>Closed ends (longitudinal stress present)</option><option value="open">Open ends / free piston (no longitudinal stress)</option></select></label>
+      <h2>Readings</h2>
+      <label class="field"><span>Pressure unit</span><select id="pu"><option value="bar" selected>bar</option><option value="MPa">MPa (N/mm²)</option><option value="kPa">kPa</option><option value="psi">psi</option></select></label>
+      <label class="field"><span>Pressure &nbsp; Hoop strain (µε) &nbsp; Longitudinal strain (µε)</span><textarea id="data" spellcheck="false">0 0 0
+10 162 33
+20 315 64
+30 480 98
+40 633 129
+50 798 163</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored. Leave the third column out if you only measured hoop strain.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Strain vs pressure</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>Thin cylinder theory</h2>
+    <p>When a cylinder's wall is thin compared with its diameter (roughly <code>d/t > 20</code>), the stresses can be taken as uniform through the wall. Internal pressure <code>p</code> produces a hoop (circumferential) stress <code>σ_h = pd/(2t)</code> and, if the ends are closed, a longitudinal stress <code>σ_L = pd/(4t)</code>, exactly half the hoop stress.</p>
+    <h3>Strains</h3>
+    <p>Because the wall is stressed in two directions, each strain depends on both stresses: <code>ε_h = (σ_h − νσ_L)/E</code> and <code>ε_L = (σ_L − νσ_h)/E</code>. With closed ends this gives <code>ε_L/ε_h = (1 − 2ν)/(2 − ν)</code>, which is small. With open ends (a free piston carrying the end load), <code>σ_L = 0</code>, and the longitudinal strain is negative: <code>ε_L = −νε_h</code>.</p>
+    <h3>Finding E and ν from the experiment</h3>
+    <p>The ratio of the two measured strain slopes gives Poisson's ratio. The hoop slope then gives E. Many thin cylinder rigs can be switched between open and closed ends. Running both and comparing is a common exercise.</p>
+    <h3>Volumetric strain</h3>
+    <p>If your brief asks for it, volumetric strain is <code>ε_v = 2ε_h + ε_L</code>, and the change in volume is <code>ΔV = ε_v × V</code>.</p>
+    <h2>Questions</h2>
+    <h3>What is the hoop stress formula?</h3>
+    <p>σ_h = pd/(2t), where p is internal pressure, d the internal diameter and t the wall thickness. The longitudinal stress with closed ends is pd/(4t).</p>
+    <h3>How do you get Poisson&#x27;s ratio from a thin cylinder test?</h3>
+    <p>With closed ends, find r = ε_L/ε_h from the slopes, then ν = (1 − 2r)/(2 − r). With open ends, ν = −ε_L/ε_h.</p>
+    <h3>When is a cylinder &quot;thin&quot;?</h3>
+    <p>Thin-wall theory is normally accepted when the diameter is at least about 20 times the wall thickness. Thicker walls need Lamé&#x27;s thick cylinder equations.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+LS.live(function(){
+  var d=LS.num('d'), t=LS.num('t'), E=LS.num('E')*1000, nu=LS.num('nu'), closed=LS.val('ends')==='closed';
+  if(!(d>0&&t>0)) return LS.fail('Enter the diameter and wall thickness.');
+  var rows=LS.parseTable(LS.val('data'));
+  if(rows.length<2) return LS.fail('Enter at least 2 readings (pressure and hoop strain).');
+  var pk={bar:0.1,MPa:1,kPa:0.001,psi:0.00689476}[LS.val('pu')];
+  var p=rows.map(function(r){return r[0]*pk}), eh=LS.col(rows,1), hasL=rows.every(function(r){return r.length>2}), el=hasL?LS.col(rows,2):null;
+  var kh=d/(2*t), kl=closed?d/(4*t):0;
+  var th=p.map(function(x){return (kh*x-nu*kl*x)/E*1e6}), tl=p.map(function(x){return (kl*x-nu*kh*x)/E*1e6});
+  var fh=LS.linfit(p,eh), fl=hasL?LS.linfit(p,el):null;
+  if(!fh||!(fh.m>0)) return LS.fail('Could not fit the hoop strain. Check that it increases with pressure.');
+  var nuX=NaN, EX=NaN;
+  if(fl){var r=fl.m/fh.m; nuX=closed?(1-2*r)/(2-r):-r;}
+  var nuUse=isFinite(nuX)?nuX:nu;
+  EX=closed?kh*(1-nuUse/2)/(fh.m*1e-6):kh/(fh.m*1e-6);
+  var t0=th[th.length-1], hd=(fh.m-(kh-nu*kl)/E*1e6)/((kh-nu*kl)/E*1e6)*100;
+  var K=[['Hoop stress σ_h = pd/2t',LS.fmt(kh,4)+' × p'],['Hoop strain slope (measured)',LS.fmt(fh.m,4)+' µε/MPa'],['Hoop strain slope (theory)',LS.fmt((kh-nu*kl)/E*1e6,4)+' µε/MPa'],['Hoop difference',LS.fmt(hd,3)+' %'],['E from data',LS.fmt(EX/1000,4)+' GPa']];
+  if(fl) K.push(['Poisson\'s ratio from data',LS.fmt(nuX,3)]);
+  if(d/t<20) K.push(['Warning','d/t = '+LS.fmt(d/t,3)+' (thin-wall theory needs d/t ≳ 20)']);
+  LS.kpis(document.getElementById('kpis'),K);
+  var pm=Math.max.apply(null,p), pu=LS.val('pu'), X=function(v){return v/pk};
+  var ser=[{x:p.map(X),y:eh,label:'Hoop (measured)'},{x:[0,X(pm)],y:[0,(kh-nu*kl)*pm/E*1e6],mode:'line',label:'Hoop (theory)',color:'#0f9d84'}];
+  if(hasL) ser.push({x:p.map(X),y:el,label:'Longitudinal (measured)',color:'#2563eb'},{x:[0,X(pm)],y:[0,(kl-nu*kh)*pm/E*1e6],mode:'line',label:'Longitudinal (theory)',color:'#2563eb'});
+  LS.plot(document.getElementById('plot'),{series:ser,xlabel:'Pressure ('+pu+')',ylabel:'Strain (µε)',file:'thin-cylinder'});
+  var head=['Pressure ('+pu+')','Hoop stress (MPa)','Long. stress (MPa)','Hoop ε theory (µε)','Hoop ε measured (µε)','Hoop diff (%)'];
+  if(hasL) head.push('Long. ε theory (µε)','Long. ε measured (µε)','Long. diff (%)');
+  LS.table(document.getElementById('table'),head,rows.map(function(_,i){var row=[X(p[i]),kh*p[i],kl*p[i],th[i],eh[i],th[i]?(eh[i]-th[i])/th[i]*100:'—'];if(hasL)row.push(tl[i],el[i],tl[i]?(el[i]-tl[i])/tl[i]*100:'—');return row;}),'thin-cylinder-results');
+  var s=['<b>1. Stresses</b> in a thin-walled cylinder at pressure p (MPa):',
+    '=σ_h = pd/(2t) = p × '+LS.fmt(d)+'/(2 × '+LS.fmt(t)+') = '+LS.fmt(kh)+'p\nσ_L = '+(closed?'pd/(4t) = '+LS.fmt(kl)+'p':'0 (open ends)'),
+    '<b>2. Strains</b> from the biaxial form of Hooke\'s law:',
+    '=ε_h = (σ_h − νσ_L)/E = ('+LS.fmt(kh)+' − '+LS.fmt(nu)+' × '+LS.fmt(kl)+')p / '+LS.fmt(E)+' = '+LS.fmt((kh-nu*kl)/E*1e6)+' µε per MPa\nε_L = (σ_L − νσ_h)/E = '+LS.fmt((kl-nu*kh)/E*1e6)+' µε per MPa',
+    '<b>3. Measured slopes</b> by least squares: hoop '+LS.fmt(fh.m)+' µε/MPa'+(fl?', longitudinal '+LS.fmt(fl.m)+' µε/MPa.':'.')];
+  if(fl) s.push('<b>4. Poisson\'s ratio from the strain ratio</b> r = ε_L/ε_h = '+LS.fmt(fl.m/fh.m,4)+':',closed?'=Closed ends: r = (1 − 2ν)/(2 − ν)  →  ν = (1 − 2r)/(2 − r) = '+LS.fmt(nuX,4):'=Open ends: r = −ν  →  ν = '+LS.fmt(nuX,4));
+  s.push('<b>'+(fl?'5':'4')+'. Young\'s modulus from the hoop slope</b>'+(fl?'':' (using the handbook ν)')+':',closed?'=E = (d/2t)(1 − ν/2)/slope = '+LS.fmt(kh)+' × (1 − '+LS.fmt(nuUse,4)+'/2) / '+LS.fmt(fh.m*1e-6)+' = '+LS.fmt(EX)+' MPa':'=E = (d/2t)/slope = '+LS.fmt(kh)+' / '+LS.fmt(fh.m*1e-6)+' = '+LS.fmt(EX)+' MPa');
+  LS.steps(s);
+});
+</script>
+</body>
+</html>

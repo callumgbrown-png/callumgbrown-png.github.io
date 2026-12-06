@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strain Gauge Calculator: Wheatstone Bridge Voltage to Strain and Stress | LabSketch</title>
+<meta name="description" content="Free strain gauge calculator for quarter, half and full Wheatstone bridges. Convert bridge output voltage to microstrain and stress using gauge factor, excitation and gain, with a strain vs load graph.">
+<meta name="keywords" content="strain gauge calculator, wheatstone bridge calculator, quarter bridge strain, half bridge, full bridge, gauge factor, microstrain calculator, mV/V to strain">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/strain-gauge.html">
+<meta property="og:title" content="Strain Gauge Calculator: Wheatstone Bridge Voltage to Strain and Stress | LabSketch">
+<meta property="og:description" content="Free strain gauge calculator for quarter, half and full Wheatstone bridges. Convert bridge output voltage to microstrain and stress using gauge factor, excitation and gain, with a strain vs load graph.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/strain-gauge.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Strain gauge bridge calculator", "url": "https://callumgbrown-png.github.io/labsketch/strain-gauge.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free strain gauge calculator for quarter, half and full Wheatstone bridges. Convert bridge output voltage to microstrain and stress using gauge factor, excitation and gain, with a strain vs load graph."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you convert mV/V to microstrain?", "acceptedAnswer": {"@type": "Answer", "text": "Strain = 4 × (V_out/V_ex) / (GF × N). For a quarter bridge with GF = 2, 1 mV/V is about 2000 µε."}}, {"@type": "Question", "name": "What is the gauge factor?", "acceptedAnswer": {"@type": "Answer", "text": "The ratio of fractional resistance change to strain, GF = (ΔR/R)/ε. It is printed on the gauge packet, usually between 2.0 and 2.2 for foil gauges."}}, {"@type": "Question", "name": "Why use a half or full bridge?", "acceptedAnswer": {"@type": "Answer", "text": "More active gauges give more output for the same strain, and gauges in adjacent arms cancel out temperature changes and unwanted strain components."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Strain gauge bridge calculator</h1>
+  <p class="lede">Turn Wheatstone bridge output voltages into microstrain and stress for quarter, half and full bridges. Add the load for each reading to get a strain vs load graph and sensitivity.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Bridge</h2>
+      <label class="field"><span>Bridge configuration</span><select id="cfg"><option value="q" selected>Quarter bridge (1 active gauge)</option><option value="hb">Half bridge, bending (2 gauges, ±ε)</option><option value="hp">Half bridge, axial + Poisson gauge</option><option value="fb">Full bridge, bending (4 gauges)</option><option value="fp">Full bridge, axial + Poisson</option></select></label>
+      <div class="row2">
+        <label class="field"><span>Gauge factor</span><input id="gf" type="number" step="any" value="2.1"></label>
+        <label class="field"><span>Excitation voltage (V)</span><input id="vex" type="number" step="any" value="5"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Amplifier gain</span><input id="gain" type="number" step="any" value="1"></label>
+        <label class="field"><span>Poisson's ratio ν</span><input id="nu" type="number" step="any" value="0.3"></label>
+      </div>
+      <label class="field"><span>Young's modulus (for stress) (GPa)</span><input id="E" type="number" step="any" value="200"></label>
+      <h2>Readings</h2>
+      <div class="row2">
+        <label class="field"><span>Load unit</span><select id="lu"><option value="N" selected>N</option><option value="kN">kN</option><option value="kg">kg (hanger mass)</option></select></label>
+        <label class="field"><span>Output unit</span><select id="vu"><option value="mV" selected>mV</option><option value="uV">µV</option><option value="V">V</option></select></label>
+      </div>
+      <label class="field"><span>Load &nbsp;&nbsp; Bridge output</span><textarea id="data" spellcheck="false">0 0
+10 0.262
+20 0.531
+30 0.790
+40 1.049
+50 1.318</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored. Only have voltages? Put one per line and they are numbered 1, 2, 3…</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Strain vs load</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>From bridge voltage to strain</h2>
+    <p>A strain gauge's resistance changes by <code>ΔR/R = GF × ε</code>, where GF is the gauge factor (about 2 for metal foil gauges). The change is tiny, so the gauge is wired into a Wheatstone bridge, which outputs a small voltage proportional to strain. For small strains, <code>V_out/V_ex = GF × ε × N/4</code>, where N is the bridge factor: the number of effective active arms.</p>
+    <h3>Bridge factors</h3>
+    <p>Quarter bridge, 1 active gauge: <code>N = 1</code>. Half bridge on opposite faces of a beam in bending: <code>N = 2</code>. Half bridge with one axial and one transverse (Poisson) gauge: <code>N = 1 + ν</code>. Full bridge in bending: <code>N = 4</code>. Full bridge with two axial and two Poisson gauges: <code>N = 2(1 + ν)</code>. Using more active arms raises the output and cancels temperature effects.</p>
+    <h3>Quarter bridge non-linearity</h3>
+    <p>The quarter bridge is slightly non-linear. The exact relation is <code>ε = 4V_r / (GF(1 − 2V_r))</code>. The table shows both values so you can comment on the error, which is about 0.1% per 1000 µε.</p>
+    <h3>Stress from strain</h3>
+    <p>For a gauge aligned with a uniaxial stress, <code>σ = Eε</code>. If the stress is biaxial (a pressure vessel, for example) you need two gauges and the biaxial Hooke's law. The <a href="thin-cylinder.html">thin cylinder calculator</a> does that.</p>
+    <h2>Questions</h2>
+    <h3>How do you convert mV/V to microstrain?</h3>
+    <p>Strain = 4 × (V_out/V_ex) / (GF × N). For a quarter bridge with GF = 2, 1 mV/V is about 2000 µε.</p>
+    <h3>What is the gauge factor?</h3>
+    <p>The ratio of fractional resistance change to strain, GF = (ΔR/R)/ε. It is printed on the gauge packet, usually between 2.0 and 2.2 for foil gauges.</p>
+    <h3>Why use a half or full bridge?</h3>
+    <p>More active gauges give more output for the same strain, and gauges in adjacent arms cancel out temperature changes and unwanted strain components.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+LS.live(function(){
+  var cfg=LS.val('cfg'), GF=LS.num('gf'), Vex=LS.num('vex'), gain=LS.num('gain')||1, nu=LS.num('nu'), E=LS.num('E')*1000;
+  if(!(GF>0)||!(Vex>0)) return LS.fail('Enter the gauge factor and excitation voltage.');
+  var N={q:1,hb:2,hp:1+nu,fb:4,fp:2*(1+nu)}[cfg];
+  var names={q:'quarter bridge',hb:'half bridge (bending)',hp:'half bridge (Poisson)',fb:'full bridge (bending)',fp:'full bridge (Poisson)'};
+  var rows=LS.parseTable(LS.val('data'),1);
+  if(!rows.length) return LS.fail('Enter at least one output voltage.');
+  var vk={mV:1e-3,uV:1e-6,V:1}[LS.val('vu')], lk=LS.LOAD[LS.val('lu')];
+  var P=rows.map(function(r,i){return r.length>1?r[0]*lk:i+1}), V=rows.map(function(r){return (r.length>1?r[1]:r[0])*vk});
+  var Vr=V.map(function(v){return v/(Vex*gain)});
+  var eps=Vr.map(function(x){return 4*x/(GF*N)*1e6});
+  var epsQ=Vr.map(function(x){return 4*x/(GF*(1-2*x))*1e6});
+  var sig=eps.map(function(e){return E*e*1e-6});
+  var hasLoad=rows.some(function(r){return r.length>1});
+  var fit=hasLoad&&rows.length>1?LS.linfit(P,eps):null;
+  var sens=GF*N/4;
+  var K=[['Bridge factor N',LS.fmt(N,4)],['Sensitivity',LS.fmt(sens,4)+' mV/V per 1000 µε'],['Strain, last reading',LS.fmt(eps[eps.length-1],4)+' µε'],['Stress, last reading',LS.fmt(sig[sig.length-1],4)+' MPa']];
+  if(fit) K.push(['Strain per unit load',LS.fmt(fit.m*lk,4)+' µε/'+LS.val('lu')],['Fit R²',LS.fmt(fit.r2,4)]);
+  LS.kpis(document.getElementById('kpis'),K);
+  var series=[{x:P.map(function(p){return p/lk}),y:eps,label:'Measured strain'}];
+  if(fit){var pm=Math.max.apply(null,P);series.push({x:[0,pm/lk],y:[fit.c,fit.m*pm+fit.c],mode:'line',label:'Best fit',color:'#2563eb',dash:true});}
+  LS.plot(document.getElementById('plot'),{series:series,xlabel:hasLoad?'Load ('+LS.val('lu')+')':'Reading number',ylabel:'Strain (µε)',file:'strain-vs-load'});
+  var head=[hasLoad?'Load ('+LS.val('lu')+')':'Reading','Output ('+LS.val('vu')+')','V_out/V_ex (mV/V)','Strain (µε)'];
+  if(cfg==='q') head.push('Strain, non-linearity corrected (µε)');
+  head.push('Stress (MPa)');
+  LS.table(document.getElementById('table'),head,rows.map(function(r,i){var row=[P[i]/lk,V[i]/vk,Vr[i]*1000,eps[i]];if(cfg==='q')row.push(epsQ[i]);row.push(sig[i]);return row;}),'strain-gauge-results');
+  var i=rows.length-1, s=['<b>1. Bridge factor</b> for a '+names[cfg]+':',
+    '=N = '+({q:'1',hb:'2',hp:'1 + ν',fb:'4',fp:'2(1 + ν)'}[cfg])+' = '+LS.fmt(N,4),
+    '<b>2. Ratio of output to excitation</b> (last reading, after removing amplifier gain):',
+    '=V_r = V_out/(V_ex × gain) = '+LS.fmt(V[i])+' / ('+LS.fmt(Vex)+' × '+LS.fmt(gain)+') = '+LS.fmt(Vr[i]),
+    '<b>3. Strain</b> from the linearised bridge equation:',
+    '=ε = 4V_r/(GF × N) = 4 × '+LS.fmt(Vr[i])+' / ('+LS.fmt(GF)+' × '+LS.fmt(N,4)+') = '+LS.fmt(eps[i]*1e-6)+' = '+LS.fmt(eps[i])+' µε'];
+  if(cfg==='q') s.push('For a quarter bridge the exact relation is ε = 4V_r/(GF(1 − 2V_r)), giving '+LS.fmt(epsQ[i])+' µε. The difference is tiny below a few thousand µε.');
+  s.push('<b>4. Stress</b>, assuming uniaxial stress in the gauge direction:','=σ = Eε = '+LS.fmt(E)+' MPa × '+LS.fmt(eps[i]*1e-6)+' = '+LS.fmt(sig[i])+' MPa');
+  LS.steps(s);
+});
+</script>
+</body>
+</html>

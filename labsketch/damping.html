@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithmic Decrement Calculator: Damping Ratio from Peak Amplitudes | LabSketch</title>
+<meta name="description" content="Free logarithmic decrement calculator for free vibration labs. Enter successive peak amplitudes to get the damping ratio, damped and natural frequency, and stiffness and damping coefficient if you know the mass.">
+<meta name="keywords" content="logarithmic decrement calculator, damping ratio calculator, damping ratio from amplitude, free vibration experiment, damped natural frequency, damping coefficient calculator, vibration lab report">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/damping.html">
+<meta property="og:title" content="Logarithmic Decrement Calculator: Damping Ratio from Peak Amplitudes | LabSketch">
+<meta property="og:description" content="Free logarithmic decrement calculator for free vibration labs. Enter successive peak amplitudes to get the damping ratio, damped and natural frequency, and stiffness and damping coefficient if you know the mass.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/damping.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Logarithmic decrement calculator", "url": "https://callumgbrown-png.github.io/labsketch/damping.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free logarithmic decrement calculator for free vibration labs. Enter successive peak amplitudes to get the damping ratio, damped and natural frequency, and stiffness and damping coefficient if you know the mass."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate damping ratio from logarithmic decrement?", "acceptedAnswer": {"@type": "Answer", "text": "ζ = δ/√(4π² + δ²). For small damping ζ ≈ δ/(2π)."}}, {"@type": "Question", "name": "Can I use peaks that are several cycles apart?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the right peak numbers (for example 0, 2, 4, 6). The calculator fits ln(amplitude) against peak number, so the gaps are handled automatically."}}, {"@type": "Question", "name": "What units should the amplitude be in?", "acceptedAnswer": {"@type": "Answer", "text": "Any unit, because only ratios of amplitudes are used. Millimetres, volts or chart squares all give the same answer."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Logarithmic decrement calculator</h1>
+  <p class="lede">For free vibration (damped oscillation) labs. Enter successive peak amplitudes from your trace and the period. You get the logarithmic decrement, damping ratio, natural frequency, and stiffness and damping coefficient.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>System</h2>
+      <div class="row2">
+        <label class="field"><span>Damped period T_d (s)</span><input id="Td" type="number" step="any" value="0.5"></label><p class="hint">Leave blank if the readings include peak times.</p>
+        <label class="field"><span>Vibrating mass (kg)</span><input id="m" type="number" step="any" value="2"></label><p class="hint">Optional, for k and c.</p>
+      </div>
+      <h2>Readings</h2>
+      <label class="field"><span>Peak number &nbsp; Amplitude &nbsp; (Time of peak, s)</span><textarea id="data" spellcheck="false">0 20.0
+1 15.4
+2 12.2
+3 9.5
+4 7.3
+5 5.8
+6 4.4</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored. Amplitudes can be in any unit (mm, V, chart squares). A third column with the time of each peak gives the period automatically. Skipped peaks are fine: just use the right peak numbers.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Peak amplitude decay</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>Logarithmic decrement</h2>
+    <p>For a single-degree-of-freedom system with viscous damping, the free vibration amplitude dies away exponentially: each peak is a constant fraction of the one before. The logarithmic decrement is <code>δ = ln(x_n/x_(n+1))</code>. Measured over N cycles, <code>δ = (1/N) ln(x₀/x_N)</code>.</p>
+    <h3>Damping ratio</h3>
+    <p>The damping ratio follows from <code>ζ = δ/√(4π² + δ²)</code>. For light damping (<code>ζ</code> below about 0.1) this is close to <code>δ/2π</code>. A damping ratio of 1 is critical damping: no oscillation at all.</p>
+    <h3>Why fit a line to ln(amplitude)?</h3>
+    <p>Taking natural logs turns the exponential decay into a straight line, <code>ln x = ln x₀ − δn</code>. Fitting all the peaks uses every reading instead of just the first and last, and a curved ln x plot tells you the damping is not purely viscous. Dry (Coulomb) friction, for example, gives a linear, not exponential, decay.</p>
+    <h3>Frequencies, stiffness and damping coefficient</h3>
+    <p>The measured period gives the damped natural frequency <code>ω_d = 2π/T_d</code>. The undamped natural frequency is <code>ω_n = ω_d/√(1 − ζ²)</code>. With the mass known, <code>k = mω_n²</code> and <code>c = 2ζmω_n</code>.</p>
+    <h2>Questions</h2>
+    <h3>How do you calculate damping ratio from logarithmic decrement?</h3>
+    <p>ζ = δ/√(4π² + δ²). For small damping ζ ≈ δ/(2π).</p>
+    <h3>Can I use peaks that are several cycles apart?</h3>
+    <p>Yes. Use the right peak numbers (for example 0, 2, 4, 6). The calculator fits ln(amplitude) against peak number, so the gaps are handled automatically.</p>
+    <h3>What units should the amplitude be in?</h3>
+    <p>Any unit, because only ratios of amplitudes are used. Millimetres, volts or chart squares all give the same answer.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+LS.live(function(){
+  var rows=LS.parseTable(LS.val('data'));
+  if(rows.length<2) return LS.fail('Enter at least 2 peaks (peak number and amplitude).');
+  if(rows.some(function(r){return !(r[1]>0)})) return LS.fail('Amplitudes must all be positive.');
+  var n=LS.col(rows,0), x=LS.col(rows,1), lnx=x.map(Math.log);
+  var fit=LS.linfit(n,lnx);
+  if(!fit) return LS.fail('Peak numbers must not all be the same.');
+  var dl=-fit.m;
+  if(!(dl>0)) return LS.fail('The amplitudes do not decay. Check the readings.');
+  var z=dl/Math.sqrt(4*Math.PI*Math.PI+dl*dl);
+  var Td=LS.num('Td'), tfit=null;
+  if(rows.every(function(r){return r.length>2})){tfit=LS.linfit(n,LS.col(rows,2));if(tfit&&tfit.m>0)Td=tfit.m;}
+  var wd=Td>0?2*Math.PI/Td:NaN, wn=wd/Math.sqrt(1-z*z), m=LS.num('m');
+  var k=m>0?m*wn*wn:NaN, c=m>0?2*z*m*wn:NaN;
+  var N=n[n.length-1]-n[0], simple=N>0?Math.log(x[0]/x[x.length-1])/N:NaN;
+  var K=[['Log decrement δ',LS.fmt(dl,4)],['Damping ratio ζ',LS.fmt(z,4)],['Q factor ≈ 1/(2ζ)',LS.fmt(1/(2*z),3)]];
+  if(isFinite(wd)) K.push(['Damped frequency f_d',LS.fmt(wd/(2*Math.PI),4)+' Hz'],['Natural frequency f_n',LS.fmt(wn/(2*Math.PI),4)+' Hz']);
+  if(isFinite(k)) K.push(['Stiffness k',LS.fmt(k,4)+' N/m'],['Damping coefficient c',LS.fmt(c,4)+' N·s/m'],['Critical damping c_c',LS.fmt(2*Math.sqrt(k*m),4)+' N·s/m']);
+  K.push(['Fit R² (ln x vs n)',LS.fmt(fit.r2,4)]);
+  LS.kpis(document.getElementById('kpis'),K);
+  var nn=[],xx=[];for(var i=0;i<=60;i++){var v=n[0]+(n[n.length-1]-n[0])*i/60;nn.push(v);xx.push(Math.exp(fit.c+fit.m*v));}
+  LS.plot(document.getElementById('plot'),{series:[{x:n,y:x,label:'Measured peaks'},{x:nn,y:xx,mode:'line',label:'Fitted decay x₀e^(−δn)',color:'#2563eb',dash:true}],xlabel:'Peak number n',ylabel:'Peak amplitude',file:'damping-decay'});
+  LS.table(document.getElementById('table'),['Peak n','Amplitude x','ln x','x_n / x_(n+1)','δ for this cycle'],rows.map(function(r,i){var nx=rows[i+1];var gap=nx?nx[0]-r[0]:0;return [r[0],r[1],lnx[i],nx?r[1]/nx[1]:'—',nx&&gap>0?Math.log(r[1]/nx[1])/gap:'—'];}),'damping-results');
+  var s=['<b>1. Logarithmic decrement</b> is the natural log of the ratio of successive peaks. Over N cycles:',
+    '=δ = (1/N) ln(x₀/x_N) = (1/'+LS.fmt(N)+') ln('+LS.fmt(x[0])+'/'+LS.fmt(x[x.length-1])+') = '+LS.fmt(simple),
+    'Using every peak is more reliable. ln x is plotted against n and the slope is −δ (least squares):',
+    '=δ = −slope = '+LS.fmt(dl)+'   (R² = '+LS.fmt(fit.r2,4)+')',
+    '<b>2. Damping ratio</b>',
+    '=ζ = δ/√(4π² + δ²) = '+LS.fmt(dl)+'/√(4π² + '+LS.fmt(dl)+'²) = '+LS.fmt(z)];
+  if(isFinite(wd)) s.push('<b>3. Frequencies</b>'+(tfit?' (period from the slope of peak time vs n)':'')+':','=T_d = '+LS.fmt(Td)+' s,  ω_d = 2π/T_d = '+LS.fmt(wd)+' rad/s\nω_n = ω_d/√(1 − ζ²) = '+LS.fmt(wn)+' rad/s,  f_n = '+LS.fmt(wn/(2*Math.PI))+' Hz');
+  if(isFinite(k)) s.push('<b>4. Stiffness and damping coefficient</b> with m = '+LS.fmt(m)+' kg:','=k = mω_n² = '+LS.fmt(k)+' N/m\nc = 2ζmω_n = '+LS.fmt(c)+' N·s/m');
+  LS.steps(s);
+});
+</script>
+</body>
+</html>

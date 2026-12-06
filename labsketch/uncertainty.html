@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertainty Propagation Calculator for Any Formula, plus Percentage Error | LabSketch</title>
+<meta name="description" content="Free error propagation calculator. Type any formula, enter each measured value with its uncertainty, and get the combined uncertainty, each variable&#x27;s contribution and the percentage error against an accepted value.">
+<meta name="keywords" content="uncertainty propagation calculator, error propagation calculator, propagation of uncertainty formula, combined uncertainty, percentage error calculator, partial derivatives uncertainty, lab report error analysis">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/uncertainty.html">
+<meta property="og:title" content="Uncertainty Propagation Calculator for Any Formula, plus Percentage Error | LabSketch">
+<meta property="og:description" content="Free error propagation calculator. Type any formula, enter each measured value with its uncertainty, and get the combined uncertainty, each variable&#x27;s contribution and the percentage error against an accepted value.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/uncertainty.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Uncertainty propagation calculator", "url": "https://callumgbrown-png.github.io/labsketch/uncertainty.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free error propagation calculator. Type any formula, enter each measured value with its uncertainty, and get the combined uncertainty, each variable's contribution and the percentage error against an accepted value."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you propagate uncertainty through a formula?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each measurement's uncertainty by the partial derivative of the formula with respect to that measurement, then combine the results as the square root of the sum of squares."}}, {"@type": "Question", "name": "How do you calculate percentage error?", "acceptedAnswer": {"@type": "Answer", "text": "% error = (measured − accepted)/accepted × 100."}}, {"@type": "Question", "name": "What is the difference between error and uncertainty?", "acceptedAnswer": {"@type": "Answer", "text": "Error is how far your result is from the true or accepted value. Uncertainty is the range within which you expect the true value to lie, based on how precisely you measured."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Uncertainty propagation calculator</h1>
+  <p class="lede">Type the formula you used, enter each measurement and its uncertainty, and get the result with its combined uncertainty. You also see which measurement contributes most and the percentage error against the textbook value.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Formula</h2>
+      <label class="field"><span>Result = formula</span><input id="fx" value="E = P*L^3/(4*b*d^3*delta)" spellcheck="false" autocomplete="off" style="font-family:ui-monospace,Menlo,Consolas,monospace"></label>
+      <p class="hint">Use + − * / ^ and brackets. Functions: sqrt, sin, cos, tan, asin, acos, atan, ln, log, exp, abs. pi is π. Every other name becomes a variable below.</p>
+      <div class="row2">
+        <label class="field"><span>Angles in trig functions</span><select id="ang"><option value="rad" selected>radians</option><option value="deg">degrees</option></select></label>
+  <label class="field"><span>Result unit (optional)</span><input id="unit" value="MPa"></label>
+      </div>
+      <h2>Measured values</h2>
+      <div id="vars"></div>
+      <h2>Compare</h2>
+      <label class="field"><span>Accepted / textbook value</span><input id="acc" type="number" step="any" value="200000"></label><p class="hint">Optional. Gives the percentage error and checks whether the difference lies within your uncertainty.</p>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Where the uncertainty comes from</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>How uncertainty propagates through a formula</h2>
+    <p>When a result <code>f</code> is calculated from measurements <code>x₁, x₂, …</code>, each with its own uncertainty <code>uᵢ</code>, the uncertainty in <code>f</code> depends on how sensitive <code>f</code> is to each one. For independent random errors the standard method adds the contributions in quadrature:</p>
+    <p><code>u_f = √( (∂f/∂x₁ · u₁)² + (∂f/∂x₂ · u₂)² + … )</code></p>
+    <p>The calculator finds each partial derivative numerically, so it works for any formula you type, including trig functions, logs and powers.</p>
+    <h3>Shortcuts you'll recognise</h3>
+    <p>For sums and differences, absolute uncertainties add in quadrature. For products and quotients, percentage uncertainties add in quadrature. For a power, <code>xⁿ</code>, the percentage uncertainty is multiplied by <code>n</code>. That is why the depth of a beam, which is cubed in I = bd³/12, usually dominates the uncertainty budget.</p>
+    <h3>Worst case vs quadrature</h3>
+    <p>Some courses ask for the "maximum error", where every uncertainty is added linearly as if all the errors pushed the same way. That is shown as the worst case. Quadrature is more realistic for independent errors.</p>
+    <h3>Percentage error vs uncertainty</h3>
+    <p>Percentage error compares your result with an accepted value. Uncertainty says how precisely you measured. If the difference from the accepted value is bigger than about twice your uncertainty, something systematic is going on, and that is worth discussing in your report.</p>
+    <h2>Questions</h2>
+    <h3>How do you propagate uncertainty through a formula?</h3>
+    <p>Multiply each measurement&#x27;s uncertainty by the partial derivative of the formula with respect to that measurement, then combine the results as the square root of the sum of squares.</p>
+    <h3>How do you calculate percentage error?</h3>
+    <p>% error = (measured − accepted)/accepted × 100.</p>
+    <h3>What is the difference between error and uncertainty?</h3>
+    <p>Error is how far your result is from the true or accepted value. Uncertainty is the range within which you expect the true value to lie, based on how precisely you measured.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+var FN={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,ln:Math.log,log:Math.log10,log10:Math.log10,exp:Math.exp,abs:Math.abs};
+var TRIG={sin:1,cos:1,tan:1}, ITRIG={asin:1,acos:1,atan:1};
+function tokenize(s){var t=[],i=0,m;while(i<s.length){var c=s[i],rest=s.slice(i);
+  if(/\s/.test(c)){i++;continue}
+  if((m=/^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(rest))){t.push({k:'n',v:parseFloat(m[0])});i+=m[0].length;continue}
+  if((m=/^[A-Za-z_Ͱ-Ͽ][A-Za-z_0-9Ͱ-Ͽ]*/.exec(rest))){t.push({k:'id',v:m[0]});i+=m[0].length;continue}
+  if(rest.slice(0,2)==='**'){t.push({k:'op',v:'^'});i+=2;continue}
+  var map={'×':'*','·':'*','÷':'/','−':'-'};if(map[c])c=map[c];
+  if('+-*/^()'.indexOf(c)>=0){t.push({k:'op',v:c});i++;continue}
+  throw new Error('Unexpected character "'+s[i]+'"');}return t}
+function compile(src,vars,deg){
+  var t=tokenize(src),p=0;
+  function peek(v){return t[p]&&t[p].k==='op'&&t[p].v===v}
+  function bin(o,A,B){return o==='+'?function(e){return A(e)+B(e)}:o==='-'?function(e){return A(e)-B(e)}:o==='*'?function(e){return A(e)*B(e)}:function(e){return A(e)/B(e)}}
+  function expr(){var a=term();while(peek('+')||peek('-')){var o=t[p++].v;a=bin(o,a,term())}return a}
+  function term(){var a=unary();while(peek('*')||peek('/')){var o=t[p++].v;a=bin(o,a,unary())}return a}
+  function unary(){if(peek('-')){p++;var u=unary();return function(e){return -u(e)}}if(peek('+')){p++;return unary()}return power()}
+  function power(){var a=atom();if(peek('^')){p++;var b=unary();return function(e){return Math.pow(a(e),b(e))}}return a}
+  function atom(){var k=t[p];if(!k)throw new Error('The formula ends too early.');
+    if(k.k==='n'){p++;return function(){return k.v}}
+    if(peek('(')){p++;var a=expr();if(!peek(')'))throw new Error('Missing closing bracket.');p++;return a}
+    if(k.k==='id'){p++;var name=k.v;
+      if(FN[name]&&peek('(')){p++;var arg=expr();if(!peek(')'))throw new Error('Missing ) after '+name+'(');p++;var f=FN[name];
+        if(deg&&TRIG[name])return function(e){return f(arg(e)*Math.PI/180)};
+        if(deg&&ITRIG[name])return function(e){return f(arg(e))*180/Math.PI};
+        return function(e){return f(arg(e))}}
+      if(name==='pi'||name==='π')return function(){return Math.PI};
+      if(vars.indexOf(name)<0)vars.push(name);return function(e){return e[name]}}
+    throw new Error('Unexpected "'+k.v+'".')}
+  var f=expr();if(p<t.length)throw new Error('Unexpected "'+t[p].v+'" in the formula.');return f;
+}
+var state={P:[50,0.5,'abs'],L:[600,1,'abs'],b:[25,0.05,'abs'],d:[6,0.05,'abs'],delta:[2.54,0.01,'abs']}, shown='';
+function renderVars(names){
+  var key=names.join(',');if(key===shown)return;shown=key;
+  document.getElementById('vars').innerHTML=names.length?names.map(function(n){var s=state[n]||[1,0,'abs'];state[n]=s;
+    return '<div class="row2" style="grid-template-columns:1fr 1fr 92px;align-items:end"><label class="field"><span>'+LS.esc(n)+'</span><input type="number" step="any" data-v="'+LS.esc(n)+'" value="'+s[0]+'"></label><label class="field"><span>± uncertainty</span><input type="number" step="any" data-u="'+LS.esc(n)+'" value="'+s[1]+'"></label><label class="field"><span>as</span><select data-t="'+LS.esc(n)+'"><option value="abs"'+(s[2]==='abs'?' selected':'')+'>value</option><option value="pct"'+(s[2]==='pct'?' selected':'')+'>%</option></select></label></div>'}).join(''):'<p class="hint">The formula has no variables.</p>';
+}
+function readVars(){document.querySelectorAll('#vars [data-v]').forEach(function(el){state[el.dataset.v][0]=parseFloat(el.value)});
+  document.querySelectorAll('#vars [data-u]').forEach(function(el){state[el.dataset.u][1]=parseFloat(el.value)||0});
+  document.querySelectorAll('#vars [data-t]').forEach(function(el){state[el.dataset.t][2]=el.value});}
+function calc(){
+  var raw=LS.val('fx'), name='Result', body=raw;
+  if(raw.indexOf('=')>=0){name=raw.split('=')[0].trim()||'Result';body=raw.slice(raw.indexOf('=')+1);}
+  var vars=[],f;
+  try{f=compile(body,vars,LS.val('ang')==='deg');}catch(e){document.getElementById('vars').innerHTML='';shown='';return LS.fail(e.message);}
+  readVars();renderVars(vars);readVars();
+  var env={},unit=LS.val('unit');
+  for(var i=0;i<vars.length;i++){var s=state[vars[i]];if(!isFinite(s[0]))return LS.fail('Enter a value for '+vars[i]+'.');env[vars[i]]=s[0];}
+  var y=f(env);if(!isFinite(y))return LS.fail('The formula gives an undefined result for these values (division by zero or a square root of a negative number?).');
+  var rows=[],tot=0,worst=0;
+  vars.forEach(function(n){var s=state[n],x=s[0],u=s[2]==='pct'?Math.abs(x)*s[1]/100:Math.abs(s[1]);
+    var h=Math.abs(x)*1e-6||1e-6,e1=Object.assign({},env),e2=Object.assign({},env);e1[n]=x+h;e2[n]=x-h;
+    var dfdx=(f(e1)-f(e2))/(2*h),ci=dfdx*u;tot+=ci*ci;worst+=Math.abs(ci);rows.push([n,x,u,dfdx,Math.abs(ci)]);});
+  var U=Math.sqrt(tot), us=unit?' '+unit:'', acc=LS.num('acc');
+  var K=[[LS.esc(name),LS.fmt(y,5)+us],['Combined uncertainty ±',LS.fmt(U,3)+us+' ('+LS.fmt(Math.abs(U/y*100),3)+' %)'],['Worst case (linear sum) ±',LS.fmt(worst,3)+us]];
+  if(isFinite(acc)&&acc!==0){var pe=(y-acc)/acc*100;K.push(['% error vs accepted',LS.fmt(pe,3)+' %'],['Within uncertainty?',Math.abs(y-acc)<=U?'Yes (|diff| ≤ U)':Math.abs(y-acc)<=2*U?'Within 2U':'No, |diff| > 2U']);}
+  LS.kpis(document.getElementById('kpis'),K);
+  rows.sort(function(a,b){return b[4]-a[4]});
+  document.getElementById('plot').innerHTML=tot>0?rows.map(function(r){var pc=r[4]*r[4]/tot*100;return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>'+LS.esc(r[0])+'</b><span>'+LS.fmt(pc,3)+' % of variance</span></div><div style="background:#edf1f3;border-radius:6px;height:14px"><div style="width:'+pc.toFixed(2)+'%;background:#0f9d84;height:14px;border-radius:6px"></div></div></div>'}).join('')+'<p class="hint">Reduce the uncertainty at the top of this list first. It has the biggest effect on the result.</p>':'<p class="hint">Enter some uncertainties to see their contributions.</p>';
+  LS.table(document.getElementById('table'),['Variable','Value','Uncertainty u','∂'+name+'/∂x','Contribution |∂f/∂x|·u','% of variance'],rows.map(function(r){return [r[0],r[1],r[2],r[3],r[4],tot>0?r[4]*r[4]/tot*100:0]}),'uncertainty-budget');
+  var s=['<b>1. Result</b> from the formula with the measured values:','='+name+' = '+LS.fmt(y,6)+us,
+    '<b>2. Sensitivity of the result to each measurement</b>, the partial derivative ∂f/∂x, evaluated numerically. Each contribution is |∂f/∂x| × u.',
+    '<b>3. Combined standard uncertainty</b>, adding contributions in quadrature (independent errors):',
+    '=u = √( Σ (∂f/∂xᵢ · uᵢ)² ) = √('+rows.map(function(r){return LS.fmt(r[4],3)+'²'}).join(' + ')+') = '+LS.fmt(U,4)+us,
+    '<b>4. Report the result</b> rounded to match the uncertainty:','='+name+' = '+LS.fmt(y,4)+' ± '+LS.fmt(U,2)+us];
+  if(isFinite(acc)&&acc!==0) s.push('<b>5. Percentage error</b> against the accepted value:','=% error = (measured − accepted)/accepted × 100 = ('+LS.fmt(y,5)+' − '+LS.fmt(acc,5)+')/'+LS.fmt(acc,5)+' × 100 = '+LS.fmt((y-acc)/acc*100,3)+' %');
+  LS.steps(s);
+}
+var tmr;function go(){clearTimeout(tmr);tmr=setTimeout(calc,150)}
+document.addEventListener('input',go);document.addEventListener('change',go);calc();
+</script>
+</body>
+</html>

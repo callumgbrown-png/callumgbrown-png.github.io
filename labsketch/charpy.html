@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charpy Impact Test Calculator: Absorbed Energy and Transition Curve | LabSketch</title>
+<meta name="description" content="Free Charpy (and Izod) impact test calculator. Get absorbed energy from pendulum release and rise angles with friction correction, impact strength in J/cm² and kJ/m², and a ductile-brittle transition curve.">
+<meta name="keywords" content="charpy impact test calculator, impact energy calculator pendulum, charpy energy from angle, ductile brittle transition temperature, impact strength J/cm2, izod test calculator">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/charpy.html">
+<meta property="og:title" content="Charpy Impact Test Calculator: Absorbed Energy and Transition Curve | LabSketch">
+<meta property="og:description" content="Free Charpy (and Izod) impact test calculator. Get absorbed energy from pendulum release and rise angles with friction correction, impact strength in J/cm² and kJ/m², and a ductile-brittle transition curve.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/charpy.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Charpy impact test calculator", "url": "https://callumgbrown-png.github.io/labsketch/charpy.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free Charpy (and Izod) impact test calculator. Get absorbed energy from pendulum release and rise angles with friction correction, impact strength in J/cm² and kJ/m², and a ductile-brittle transition curve."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate impact energy from a Charpy pendulum?", "acceptedAnswer": {"@type": "Answer", "text": "E = mgR(cos β − cos α), where m is the pendulum mass, R the distance from pivot to striker, α the release angle and β the rise angle after breaking the specimen, both measured from the vertical."}}, {"@type": "Question", "name": "What is the ductile-brittle transition temperature?", "acceptedAnswer": {"@type": "Answer", "text": "The temperature range where a material changes from absorbing lots of energy with ductile fracture to little energy with brittle fracture. It is often taken as the mid-point between the upper and lower shelf energies."}}, {"@type": "Question", "name": "What is a standard Charpy specimen?", "acceptedAnswer": {"@type": "Answer", "text": "A 55 mm long bar, 10 × 10 mm in section, with a 2 mm deep 45° V-notch, leaving an 8 × 10 mm ligament (ISO 148 / ASTM E23)."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Charpy impact test calculator</h1>
+  <p class="lede">Work out absorbed energy from the pendulum's release and rise angles, correct for friction, convert to impact strength, and plot energy against temperature to find the ductile-to-brittle transition.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Pendulum</h2>
+      <div class="row2">
+        <label class="field"><span>Pendulum mass (kg)</span><input id="m" type="number" step="any" value="20"></label>
+        <label class="field"><span>Pivot to striker (m)</span><input id="R" type="number" step="any" value="0.8"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Release angle α (°)</span><input id="al" type="number" step="any" value="140"></label>
+        <label class="field"><span>Free-swing rise angle (°)</span><input id="b0" type="number" step="any" value="138"></label>
+      </div>
+      <p class="hint">Angles measured from the hanging (vertical) position. The free swing is a swing with no specimen, used to correct for friction and air resistance. Leave it blank to skip the correction.</p>
+      <h2>Specimen</h2>
+      <div class="row2">
+        <label class="field"><span>Width (mm)</span><input id="B" type="number" step="any" value="10"></label>
+        <label class="field"><span>Depth (mm)</span><input id="D" type="number" step="any" value="10"></label>
+      </div>
+      <label class="field"><span>Notch depth (mm)</span><input id="nd" type="number" step="any" value="2"></label><p class="hint">Standard Charpy V-notch: 10 × 10 mm with a 2 mm notch, leaving 8 mm under the notch.</p>
+      <h2>Readings</h2>
+      <label class="field"><span>Second column is</span><select id="mode"><option value="ang" selected>Rise angle β after impact (°)</option><option value="J">Energy read off the machine dial (J)</option></select></label>
+      <label class="field"><span>Temperature (°C) &nbsp;&nbsp; Rise angle or energy</span><textarea id="data" spellcheck="false">-40 128
+-20 120
+0 100
+20 70
+40 60
+60 58</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored. One specimen per line. Testing at a single temperature? Use the same temperature on each line.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Absorbed energy vs temperature</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>How the Charpy test measures toughness</h2>
+    <p>A heavy pendulum is released from angle <code>α</code>, breaks a notched specimen at the bottom of its swing, and carries on to a rise angle <code>β</code>. The energy used to break the specimen is the difference in potential energy: <code>E = mgR(cos β − cos α)</code>, where <code>R</code> is the distance from the pivot to the striker and both angles are measured from the vertical.</p>
+    <h3>Correcting for friction</h3>
+    <p>Even with no specimen, the pendulum doesn't quite get back to α because of bearing friction and air resistance. Swinging it once with no specimen gives a rise angle <code>β₀</code>, and the loss <code>mgR(cos β₀ − cos α)</code> is subtracted from every reading.</p>
+    <h3>Impact strength</h3>
+    <p>Charpy results are usually quoted in joules. Some courses also ask for impact strength, energy divided by the area under the notch, in J/cm² or kJ/m².</p>
+    <h3>Ductile-to-brittle transition</h3>
+    <p>Body-centred cubic metals such as carbon steel absorb a lot of energy when warm (ductile, fibrous fracture) and very little when cold (brittle, shiny crystalline fracture). Testing at several temperatures gives an S-shaped curve. The calculator estimates the transition temperature as where the energy is halfway between the lowest and highest readings. Face-centred cubic metals like aluminium and copper show no sharp transition.</p>
+    <p>For Izod tests the same energy equation applies. Choose "Energy read off the machine dial" if your machine shows joules directly.</p>
+    <h2>Questions</h2>
+    <h3>How do you calculate impact energy from a Charpy pendulum?</h3>
+    <p>E = mgR(cos β − cos α), where m is the pendulum mass, R the distance from pivot to striker, α the release angle and β the rise angle after breaking the specimen, both measured from the vertical.</p>
+    <h3>What is the ductile-brittle transition temperature?</h3>
+    <p>The temperature range where a material changes from absorbing lots of energy with ductile fracture to little energy with brittle fracture. It is often taken as the mid-point between the upper and lower shelf energies.</p>
+    <h3>What is a standard Charpy specimen?</h3>
+    <p>A 55 mm long bar, 10 × 10 mm in section, with a 2 mm deep 45° V-notch, leaving an 8 × 10 mm ligament (ISO 148 / ASTM E23).</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+LS.live(function(){
+  var m=LS.num('m'), R=LS.num('R'), al=LS.num('al'), b0=LS.num('b0'), B=LS.num('B'), D=LS.num('D'), nd=LS.num('nd')||0, mode=LS.val('mode');
+  var rows=LS.parseTable(LS.val('data'));
+  if(!rows.length) return LS.fail('Enter at least one specimen.');
+  if(!(B>0&&D>nd)) return LS.fail('Enter the specimen width, depth and notch depth.');
+  var rad=Math.PI/180, W=m*9.80665*R;
+  if(mode==='ang'&&!(W>0&&al>0)) return LS.fail('Enter the pendulum mass, length and release angle.');
+  var PE=W*(1-Math.cos(al*rad)), loss=(mode==='ang'&&isFinite(b0)&&b0>0)?W*(Math.cos(b0*rad)-Math.cos(al*rad)):0;
+  var A=B*(D-nd);
+  rows.sort(function(a,b){return a[0]-b[0]});
+  var T=LS.col(rows,0), raw=rows.map(function(r){return mode==='ang'?W*(Math.cos(r[1]*rad)-Math.cos(al*rad)):r[1]});
+  var En=raw.map(function(e){return e-loss});
+  var emin=Math.min.apply(null,En), emax=Math.max.apply(null,En), mid=(emin+emax)/2, ttr=NaN;
+  for(var i=1;i<En.length;i++){var e0=En[i-1],e1=En[i];if((e0-mid)*(e1-mid)<=0&&e0!==e1){ttr=T[i-1]+(mid-e0)/(e1-e0)*(T[i]-T[i-1]);break;}}
+  var multiT=new Set(T).size>1;
+  var K=[['Pendulum energy available',mode==='ang'?LS.fmt(PE,4)+' J':'—'],['Friction/windage loss',mode==='ang'?LS.fmt(loss,3)+' J':'—'],['Area under notch',LS.fmt(A,4)+' mm²'],['Mean absorbed energy',LS.fmt(LS.mean(En),4)+' J']];
+  if(multiT) K.push(['Upper shelf (max)',LS.fmt(emax,4)+' J'],['Transition temp. (mid-energy)',isFinite(ttr)?LS.fmt(ttr,3)+' °C':'—']);
+  else if(En.length>1) K.push(['Standard deviation',LS.fmt(LS.stdev(En),3)+' J']);
+  LS.kpis(document.getElementById('kpis'),K);
+  var ser=[{x:T,y:En,mode:multiT?'both':'points',label:'Absorbed energy'}];
+  if(multiT&&isFinite(ttr)) ser.push({x:[T[0],T[T.length-1]],y:[mid,mid],mode:'line',label:'Mid-energy level',color:'#d9480f',dash:true});
+  LS.plot(document.getElementById('plot'),{series:ser,xlabel:'Test temperature (°C)',ylabel:'Absorbed energy (J)',xzero:false,file:'charpy-transition'});
+  var head=['Temperature (°C)'];if(mode==='ang')head.push('Rise angle β (°)','Uncorrected energy (J)');head.push('Absorbed energy (J)','Impact strength (J/cm²)','Impact strength (kJ/m²)');
+  LS.table(document.getElementById('table'),head,rows.map(function(r,i){var row=[T[i]];if(mode==='ang')row.push(r[1],raw[i]);row.push(En[i],En[i]/(A/100),En[i]*1000/A);return row;}),'charpy-results');
+  var s=[];
+  if(mode==='ang'){
+    s.push('<b>1. Energy available</b> when the pendulum is released from α = '+LS.fmt(al)+'°:',
+      '=PE = mgR(1 − cos α) = '+LS.fmt(m)+' × 9.807 × '+LS.fmt(R)+' × (1 − cos '+LS.fmt(al)+'°) = '+LS.fmt(PE)+' J',
+      '<b>2. Energy absorbed</b> by a specimen is the drop in potential energy between release and rise (first specimen shown):',
+      '=E = mgR(cos β − cos α) = '+LS.fmt(W)+' × (cos '+LS.fmt(rows[0][1])+'° − cos '+LS.fmt(al)+'°) = '+LS.fmt(raw[0])+' J');
+    if(loss) s.push('<b>3. Friction correction</b> from the free swing (rise angle '+LS.fmt(b0)+'°):','=E_loss = mgR(cos β₀ − cos α) = '+LS.fmt(loss)+' J\nE_corrected = '+LS.fmt(raw[0])+' − '+LS.fmt(loss)+' = '+LS.fmt(En[0])+' J');
+  } else s.push('<b>1. Absorbed energy</b> is read directly from the machine dial.');
+  s.push('<b>Impact strength</b> is energy divided by the area under the notch:','=A = B × (D − notch) = '+LS.fmt(B)+' × ('+LS.fmt(D)+' − '+LS.fmt(nd)+') = '+LS.fmt(A)+' mm² = '+LS.fmt(A/100)+' cm²\nImpact strength = '+LS.fmt(En[0])+' / '+LS.fmt(A/100)+' = '+LS.fmt(En[0]/(A/100))+' J/cm²');
+  if(multiT&&isFinite(ttr)) s.push('<b>Transition temperature</b>, taken where the energy is halfway between the lowest and highest values ('+LS.fmt(mid)+' J), by linear interpolation:','=T_t ≈ '+LS.fmt(ttr,3)+' °C');
+  LS.steps(s);
+});
+</script>
+</body>
+</html>

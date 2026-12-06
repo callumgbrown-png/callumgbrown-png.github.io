@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Regression Calculator with Uncertainty in Slope and Intercept | LabSketch</title>
+<meta name="description" content="Free least-squares line of best fit calculator for lab data. Get the slope and intercept with standard errors and 95% confidence intervals, R², residuals and a graph ready for your report.">
+<meta name="keywords" content="line of best fit calculator, uncertainty in slope calculator, linear regression with error, standard error of slope, least squares fit lab data, gradient uncertainty, R squared calculator">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/linear-fit.html">
+<meta property="og:title" content="Linear Regression Calculator with Uncertainty in Slope and Intercept | LabSketch">
+<meta property="og:description" content="Free least-squares line of best fit calculator for lab data. Get the slope and intercept with standard errors and 95% confidence intervals, R², residuals and a graph ready for your report.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/linear-fit.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Line of best fit with uncertainty", "url": "https://callumgbrown-png.github.io/labsketch/linear-fit.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free least-squares line of best fit calculator for lab data. Get the slope and intercept with standard errors and 95% confidence intervals, R², residuals and a graph ready for your report."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you find the uncertainty in a gradient?", "acceptedAnswer": {"@type": "Answer", "text": "Fit a least-squares line and calculate the standard error of the slope, σ_m = s/√Σ(x − x̄)², where s is the standard deviation of the residuals. Report the slope as m ± σ_m, or m ± t·σ_m for a 95% interval."}}, {"@type": "Question", "name": "What does R² tell me?", "acceptedAnswer": {"@type": "Answer", "text": "The fraction of the variation in y that the straight line explains. A value near 1 means a good linear fit, but always check the residuals as well."}}, {"@type": "Question", "name": "Can I paste data from Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy two columns in Excel and paste them into the box. Header rows are ignored automatically."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Line of best fit with uncertainty</h1>
+  <p class="lede">Paste any x-y data from a lab. You get the least-squares slope and intercept with their uncertainties and 95% confidence intervals, R², residuals and a clean graph.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Axes</h2>
+      <div class="row2"><label class="field"><span>x label</span><input id="xl" value="Load (N)"></label><label class="field"><span>y label</span><input id="yl" value="Extension (mm)"></label></div>
+      <label class="field"><span><input type="checkbox" id="orig" style="width:auto"> Force the line through the origin (c = 0)</span></label>
+      <h2>Data</h2>
+      <label class="field"><span>x &nbsp;&nbsp; y</span><textarea id="data" spellcheck="false">0 0.02
+5 0.61
+10 1.18
+15 1.83
+20 2.36
+25 3.05
+30 3.58</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Data and line of best fit</h2><div id="plot"></div></div>
+      <div class="card plot"><h2>Residuals</h2><div id="plot2"></div></div>
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>Why use a fitted slope?</h2>
+    <p>Most lab results come from a gradient: E from stress vs strain, G from torque vs twist, k from force vs extension. A least-squares fit uses every point, averages out random scatter, and gives the slope's own uncertainty, which is usually what your brief means by "error in the gradient".</p>
+    <h3>Standard error of the slope</h3>
+    <p>With residual standard deviation <code>s = √(Σ(y − ŷ)²/(n − 2))</code>, the standard error of the slope is <code>σ_m = s/√Σ(x − x̄)²</code> and of the intercept <code>σ_c = s√(Σx²/(nΣ(x − x̄)²))</code>. Multiply by the t-value for n − 2 degrees of freedom to get a 95% confidence interval. With few points t is much bigger than 2.</p>
+    <h3>Should the line go through the origin?</h3>
+    <p>Only if physics demands it and there is no zero offset in your instruments. Forcing it through the origin when there is an offset biases the slope. A good test: fit normally and see if the intercept is within about two standard errors of zero.</p>
+    <h3>Reading the residual plot</h3>
+    <p>Residuals should look like random noise. A curve means the relationship isn't linear over your range (going past the elastic limit, for example). One large residual flags a possible misread value.</p>
+    <h2>Questions</h2>
+    <h3>How do you find the uncertainty in a gradient?</h3>
+    <p>Fit a least-squares line and calculate the standard error of the slope, σ_m = s/√Σ(x − x̄)², where s is the standard deviation of the residuals. Report the slope as m ± σ_m, or m ± t·σ_m for a 95% interval.</p>
+    <h3>What does R² tell me?</h3>
+    <p>The fraction of the variation in y that the straight line explains. A value near 1 means a good linear fit, but always check the residuals as well.</p>
+    <h3>Can I paste data from Excel?</h3>
+    <p>Yes. Copy two columns in Excel and paste them into the box. Header rows are ignored automatically.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+var T95=[0,12.706,4.303,3.182,2.776,2.571,2.447,2.365,2.306,2.262,2.228,2.201,2.179,2.160,2.145,2.131,2.120,2.110,2.101,2.093,2.086,2.080,2.074,2.069,2.064,2.060,2.056,2.052,2.048,2.045,2.042];
+function t95(df){if(df<1)return NaN;if(df<=30)return T95[df];if(df<=40)return 2.021;if(df<=60)return 2.000;if(df<=120)return 1.980;return 1.960;}
+LS.live(function(){
+  var rows=LS.parseTable(LS.val('data')), orig=document.getElementById('orig').checked;
+  if(rows.length<(orig?2:3)) return LS.fail('Enter at least '+(orig?2:3)+' points to get uncertainties.');
+  var x=LS.col(rows,0), y=LS.col(rows,1), f=LS.linfit(x,y,orig);
+  if(!f) return LS.fail('All the x values are the same, so no line can be fitted.');
+  var df=f.n-(orig?1:2), tv=t95(df), xl=LS.val('xl')||'x', yl=LS.val('yl')||'y';
+  var K=[['Slope m',LS.fmt(f.m,5)+' ± '+LS.fmt(f.sm,2)],['Intercept c',orig?'0 (fixed)':LS.fmt(f.c,5)+' ± '+LS.fmt(f.sc,2)],['R²',LS.fmt(f.r2,5)],['Slope 95% CI',LS.fmt(f.m-tv*f.sm,4)+' to '+LS.fmt(f.m+tv*f.sm,4)],['Slope % uncertainty',LS.fmt(Math.abs(f.sm/f.m*100),3)+' %'],['Points / dof',f.n+' / '+df]];
+  LS.kpis(document.getElementById('kpis'),K);
+  var x0=Math.min.apply(null,x.concat(orig?[0]:[])), x1=Math.max.apply(null,x);
+  LS.plot(document.getElementById('plot'),{series:[{x:x,y:y,label:'Data'},{x:[x0,x1],y:[f.m*x0+f.c,f.m*x1+f.c],mode:'line',label:'y = '+LS.fmt(f.m,4)+'x '+(f.c<0?'− ':'+ ')+LS.fmt(Math.abs(f.c),4),color:'#2563eb'}],xlabel:xl,ylabel:yl,file:'best-fit'});
+  var res=y.map(function(v,i){return v-(f.m*x[i]+f.c)});
+  LS.plot(document.getElementById('plot2'),{series:[{x:x,y:res,label:'Residual (y − fit)',color:'#d9480f'}],xlabel:xl,ylabel:'Residual',xzero:false,file:'residuals'});
+  LS.table(document.getElementById('table'),[xl,yl,'Fitted y','Residual'],rows.map(function(_,i){return [x[i],y[i],f.m*x[i]+f.c,res[i]];}),'best-fit-results');
+  LS.steps(orig?['<b>Least squares through the origin</b> minimises Σ(y − mx)²:','=m = Σxy / Σx² = '+LS.fmt(f.m),
+      '<b>Standard error of the slope</b>, with residual standard deviation s on n − 1 = '+df+' degrees of freedom:','=s = √(Σ(y − mx)²/(n − 1)) = '+LS.fmt(f.s)+'\nσ_m = s/√(Σx²) = '+LS.fmt(f.sm),
+      '<b>95% confidence interval</b> uses the t-value for '+df+' degrees of freedom (t = '+LS.fmt(tv,4)+'):','=m = '+LS.fmt(f.m)+' ± '+LS.fmt(tv*f.sm)]
+    :['<b>Least squares</b> minimises Σ(y − mx − c)²:','=m = Σ(x − x̄)(y − ȳ) / Σ(x − x̄)² = '+LS.fmt(f.m)+'\nc = ȳ − m·x̄ = '+LS.fmt(f.c),
+      '<b>Standard errors</b>, using the residual standard deviation on n − 2 = '+df+' degrees of freedom:','=s = √(Σ residual² / (n − 2)) = '+LS.fmt(f.s)+'\nσ_m = s/√Σ(x − x̄)² = '+LS.fmt(f.sm)+'\nσ_c = s·√(Σx² / (n·Σ(x − x̄)²)) = '+LS.fmt(f.sc),
+      '<b>95% confidence intervals</b> use t = '+LS.fmt(tv,4)+' for '+df+' degrees of freedom:','=m = '+LS.fmt(f.m)+' ± '+LS.fmt(tv*f.sm)+'\nc = '+LS.fmt(f.c)+' ± '+LS.fmt(tv*f.sc),
+      '<b>R²</b> = 1 − Σresidual²/Σ(y − ȳ)² = '+LS.fmt(f.r2,5)+'. Values near 1 mean the points lie close to the line. Check the residual plot too: residuals should scatter randomly around zero with no curve.']);
+});
+</script>
+</body>
+</html>

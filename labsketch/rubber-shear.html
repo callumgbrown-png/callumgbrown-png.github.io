@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubber Block Shear Test Calculator: Shear Modulus of Rubber | LabSketch</title>
+<meta name="description" content="Free calculator for the rubber block shear experiment. Enter block size and load vs deflection readings to get shear stress, shear strain, the shear modulus G of rubber and an estimate of E.">
+<meta name="keywords" content="rubber shear modulus calculator, rubber block shear test, shear modulus of rubber experiment, shear stress shear strain graph, double shear rubber block, modulus of rigidity rubber lab">
+<link rel="canonical" href="https://callumgbrown-png.github.io/labsketch/rubber-shear.html">
+<meta property="og:title" content="Rubber Block Shear Test Calculator: Shear Modulus of Rubber | LabSketch">
+<meta property="og:description" content="Free calculator for the rubber block shear experiment. Enter block size and load vs deflection readings to get shear stress, shear strain, the shear modulus G of rubber and an estimate of E.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://callumgbrown-png.github.io/labsketch/rubber-shear.html">
+<meta property="og:image" content="https://callumgbrown-png.github.io/labsketch/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rubber block shear calculator", "url": "https://callumgbrown-png.github.io/labsketch/rubber-shear.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isPartOf": {"@type": "WebSite", "name": "LabSketch", "url": "https://callumgbrown-png.github.io/labsketch/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free calculator for the rubber block shear experiment. Enter block size and load vs deflection readings to get shear stress, shear strain, the shear modulus G of rubber and an estimate of E."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate the shear modulus of rubber?", "acceptedAnswer": {"@type": "Answer", "text": "Divide each load by the bonded area to get shear stress, divide each deflection by the block thickness to get shear strain, then take the slope of shear stress against shear strain."}}, {"@type": "Question", "name": "Why is E about 3G for rubber?", "acceptedAnswer": {"@type": "Answer", "text": "E = 2G(1+ν), and Poisson's ratio for rubber is close to 0.5 because it is nearly incompressible, so E ≈ 3G."}}, {"@type": "Question", "name": "What if my load was applied with hanger masses?", "acceptedAnswer": {"@type": "Answer", "text": "Choose \"kg\" as the load unit. The calculator multiplies by g = 9.81 m/s² to get newtons."}}]}</script>
+</head>
+<body>
+<header id="top"></header>
+<div class="wrap">
+  <span class="pill">Free · no sign-up · works offline</span>
+  <h1>Rubber block shear calculator</h1>
+  <p class="lede">For the classic rubber block (or rubber sandwich) shear experiment. Enter the block size and your load vs deflection readings to get the shear modulus of the rubber from the slope of shear stress vs shear strain.</p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <h2>Rubber block</h2>
+      <div class="row2">
+        <label class="field"><span>Block length (along the load) (mm)</span><input id="b" type="number" step="any" value="30"></label>
+        <label class="field"><span>Block width (mm)</span><input id="w" type="number" step="any" value="30"></label>
+      </div>
+      <label class="field"><span>Block thickness (sheared across) (mm)</span><input id="h" type="number" step="any" value="20"></label><p class="hint">The dimension the top face slides across, perpendicular to the bonded faces.</p>
+      <label class="field"><span>Blocks carrying the load</span><select id="nb"><option value="1">1 block (single shear)</option><option value="2" selected>2 blocks (double-shear sandwich)</option></select></label>
+      <h2>Readings</h2>
+      <div class="row2">
+        <label class="field"><span>Load unit</span><select id="lu"><option value="N" selected>N</option><option value="kN">kN</option><option value="kg">kg (hanger mass)</option></select></label>
+        <label class="field"><span>Deflection unit</span><select id="du"><option value="mm" selected>mm</option><option value="div">dial divisions (0.01 mm)</option></select></label>
+      </div>
+      <label class="field"><span>Load &nbsp;&nbsp; Shear deflection</span><textarea id="data" spellcheck="false">0 0
+10 0.18
+20 0.38
+30 0.55
+40 0.75
+50 0.92
+60 1.13</textarea></label><p class="hint">One reading per line. Paste straight from Excel or type with spaces or commas between columns. Lines starting with # are ignored.</p>
+      <div class="btns"><button type="button" onclick="document.getElementById('data').value='';document.getElementById('data').dispatchEvent(new Event('input'))">Clear readings</button></div>
+    </section>
+    <section class="out" aria-label="Results">
+      <div class="kpis" id="kpis"></div>
+      <div class="card plot"><h2>Shear stress vs shear strain</h2><div id="plot"></div></div>
+
+      <div class="card"><h2>Results table</h2><div id="table"></div></div>
+      <div class="card steps"><h2>Worked steps</h2><div id="steps"></div></div>
+    </section>
+  </div>
+  <article class="theory">
+    <h2>How the rubber shear experiment works</h2>
+    <p>A rubber block is bonded between rigid plates. A load <code>F</code> parallel to the bonded faces makes one face slide past the other by a deflection <code>x</code>. The block deforms in pure shear.</p>
+    <p>Shear stress is the load over the bonded area, <code>τ = F/A</code>. Shear strain is the angle the block's sides lean over, <code>γ = x/h</code> in radians for small deflections, where <code>h</code> is the thickness being sheared across. The modulus of rigidity is <code>G = τ/γ</code>, taken as the slope of the graph.</p>
+    <h3>Single or double shear</h3>
+    <p>In the common sandwich rig, a central plate is pulled between two rubber blocks, so the load is shared and the area is the bonded area of both blocks. Pick "2 blocks" for that setup.</p>
+    <h3>Typical results</h3>
+    <p>Soft natural rubber has G of roughly 0.3–1 MPa, thousands of times lower than steel. Because rubber is almost incompressible, <code>E ≈ 3G</code>. Rubber is also slightly non-linear and shows hysteresis, so loading and unloading curves differ. Measuring both is a good extra for your report.</p>
+    <h2>Questions</h2>
+    <h3>How do you calculate the shear modulus of rubber?</h3>
+    <p>Divide each load by the bonded area to get shear stress, divide each deflection by the block thickness to get shear strain, then take the slope of shear stress against shear strain.</p>
+    <h3>Why is E about 3G for rubber?</h3>
+    <p>E = 2G(1+ν), and Poisson&#x27;s ratio for rubber is close to 0.5 because it is nearly incompressible, so E ≈ 3G.</p>
+    <h3>What if my load was applied with hanger masses?</h3>
+    <p>Choose &quot;kg&quot; as the load unit. The calculator multiplies by g = 9.81 m/s² to get newtons.</p>
+    <h2>More free lab calculators</h2>
+    <div class="more" id="more"></div>
+  </article>
+</div>
+<footer id="foot"></footer>
+<script src="site.js"></script>
+<script>
+
+LS.live(function(){
+  var b=LS.num('b'), w=LS.num('w'), h=LS.num('h'), nb=parseInt(LS.val('nb'));
+  if(!(b>0&&w>0&&h>0)) return LS.fail('Enter the block dimensions.');
+  var rows=LS.parseTable(LS.val('data'));
+  if(rows.length<2) return LS.fail('Enter at least 2 readings.');
+  var lk=LS.LOAD[LS.val('lu')], dk=LS.val('du')==='div'?0.01:1;
+  var F=rows.map(function(r){return r[0]*lk}), x=rows.map(function(r){return r[1]*dk});
+  var A=b*w*nb, tau=F.map(function(f){return f/A}), gam=x.map(function(d){return d/h});
+  var fit=LS.linfit(gam,tau), kf=LS.linfit(x,F);
+  if(!fit||!(fit.m>0)) return LS.fail('Could not fit a line. Check the deflection increases with load.');
+  var G=fit.m;
+  LS.kpis(document.getElementById('kpis'),[['Shear modulus G',LS.fmt(G,4)+' MPa'],['Estimated E ≈ 3G',LS.fmt(3*G,4)+' MPa'],['Shear stiffness F/x',LS.fmt(kf.m,4)+' N/mm'],['Total shear area',LS.fmt(A,4)+' mm²'],['Fit R²',LS.fmt(fit.r2,4)]]);
+  var gm=Math.max.apply(null,gam);
+  LS.plot(document.getElementById('plot'),{series:[{x:gam,y:tau.map(function(t){return t*1000}),label:'Readings'},{x:[0,gm],y:[fit.c*1000,(fit.m*gm+fit.c)*1000],mode:'line',label:'Best fit',color:'#2563eb',dash:true}],xlabel:'Shear strain γ (rad)',ylabel:'Shear stress τ (kPa)',file:'rubber-shear'});
+  LS.table(document.getElementById('table'),['Load (N)','Deflection (mm)','Shear stress τ (kPa)','Shear strain γ (–)','τ/γ (MPa)'],rows.map(function(_,i){return [F[i],x[i],tau[i]*1000,gam[i],gam[i]>0?tau[i]/gam[i]:'—'];}),'rubber-shear-results');
+  var i=Math.min(rows.length-1,1);
+  LS.steps(['<b>1. Area resisting shear</b> (the bonded face area of each block, times the number of blocks):',
+    '=A = b × w × n = '+LS.fmt(b)+' × '+LS.fmt(w)+' × '+nb+' = '+LS.fmt(A)+' mm²',
+    '<b>2. Shear stress and strain</b> for each reading (second reading shown):',
+    '=τ = F/A = '+LS.fmt(F[i])+' / '+LS.fmt(A)+' = '+LS.fmt(tau[i])+' MPa\nγ = x/h = '+LS.fmt(x[i])+' / '+LS.fmt(h)+' = '+LS.fmt(gam[i])+' rad',
+    '<b>3. Shear modulus</b> is the slope of the τ–γ line (least squares):',
+    '=G = Δτ/Δγ = '+LS.fmt(G)+' MPa   (R² = '+LS.fmt(fit.r2,4)+')',
+    '<b>4. Young\'s modulus estimate.</b> Rubber is nearly incompressible (ν ≈ 0.5), so:',
+    '=E = 2G(1 + ν) ≈ 3G = '+LS.fmt(3*G)+' MPa']);
+});
+</script>
+</body>
+</html>
